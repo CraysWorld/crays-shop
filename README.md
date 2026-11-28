@@ -1,6 +1,8 @@
 # CRAYS Shop
 
-The CRAYS Shop public storefront source, its original HTML fallback and retained original Store reference code.
+CRAYS Shop is the public storefront project in the CRAYS ecosystem. This repository contains the website, Store application references and supporting source.
+
+The code map below separates the storefront interface from the retained backend-worker reference.
 
 ## Source layout
 
