@@ -54,16 +54,21 @@ function useAccount(readIdentity) {
   return [identity, () => setIdentity({kind:'signed_out'})]
 }
 
-function AccountNotice({identity, title, links}) {
-  return <section className="retail">
+function AccountNotice({identity, title, links, checkout}) {
+  return <section className="retail guest-store"><div>
+    <p className="store-label">Crays Retail · Forest City</p>
     <h1>{title}</h1>
     {!identity ? <p role="status">Checking your account…</p> :
-      identity.kind === 'signed_out' ? <div className="item-actions">
-        <a className="button button--dark" href={links.login}>Log in</a>
-        <a href={links.signup}>Create account</a>
-      </div> :
+      identity.kind === 'signed_out' ? <>
+        <p>Sign in with your Crays account to continue shopping.
+          {checkout && ' You can review your order before you pay.'}</p>
+        <div className="item-actions">
+          <a className="button button--light" href={links.login}>Log in</a>
+          <a href={links.signup}>Create account</a>
+        </div>
+      </> :
       <p role="alert">Your account could not be verified. <a href={member.support}>Contact support</a></p>}
-  </section>
+  </div></section>
 }
 
 export function MemberShop({
@@ -73,11 +78,11 @@ export function MemberShop({
   const [identity, invalidate] = useAccount(readOriginalPlatformIdentity)
   const account = identity?.kind === 'ready' ? identity.accountId : null
   const cart = route === '/cart' || route === '/checkout'
-  const title = route === '/checkout' ? 'Checkout' : cart ? 'Your cart' : 'Retail'
+  const title = route === '/checkout' ? 'Checkout' : cart ? 'Your cart' : 'Food & drinks'
   const links = identity?.kind === 'signed_out' ? (authLinks?.(shopReturnView(window.location)) ?? member) : null
   let content
   if (!account) {
-    content = <AccountNotice identity={identity} title={title} links={links}/>
+    content = <AccountNotice checkout={route === '/checkout'} identity={identity} title={title} links={links}/>
   } else if (cart) {
     content = <section className={['shop-order',cartTheme].join(' ')}>
       <h1>{title}</h1>
