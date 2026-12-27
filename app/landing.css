@@ -1,127 +1,245 @@
 :root{--store-head:67px}
 @media(min-width:821px) and (max-width:1199px){:root{--store-head:84px}}
 
+.site-shell.store-home {
+  --rail:max(5vw,(100vw - 1660px)/2);
+  --dock:82px;
+  --ink:#061827;
+  --berry:#ff2959;
+  --mini:400 clamp(10px,.8vw,14px)/1.4 "Store Krona",sans-serif;
+  background:var(--ink);
+  color:white;
+}
+.store-home :is(a,button){scroll-margin-block:14px calc(var(--dock) + 10px)}
+.site-shell.store-home .site-header {
+  position:fixed;top:auto;bottom:12px;
+  height:58px;min-height:0;width:min(720px,94%);
+  padding:0 10px 0 20px;gap:14px;
+  backdrop-filter:blur(16px);
+}
+.site-shell.store-home .site-header .brand img{width:98px}
+.site-shell.store-home .mobile-menu {
+  position:fixed;top:auto;bottom:80px;
+  right:max(3%,50% - 360px);max-height:calc(100dvh - 92px);
+}
+.site-shell.store-home .site-footer {padding-bottom:calc(var(--dock) + 40px)}
 .store-welcome {
   display:grid;
-  min-height:100vh;
-  min-height:100svh;
-  grid-template-rows:1fr auto;
-  background:#061927;
-  color:white;
+  min-height:100vh;min-height:100svh;
+  grid-template-rows:auto minmax(min-content,1fr) auto auto;
+  background:radial-gradient(ellipse at 0% 106%,#52182e,transparent 52%),
+             radial-gradient(ellipse at 96% 87%,#0d4c9a,transparent 40%),var(--ink);
 }
+.store-tape {display:flex;overflow:hidden;background:#fcf9f2;color:#041d36}
+.store-tape div {
+  display:flex;align-items:center;justify-content:space-around;flex:none;
+  width:max(75vw,980px);height:clamp(34px,4.6svh,54px);
+  text-transform:uppercase;font:var(--mini);letter-spacing:.045em;
+}
+.store-tape span {display:flex;align-items:center;gap:8px}
+.store-tape span:nth-child(odd){color:#ba073d}
+.store-tape span:nth-child(2){color:#226553}
+.store-tape span:nth-child(3){color:#07366a}
+.store-tape img{width:20px}
 .store-intro {
-  position:relative;
-  isolation:isolate;
-  display:flex;
-  align-items:center;
-  padding:118px var(--edge) 62px;
+  position:relative;display:flex;align-items:center;
+  isolation:isolate;padding:3svh var(--rail);
 }
-.store-scene, .store-scene::after {position:absolute;inset:0}
-.store-scene {
-  z-index:-1;
-  overflow:hidden;
-  background:radial-gradient(ellipse at 0% 100%,#451933,transparent 58%),#071d30;
-}
-.store-scene img {
-  position:absolute;
-  right:0;
-  width:61%;
-  height:100%;
-  object-fit:cover;
-  object-position:18% 26%;
-  mask-image:linear-gradient(90deg,transparent,#000 35%);
-}
+.store-scene,.store-scene::after,.store-scene img {position:absolute;inset:0}
+.store-scene {z-index:-1;overflow:hidden;background:var(--ink)}
+.store-home .store-scene img {width:100%;height:100%;object-fit:cover;object-position:50% 33%;left:25%}
 .store-scene::after {
   content:"";
-  background:linear-gradient(90deg,#05162788 15%,#0516277a 42%,transparent 63%),
-    linear-gradient(#00132677,transparent 39%,#04142514 62%,#061927db);
+  background:linear-gradient(0deg,var(--ink),transparent 31%),
+             linear-gradient(90deg,var(--ink) 25%,#061827b3 48%,#06182714 87%);
 }
-.store-message {max-width:100%}
-.store-tag,.store-home .eyebrow {
-  font:400 clamp(10px,.8vw,13px)/1.45 "Store Krona",sans-serif;
-  letter-spacing:.075em;
-  text-transform:uppercase;
-  margin:0 0 20px;
+.store-echo {
+  position:absolute;right:-4vw;bottom:3%;z-index:1;
+  width:40vw;aspect-ratio:4;opacity:.38;background:#ff1c55;
+  mask:url(/assets/crays-logo.svg) center/contain no-repeat;
+  transform:rotate(-8deg);
 }
-.store-tag {display:flex;align-items:center;gap:12px}
-.store-tag::before {content:"";width:32px;height:3px;background:var(--punch)}
-.store-intro h1 {
-  margin:0;
-  font:900 clamp(54px,min(6.7vw,11.2svh),128px)/.95 var(--display);
-  letter-spacing:-.048em;
-  color:white;
+.store-home .store-intro h1 {
+  margin:0;color:var(--berry);
+  font:900 min(6.6vw,10svh)/.94 var(--display);
+  letter-spacing:-.04em;
 }
-.store-intro h1 span,.store-home .morning-campaign h2 span {color:var(--punch)}
-.store-lead {
-  margin:26px 0 32px;
-  max-width:min(445px,42vw);
-  font:400 clamp(17px,1.35vw,22px)/1.48 var(--display);
-  text-wrap:pretty;
-}
-.store-actions {display:flex;gap:12px;flex-wrap:wrap}
-.store-actions a,.store-home .button {
-  display:inline-flex;align-items:center;justify-content:center;gap:16px;
-  min-height:52px;padding:10px 24px;
+.store-home .store-intro h1 span{color:white}
+.store-actions {display:flex;gap:12px;margin-top:3svh}
+.store-actions a,.store-home main .button,.store-members nav a {
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:46px;padding:8px 22px;
   border:1px solid #ffffff85;border-radius:99px;
-  color:white;font:700 16px/1.2 var(--display);text-decoration:none;
+  color:white;font:700 15px/1.2 var(--display);text-decoration:none;
 }
-.store-actions a:first-child,.store-home .button {
-  color:var(--night);background:var(--sun);border-color:transparent;
+.store-actions a:first-child,.store-home main .button {background:var(--sun);color:var(--night);border-color:transparent}
+.store-home main :is(.button,.store-actions a,.store-members nav a):hover{background:white;color:var(--ink)}
+.store-actions svg,.store-home main .button svg,.store-address svg,.store-members nav svg{width:18px;flex-shrink:0}
+.store-stamp,.store-home main .eyebrow {
+  background:#061827c9;border:1px solid #ffffff42;color:white;
+  font:var(--mini);text-transform:uppercase;letter-spacing:.05em;
+  padding:10px 17px;border-radius:40px;
 }
-.store-actions svg {width:19px}
-.store-actions a:hover,.store-home .button:hover {background:white;color:var(--night)}
+.store-stamp{position:absolute;right:var(--rail);bottom:10%}
+.store-choice {
+  display:flex;align-items:end;justify-content:space-between;
+  padding:1.6svh var(--rail) 2svh;gap:20px;
+}
+.store-home .store-tag {margin:0;font:900 clamp(24px,3vw,60px)/1 var(--display);letter-spacing:-.035em}
+.store-tag::before {content:"Crays Store";display:block;color:#ff7798;font:var(--mini);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.store-home .store-lead {margin:0;max-width:39%;font:400 clamp(15px,1.15vw,22px)/1.35 var(--display);text-wrap:balance}
 .store-home main .store-ribbon {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  padding:clamp(14px,2.1svh,26px) var(--edge);
-  background:linear-gradient(110deg,#0747ac,#0865d6 51%,#084cae);
+  display:flex;gap:12px;align-items:stretch;
+  padding:0 var(--rail) var(--dock);
 }
 .store-ribbon a {
-  display:flex;align-items:center;justify-content:center;gap:14px;
-  min-height:clamp(56px,7svh,92px);
-  color:white;text-decoration:none;font:900 clamp(16px,1.3vw,22px)/1.15 var(--display);
+  flex:1;position:relative;isolation:isolate;overflow:hidden;
+  height:clamp(146px,30svh,440px);
+  display:flex;align-items:end;padding:clamp(12px,1.6vw,28px);
+  background:#081421;border-radius:16px;text-decoration:none;
+  transition:flex .45s ease;
 }
-.store-ribbon a+a {border-left:1px solid #ffffff52}
-.store-ribbon a:hover {text-decoration:underline;text-underline-offset:5px}
-.store-ribbon svg {width:26px;height:26px;stroke-width:1.75;flex-shrink:0}
-@media(max-width:980px){
-  .store-home main .store-ribbon{padding-inline:10px}
-  .store-ribbon a{font-size:15px;gap:8px}
-  .store-actions a{padding:10px 17px;font-size:15px;gap:9px}
+.store-ribbon a:nth-child(3){flex:1.6}
+.store-ribbon img,.store-ribbon a::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.store-ribbon img {object-fit:cover}
+.store-ribbon a:nth-child(2) img{object-position:82% 32%;transform:scale(1.48);transform-origin:80% 16%}
+.store-ribbon a:nth-child(3) img{object-position:79% center}
+.store-ribbon a:nth-child(4) img{transform:scale(1.22)}
+.store-ribbon a::after{content:"";background:linear-gradient(transparent 24%,#03091638 45%,#030916cd 82%,#030916 100%)}
+.store-ribbon span {display:flex;gap:12px;align-items:center;color:white;text-transform:uppercase;font:900 clamp(15px,1.33vw,26px)/1 var(--display)}
+.store-ribbon svg {color:var(--berry);width:1.45em;height:1.45em;flex-shrink:0}
+@media(hover:hover) and (min-width:901px){
+  .store-ribbon:has(a:is(:hover,:focus-visible)) a {flex:1}
+  .store-ribbon:has(a:is(:hover,:focus-visible)) a:is(:hover,:focus-visible){flex:1.8}
+}
+.store-address {
+  display:grid;grid-template-columns:1fr 1.6fr auto auto;
+  align-items:center;gap:2vw;padding:clamp(28px,3vw,60px) var(--rail);
+  background:var(--paper);color:var(--ink);
+}
+.store-address small {font:var(--mini);color:#ab0035;text-transform:uppercase}
+.store-address h2 {margin:6px 0 0;font:900 clamp(22px,2.1vw,40px)/1 var(--display)}
+.store-address div+div {border-left:1px solid #071d3044;padding-left:2vw}
+.store-address h3 {margin:0 0 6px;font:900 19px/1.1 var(--display)}
+.store-address p {margin:0;font:400 16px/1.35 var(--display)}
+.store-address a {display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px}
+.store-breakfast,.store-members {position:relative;isolation:isolate;overflow:hidden}
+.store-breakfast {
+  text-align:center;padding:clamp(72px,8vw,150px) var(--rail) 5vw;
+  background:linear-gradient(#fff1 1px,transparent 1px) center/84px 84px,
+    linear-gradient(90deg,#ffffff09 1px,transparent 1px) center/84px 84px,
+    radial-gradient(ellipse at 93% -10%,#0b58af,transparent 70%),linear-gradient(#102d58,#071426);
+}
+.store-breakfast::before,.store-members::before {
+  position:absolute;top:-.24em;left:-.4em;white-space:nowrap;z-index:-1;
+  font:900 9vw/1.2 var(--display);opacity:.045;
+  content:"FOREST CITY / CRAYS STORE / FOREST CITY";
+}
+.store-home .store-breakfast .eyebrow {display:inline-block;margin:0;color:#ff88a5}
+.store-breakfast h2,.store-members h2 {margin:3vw 0 2vw;font:900 clamp(48px,8vw,148px)/.95 var(--display);letter-spacing:-.04em}
+.store-breakfast h2 span,.store-members h2 span{color:var(--berry)}
+.store-breakfast p:not(.eyebrow){font:400 clamp(18px,1.5vw,25px)/1.35 var(--display);margin:24px auto;max-width:23em;text-wrap:balance}
+.store-trio {display:flex;gap:1.6vw;align-items:center;justify-content:center;margin:5vw auto 2vw;max-width:1140px}
+.store-trio a {width:30%;border-radius:24px;overflow:hidden;background:var(--paper);color:var(--ink);text-decoration:none;transition:transform .35s}
+.store-trio a:first-child{transform:rotate(-5deg)}
+.store-trio a:last-child{transform:rotate(5deg)}
+.store-trio a:is(:hover,:focus-visible){transform:translateY(-10px)}
+.store-trio img {display:block;width:100%;aspect-ratio:1.35;object-fit:cover}
+.store-trio span {display:flex;justify-content:space-between;align-items:center;padding:12px 8% 18px;font:900 clamp(16px,1.5vw,23px)/1 var(--display)}
+.store-trio svg {width:20px}
+.store-members {
+  display:grid;grid-template-columns:1fr .93fr;grid-template-rows:1fr 1fr;
+  padding:10vw max(11vw,(100vw - 1200px)/2) 7vw;gap:22px 6vw;
+  background:radial-gradient(ellipse at 24% 48%,#631636,transparent 68%),linear-gradient(#071426,#27152a,#040d17);
+}
+.store-members::before{content:"My shopping / Crays Member / My shopping";top:0;font-size:6.7vw}
+.store-home .store-members .eyebrow {padding:0;border:none;background:none;font-size:14px;margin:0}
+.store-members>div:first-child{align-self:end}
+.store-members h2{font-size:clamp(56px,6.6vw,114px);margin:2vw 0}
+.store-members h2 span{display:block}
+.store-members nav{display:flex;flex-wrap:wrap;gap:12px;align-content:start}
+.store-mosaic{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:clamp(400px,36vw,610px)}
+.store-mosaic img{width:100%;height:100%;object-fit:cover;min-height:0;border-radius:20px;border:1px solid #ffffff70;object-position:72% center}
+.store-mosaic img:first-child{grid-row:span 2;transform:translateY(7%);object-position:32% center}
+@media(max-width:1000px){
+  .store-address{grid-template-columns:1fr 1.6fr}
+  .store-members{padding-inline:var(--rail)}
+  .store-ribbon a:nth-child(3){flex:1}
+}
+@media(max-width:820px){
+  .site-shell.store-home{--dock:76px}
+  .site-shell.store-home .site-header{width:min(94%,450px);height:54px;padding:0 6px 0 12px;gap:4px;bottom:10px}
+  .site-shell.store-home .site-header .brand img{width:clamp(68px,21vw,98px)}
+  .site-shell.store-home .header-actions{gap:4px}
+  .site-shell.store-home .site-header .basket-link{padding:0 11px;gap:5px}
+  .site-shell.store-home .mobile-menu{right:max(3%,50% - 225px);bottom:70px}
+  .store-members{grid-template-columns:1fr;grid-template-rows:auto;padding-block:90px}
+  .store-members h2 span{display:inline}
+  .store-members h2{margin:18px 0 26px}
+  .store-mosaic{grid-area:auto;margin-top:8px;height:85vw;max-height:460px}
+  .store-breakfast{padding-bottom:54px}
+  .store-breakfast h2{margin-top:30px}
+  .store-trio{margin-top:42px}
+  .store-trio a{border-radius:13px}
 }
 @media(max-width:820px) and (orientation:portrait){
-  .store-intro {align-items:flex-end;padding:clamp(210px,40svh,460px) var(--edge) clamp(22px,4svh,46px)}
-  .store-scene img {width:100%;height:78%;object-position:32% 20%;mask-image:linear-gradient(black 42%,transparent 100%)}
-  .store-scene::after {background:linear-gradient(#00172857,transparent 24%,#04162638 40%,#041626d9 61%,#061927 94%)}
-  .store-tag {margin-bottom:13px;font-size:10px;text-shadow:0 1px 5px #000}
-  .store-intro h1 {font-size:clamp(36px,11.1vw,76px)}
-  .store-lead {max-width:390px;font-size:16px;line-height:1.38;margin:16px 0 21px}
-  .store-actions {gap:8px}
-  .store-actions a {font-size:14px;min-height:47px;padding:9px 14px}
-  .store-home main .store-ribbon {grid-template-columns:1fr 1.2fr;padding:6px 12px}
-  .store-ribbon a{font-size:14px;gap:9px;min-height:52px;justify-content:flex-start;padding-left:9px}
-  .store-ribbon a:nth-child(odd){border-left:0}
-  .store-ribbon a:nth-child(even){padding-left:16px}
-  .store-ribbon a:nth-child(n+3){border-top:1px solid #ffffff45}
-  .store-ribbon svg{width:20px;height:20px}
+  .store-tape div{font-size:10px;width:810px}
+  .store-home .store-scene img{left:0;top:17%;height:83%;object-position:36% 21%}
+  .store-scene::after{background:linear-gradient(var(--ink) 17%,#061827cf 27%,transparent 49%,#061827 100%),linear-gradient(90deg,#06182788,transparent)}
+  .store-intro {align-items:stretch;padding:3svh var(--rail) 1svh}
+  .store-message{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .store-home .store-intro h1{font-size:min(11.2vw,7.4svh);text-shadow:0 2px 18px #0006}
+  .store-echo{bottom:19%;width:65vw}
+  .store-stamp{display:none}
+  .store-actions{margin-top:0;gap:8px}
+  .store-actions a{font-size:14px;padding:8px 14px;gap:6px;min-height:44px}
+  .store-choice{display:block;padding-block:2svh}
+  .store-home .store-lead{max-width:470px;font-size:15px;margin-top:8px;text-wrap:pretty}
+  .store-tag::before{display:none}
+  .store-home main .store-ribbon{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .store-ribbon a{height:15svh;border-radius:12px;padding:10px}
+  .store-ribbon span{font-size:clamp(12px,3.2vw,18px);gap:6px}
 }
-@media(max-width:365px){
-  .store-actions a{font-size:13px;padding:8px 11px}
-  .store-ribbon a{font-size:12px;padding-left:2px;gap:5px}
-  .store-ribbon a:nth-child(even){padding-left:8px}
-}
-@media(max-height:700px) and (orientation:portrait){
-  .store-intro {padding-top:32svh;padding-bottom:16px}
-  .store-lead {margin:10px 0 14px;font-size:15px}
-  .store-ribbon a {min-height:44px}
+@media(max-width:600px){
+  .store-address{display:block}
+  .store-address div+div{padding:20px 0 10px;border:0}
+  .store-address a{justify-content:space-between;border-top:1px solid #071d3033}
+  .store-members nav{gap:8px}
+  .store-members nav a{padding:8px 12px;font-size:14px;gap:6px}
+  .store-trio{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .store-trio a{width:100%}
+  .store-trio a:first-child,.store-trio a:last-child{transform:none}
+  .store-trio a:nth-child(2){grid-column:span 2;grid-row:1}
+  .store-trio a:nth-child(2) img{aspect-ratio:1.9}
+  .store-trio span{font-size:14px;padding:8px 12px}
 }
 @media(max-height:540px) and (orientation:landscape){
-  .store-intro {padding-block:68px 10px}
-  .store-tag {display:none}
-  .store-intro h1 {font-size:min(6.8vw,11svh)}
-  .store-lead {font-size:14px;line-height:1.2;margin:8px 0 12px;max-width:49vw}
-  .store-actions a {font-size:13px;min-height:44px;padding:6px 12px}
-  .store-home main .store-ribbon {padding:4px;grid-template-columns:1fr 1fr 1.3fr 1.5fr}
-  .store-ribbon a{min-height:44px;font-size:12px;gap:5px}
-  .store-ribbon svg {width:18px;height:18px}
+  .site-shell.store-home{--dock:62px}
+  .site-shell.store-home .site-header{bottom:4px;height:50px}
+  .store-tape div{height:25px}
+  .store-intro{padding-block:1svh}
+  .store-message{display:flex;align-items:center;gap:4vw}
+  .store-actions{margin:0;gap:6px}
+  .store-actions a{font-size:13px;padding:5px 12px;min-height:44px;background-color:#061827cc}
+  .store-actions a:first-child{background-color:var(--sun)}
+  .store-stamp,.store-home .store-lead,.store-tag::before{display:none}
+  .store-home .store-tag{font-size:20px}
+  .store-ribbon a{height:29svh;padding:8px}
+  .store-ribbon span{font-size:12px;gap:5px}
 }
+@media(prefers-reduced-motion:no-preference){
+  .store-tape div{animation:tape-in 4.5s ease-out both}
+  .store-echo{animation:mark-in 1.2s ease-out both}
+  @keyframes tape-in{from{transform:translateX(-22%)}to{transform:none}}
+  @keyframes mark-in{from{opacity:0;transform:translateX(24%) rotate(-8deg)}}
+}
+@media(prefers-reduced-motion:reduce){.store-ribbon a,.store-trio a{transition:none}}
+
+@media(max-width:365px){
+  .store-actions a{padding:7px 10px;font-size:13px;gap:4px}
+  .store-home .store-lead{font-size:14px}
+  .store-home .store-scene img{top:0;height:100%;left:29%;object-position:16% 32%}
+  .store-scene::after{background:linear-gradient(90deg,var(--ink) 29%,#061827ae 72%),linear-gradient(0deg,var(--ink),transparent)}
+}
+.store-actions a:last-child {background:#061827bf}
+.store-home .store-trio a:focus-visible {outline-color:white}

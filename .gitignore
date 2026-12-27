@@ -13,3 +13,4 @@ node_modules/
 /public/__crays-account/v1/fonts/
 /src/shop-browse.ts
 /public/retail/images/
+/public/assets/*.webp

@@ -184,15 +184,14 @@ function Header({signedIn,cartQuantity,accountHref="/account"}) {
 }
 
 function LocalShopping() {
-  return <section className="local-shopping">
-    <img src="/assets/auto-checkout-store.png" alt="Inside the Crays store" loading="lazy" />
+  return <section className="store-address">
+    <div><small>Crays Store</small><h2>Forest City · Malaysia</h2></div>
     <div>
-      <p className="eyebrow">Forest City · Malaysia</p>
-      <h2>Pick it up or <span>have it delivered.</span></h2>
+      <h3>Pick it up or have it delivered.</h3>
       <p>On your way home? Collect your order at the store. Staying in? Crays delivers within Forest City for US$3.50 per order.</p>
-      <a href="/stores">Find your pickup point <ArrowRight/></a>
-      <a href="/delivery">How delivery works <ArrowRight/></a>
     </div>
+    <a href="/stores">Find your pickup point <ArrowRight/></a>
+    <a href="/delivery">How delivery works <ArrowRight/></a>
   </section>;
 }
 
@@ -216,21 +215,43 @@ function MorningCampaign() {
   );
 }
 
+function StoreBreakfast() {
+  return <section className="store-breakfast">
+    <p className="eyebrow">YOUR MORNING. YOUR STORE.</p>
+    <h2><span>Mornings,</span><br/>made better.</h2>
+    <p>Start with breakfast. Explore the food and drinks menu.</p>
+    <BrowseLink className="button button--light" href="/retail">
+      Browse the menu <ArrowRight/>
+    </BrowseLink>
+    <div className="store-trio">
+      {["coffee-croissant","sandwich-drink","donut-coffee"].map((item,i)=>
+        <BrowseLink key={item} href={i===2?"/drinks":"/food"}>
+          <img src={"/assets/offer-"+item+".webp"} alt="" loading="lazy"/>
+          <span>{["Croissants","Sandwiches","Coffee"][i]} <ArrowRight/></span>
+        </BrowseLink>)}
+    </div>
+  </section>;
+}
+
 function MemberLinks() {
   const links = [
     ["My cart", "/cart", ShoppingBag],
     ["My purchases", member.orders, Receipt],
     ["Member support", member.support, UserCircle],
   ];
-  return <section className="member-shortcuts">
+  return <section className="store-members">
     <div>
       <p className="eyebrow">Crays Member</p>
-      <h2>My shopping</h2>
+      <h2><span>My</span> shopping</h2>
       <a className="button button--dark" href="/account">My account <ArrowRight/></a>
     </div>
     <nav aria-label="My shopping">
       {links.map(([label,href,Icon]) => <a key={href} href={href}><Icon/>{label}<ArrowUpRight/></a>)}
     </nav>
+    <div className="store-mosaic" aria-hidden="true">
+      {["hero-storefront","auto-checkout-store","morning-bundle"].map(name=>
+        <img key={name} src={"/assets/"+name+".webp"} alt="" loading="lazy"/>)}
+    </div>
   </section>;
 }
 
@@ -272,7 +293,7 @@ function Footer() {
 function HomePage() {
   return <>
     <Landing /><LocalShopping />
-    <MorningCampaign /><MemberLinks />
+    <StoreBreakfast /><MemberLinks />
   </>;
 }
 

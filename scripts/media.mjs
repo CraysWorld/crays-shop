@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import {readFile, mkdir, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
@@ -14,6 +15,9 @@ for (const [file, hash] of Object.entries(assets)) {
   if (createHash('sha256').update(data).digest('hex') !== hash) throw Error('Media mismatch: '+file);
   await mkdir(folder,{recursive:true});
   if(base !== folder) await writeFile(join(folder,file),data);
+  if(file.endsWith(".png")) {
+    await sharp(data).webp({quality:86}).toFile(join(folder,file.replace(/\.png$/,".webp")));
+  }
 }
 
 // Use the original Member presentation utility, without packaging the catalogue.
