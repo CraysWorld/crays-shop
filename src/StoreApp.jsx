@@ -1,70 +1,32 @@
 "use client";
 import {usePathname} from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   Basket,
   CaretRight,
-  Check,
-  Clock,
   Coffee,
   DeviceMobile,
   Drop,
-  FacebookLogo,
   ForkKnife,
-  InstagramLogo,
   Leaf,
   List,
   MagnifyingGlass,
   MapPin,
-  Minus,
-  Plus,
-  QrCode,
   Receipt,
   ShoppingBag,
-  TiktokLogo,
   UserCircle,
   X,
 } from "@phosphor-icons/react";
 
-const CRAYS_RED = "#F31248";
+import {member} from "./member";
 
 const navItems = [
   { label: "Food", href: "/food" },
   { label: "Drinks", href: "/drinks" },
-  { label: "Offers", href: "/offers" },
-  { label: "Crays App", href: "/app" },
-];
-
-const offers = [
-  {
-    id: "coffee-croissant",
-    badge: "MORNING DEAL",
-    title: "Coffee & Croissant",
-    description: "Freshly brewed coffee and a butter croissant.",
-    price: "€2.50",
-    image: "/assets/offer-coffee-croissant.png",
-    category: "food",
-  },
-  {
-    id: "sandwich-drink",
-    badge: "FRESH & FAST",
-    title: "Mozzarella Sandwich & Drink",
-    description: "With tomato, pesto and baby spinach.",
-    price: "€4.50",
-    image: "/assets/offer-sandwich-drink.png",
-    category: "food",
-  },
-  {
-    id: "donut-coffee",
-    badge: "SWEET BREAK",
-    title: "Donut & Coffee",
-    description: "A sweet treat and hot coffee of your choice.",
-    price: "€3.50",
-    image: "/assets/offer-donut-coffee.png",
-    category: "food",
-  },
+  { label: "Retail", href: member.shop },
+  { label: "My purchases", href: member.payments },
 ];
 
 const foodCategories = [
@@ -92,6 +54,7 @@ const drinkCategories = [
   {
     eyebrow: "BARISTA QUALITY",
     title: "Coffee, your way",
+    href: member.coffee,
     copy: "Espresso, cappuccino, iced coffee and fast favourites from morning to late.",
     icon: Coffee,
   },
@@ -113,13 +76,13 @@ function Logo({ compact = false }) {
   return (
     <a className={`brand ${compact ? "brand--compact" : ""}`} href="/" aria-label="Crays Store home">
       <img src="/assets/crays-mark.svg" alt="" />
-      <strong>crays</strong>
+      <strong>crays</strong>{" "}
       <span>store</span>
     </a>
   );
 }
 
-function Header({ basketCount }) {
+function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
   const pathname = usePathname();
@@ -155,7 +118,7 @@ function Header({ basketCount }) {
           ))}
         </nav>
         <div className="header-actions">
-          <a className="store-link" href="/stores">
+          <a className="store-link" aria-label="Find a store" href="/stores">
             <MapPin weight="bold" />
             <span>Find a store</span>
           </a>
@@ -163,9 +126,8 @@ function Header({ basketCount }) {
             <UserCircle weight="regular" />
             <span>My account</span>
           </a>
-          <a className="basket-link" href="/offers" aria-label={`${basketCount} items selected`}>
+          <a className="basket-link" href={member.cart} aria-label="View shared cart">
             <Basket />
-            {basketCount > 0 && <span className="basket-count">{basketCount}</span>}
           </a>
           <button
             className="menu-button"
@@ -204,10 +166,10 @@ function Header({ basketCount }) {
 
 function ServiceRibbon() {
   const services = [
-    [Clock, "Open late"],
-    [Leaf, "Fresh every day"],
-    [QrCode, "Scan & Go"],
-    [Receipt, "Digital receipts"],
+    [ForkKnife, "Food"],
+    [Drop, "Drinks"],
+    [MapPin, "Forest City"],
+    [Basket, "Member cart"],
   ];
   return (
     <div className="service-ribbon" aria-label="Crays Store services">
@@ -232,17 +194,17 @@ function HomeHero() {
         />
       </div>
       <div className="home-hero__content">
-        <p className="eyebrow">YOUR STORE. YOUR MOMENT.</p>
+        <p className="eyebrow">FOREST CITY · MALAYSIA</p>
         <h1>EVERYTHING HERE. RIGHT NEAR.</h1>
         <p className="hero-copy">
-          From your first coffee to your late-night snack — Crays Store fits your day.
+          Explore food and drinks in Retail. Check availability and pick up in Forest City.
         </p>
         <div className="button-row">
-          <a className="button button--dark" href="/stores">
-            Find a store
+          <a className="button button--dark" href={member.shop}>
+            Open Retail
           </a>
-          <a className="text-link text-link--dark" href="/offers">
-            Explore offers
+          <a className="text-link text-link--dark" href={member.cart}>
+            View my cart
           </a>
         </div>
       </div>
@@ -250,24 +212,24 @@ function HomeHero() {
   );
 }
 
-function AutoCheckout() {
+function PickupSteps() {
   const steps = [
     {
       number: "01",
-      title: "CHECK IN",
-      copy: "Open the Crays App and start your store visit.",
+      title: "CHOOSE",
+      copy: "Open Retail in Member to see the current selection.",
       icon: DeviceMobile,
     },
     {
       number: "02",
-      title: "PICK UP",
-      copy: "Choose what you want. Your basket stays visible.",
+      title: "REVIEW",
+      copy: "Check your items and pickup details in your shared cart.",
       icon: Basket,
     },
     {
       number: "03",
-      title: "YOU’RE DONE",
-      copy: "Walk out and receive your digital receipt.",
+      title: "PICK UP",
+      copy: "Wait for confirmation before collecting your order.",
       icon: Receipt,
     },
   ];
@@ -281,21 +243,20 @@ function AutoCheckout() {
           alt="Crays Store automatic-checkout entrance at night"
         />
         <div className="auto-section__content">
-          <p className="eyebrow">CRAYS AUTO CHECKOUT</p>
+          <p className="eyebrow">CRAYS RETAIL</p>
           <h2>
-            WALK IN.
+            SIGN IN.
             <br />
             PICK UP.
             <br />
             MOVE ON.
           </h2>
           <p>
-            Check in, choose what you want, and walk out. Your digital receipt arrives
-            automatically — and you stay in control.
+            Use your Crays account to browse Retail and check your shared cart.
           </p>
           <div className="button-row">
-            <a className="button button--light" href="/app">
-              See how it works
+            <a className="button button--light" href={member.cart}>
+              View my cart
             </a>
             <a className="text-link text-link--light" href="/stores">
               Find a store <ArrowRight />
@@ -334,9 +295,9 @@ function AppBand() {
     <section className="app-band">
       <div className="app-band__content">
         <h2>YOUR STORE IN YOUR POCKET.</h2>
-        <p>Offers, Scan & Go, receipts and support — all in one place.</p>
-        <a className="button button--dark" href="/app">
-          Discover the Crays App
+        <p>Find your purchases and contact support in Member.</p>
+        <a className="button button--dark" href={member.payments}>
+          My purchases
         </a>
       </div>
       <img
@@ -359,198 +320,72 @@ function MorningCampaign() {
       <div className="morning-campaign__content">
         <p className="eyebrow">YOUR MORNING. YOUR STORE.</p>
         <h2>MORNINGS, MADE BETTER.</h2>
-        <p>Breakfast, coffee and everything for the road — ready at your Crays Store.</p>
+        <p>Start with breakfast. Check today’s selection in Retail.</p>
         <a className="button button--light" href="/stores">
           Find a store
         </a>
       </div>
-      <div className="price-card" aria-label="Morning deal 4 euros 90">
-        <strong>
-          <span>€</span>4<sup>90</sup>
-        </strong>
-        <span>MORNING DEAL</span>
-      </div>
     </section>
   );
 }
 
-function OfferCard({ offer, quantity, onAdd, onRemove }) {
-  return (
-    <article className="offer-card">
-      <div className="offer-card__image">
-        <span className="offer-badge">{offer.badge}</span>
-        <img src={offer.image} alt="" loading="lazy" />
-        {quantity === 0 ? (
-          <button
-            className="offer-add"
-            type="button"
-            onClick={() => onAdd(offer.id)}
-            aria-label={`Add ${offer.title}`}
-          >
-            <Plus weight="bold" />
-          </button>
-        ) : (
-          <div className="quantity-control" aria-label={`${quantity} ${offer.title} selected`}>
-            <button type="button" onClick={() => onRemove(offer.id)} aria-label="Remove one">
-              <Minus weight="bold" />
-            </button>
-            <span>{quantity}</span>
-            <button type="button" onClick={() => onAdd(offer.id)} aria-label="Add one">
-              <Plus weight="bold" />
-            </button>
-          </div>
-        )}
-      </div>
-      <div className="offer-card__body">
-        <div>
-          <h3>{offer.title}</h3>
-          <p>{offer.description}</p>
-        </div>
-        <strong className="offer-price">{offer.price}</strong>
-      </div>
-    </article>
-  );
+function MemberLinks() {
+  const links = [
+    ["Retail", member.shop, "offer-sandwich-drink"],
+    ["My cart", member.cart, "offer-coffee-croissant"],
+    ["My purchases", member.payments, "offer-donut-coffee"],
+  ];
+  return <section className="offers-section">
+    <div className="section-heading"><h2>YOUR STORE IN MEMBER</h2></div>
+    <div className="offer-grid">
+      {links.map(([label,href,image]) => <a key={href} href={href} className="offer-card">
+        <div className="offer-card__image"><img loading="lazy" src={"/assets/"+image+".png"} alt="" /></div>
+        <div className="offer-card__body"><h3>{label}</h3><ArrowUpRight /></div>
+      </a>)}
+    </div>
+  </section>;
 }
 
-function OffersSection({ quantities, onAdd, onRemove, title = "JUST RIGHT FOR YOU", showAll = true }) {
-  return (
-    <section className="offers-section">
-      <div className="section-heading">
-        <h2>{title}</h2>
-        {showAll && (
-          <a href="/offers">
-            VIEW ALL OFFERS <ArrowRight />
-          </a>
-        )}
-      </div>
-      <div className="offer-grid">
-        {offers.map((offer) => (
-          <OfferCard
-            key={offer.id}
-            offer={offer}
-            quantity={quantities[offer.id] || 0}
-            onAdd={onAdd}
-            onRemove={onRemove}
-          />
-        ))}
-      </div>
-      <p className="availability-note">
-        Opening range shown. Products, pricing and availability may vary by store.
-      </p>
-    </section>
-  );
-}
-
-function StoreFinderBand({ compact = false }) {
-  const [query, setQuery] = useState("");
-  const [message, setMessage] = useState("");
-
-  function submit(event) {
-    event.preventDefault();
-    const place = query.trim();
-    if (!place) {
-      setMessage("Enter a city or postcode to continue.");
-      return;
-    }
-    setMessage(`No live Crays Store result is available for “${place}” yet. New locations will appear here first.`);
-  }
-
-  return (
-    <section className={`finder-band ${compact ? "finder-band--compact" : ""}`}>
-      <div>
-        <h2>YOUR CRAYS STORE IS CLOSER THAN YOU THINK.</h2>
-        {!compact && <p>Search future and open locations across Europe.</p>}
-      </div>
-      <form onSubmit={submit} noValidate>
-        <label className="sr-only" htmlFor={compact ? "footer-store-search" : "store-search"}>
-          Enter city or postcode
-        </label>
-        <div className="finder-control">
-          <MapPin aria-hidden="true" />
-          <input
-            id={compact ? "footer-store-search" : "store-search"}
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setMessage("");
-            }}
-            placeholder="Enter city or postcode"
-            autoComplete="postal-code"
-          />
-        </div>
-        <button className="button button--light" type="submit">
-          Find stores
-        </button>
-      </form>
-      {message && (
-        <p className="finder-message" role="status">
-          {message}
-        </p>
-      )}
-    </section>
-  );
+function StoreFinderBand() {
+  return <section className="finder-band">
+    <div><h2>FOREST CITY</h2><p>Malaysia · Check pickup availability in Member.</p></div>
+    <a className="button button--light" href={member.shop}>Open Retail <ArrowRight /></a>
+  </section>;
 }
 
 function Footer() {
+  const dialog = useRef(null);
   const columns = [
-    ["Explore", ["Food", "Drinks", "Offers", "Find a store"]],
-    ["Crays App", ["Scan & Go", "Receipts", "Support"]],
-    ["Help", ["FAQ", "Contact us", "Store feedback"]],
-    ["About", ["About Crays", "Sustainability", "Careers", "Press"]],
+    ["Explore", [["Food","/food"],["Drinks","/drinks"],["Find a store","/stores"]]],
+    ["Member", [["Retail",member.shop],["Shared cart",member.cart],["My purchases",member.payments]]],
+    ["Help", [["FAQ","/faq"],["Messages",member.support],["My account","/account"]]],
+    ["About", [["About Crays","/about"],["Privacy","/privacy"],["Terms","/terms"]]],
   ];
-  return (
-    <footer className="site-footer">
-      <div className="footer-main">
-        <div className="footer-brand">
-          <Logo compact />
-          <div className="social-links" aria-label="Social media">
-            <a href="/about" aria-label="Instagram">
-              <InstagramLogo />
-            </a>
-            <a href="/about" aria-label="Facebook">
-              <FacebookLogo />
-            </a>
-            <a href="/about" aria-label="TikTok">
-              <TiktokLogo />
-            </a>
-          </div>
-        </div>
-        {columns.map(([title, links]) => (
-          <div className="footer-column" key={title}>
-            <h3>{title}</h3>
-            {links.map((link) => (
-              <a key={link} href={link === "Find a store" ? "/stores" : `/${link.toLowerCase().replaceAll(" ", "-").replace("&", "and")}`}>
-                {link}
-              </a>
-            ))}
-          </div>
-        ))}
-      </div>
-      <div className="footer-legal">
-        <div>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-          <a href="/accessibility">Accessibility</a>
-          <button type="button">Cookie settings</button>
-        </div>
-        <span>© 2026 Crays. All rights reserved.</span>
-      </div>
-    </footer>
-  );
+  return <footer className="site-footer">
+    <div className="footer-main">
+      <div className="footer-brand"><Logo compact /></div>
+      {columns.map(([title,links]) => <div key={title} className="footer-column">
+        <h3>{title}</h3>{links.map(([label,href]) => <a key={href} href={href}>{label}</a>)}
+      </div>)}
+    </div>
+    <div className="footer-legal">
+      <div><a href="/accessibility">Accessibility</a>
+        <button type="button" onClick={()=>dialog.current.showModal()}>Cookie settings</button></div>
+      <span>© 2026 Crays. All rights reserved.</span>
+    </div>
+    <dialog ref={dialog} aria-labelledby="cookie-title">
+      <h2 id="cookie-title">Cookie settings</h2>
+      <p>This storefront has no optional cookies to switch on. Your account and cart run on Member.</p>
+      <form method="dialog"><button className="button button--dark">Close</button></form>
+    </dialog>
+  </footer>;
 }
 
-function HomePage(props) {
-  return (
-    <>
-      <HomeHero />
-      <ServiceRibbon />
-      <AutoCheckout />
-      <AppBand />
-      <MorningCampaign />
-      <OffersSection {...props} />
-      <StoreFinderBand compact />
-    </>
-  );
+function HomePage() {
+  return <>
+    <HomeHero /><ServiceRibbon /><PickupSteps /><AppBand />
+    <MorningCampaign /><MemberLinks /><StoreFinderBand />
+  </>;
 }
 
 function CategoryPage({ type }) {
@@ -581,160 +416,46 @@ function CategoryPage({ type }) {
           <h2>{isFood ? "MADE FOR REAL DAYS" : "YOUR NEXT DRINK, SORTED"}</h2>
         </div>
         <div className="category-grid">
-          {categories.map(({ eyebrow, title, copy, icon: Icon }) => (
+          {categories.map(({ eyebrow, title, copy, icon: Icon, href }) => (
             <article key={title}>
               <Icon />
               <p className="eyebrow">{eyebrow}</p>
               <h3>{title}</h3>
               <p>{copy}</p>
-              <a href="/offers">
-                Explore offers <ArrowUpRight />
+              <a href={href || member.shop}>
+                {href ? "Coffee in Member" : "Retail in Member"} <ArrowUpRight />
               </a>
             </article>
           ))}
         </div>
       </section>
       <MorningCampaign />
-      <StoreFinderBand compact />
-    </>
-  );
-}
-
-function OffersPage(props) {
-  return (
-    <>
-      <section className="simple-hero">
-        <p className="eyebrow">CRAYS STORE OFFERS</p>
-        <h1>MORE OF WHAT YOU WANT. LESS OF THE WAIT.</h1>
-        <p>Opening offers built for mornings, quick lunches and late-night stops.</p>
-      </section>
-      <OffersSection {...props} title="CURRENT OFFERS" showAll={false} />
-      <section className="member-callout">
-        <div>
-          <p className="eyebrow">CRAYS APP</p>
-          <h2>YOUR OFFERS, READY WHEN YOU ARE.</h2>
-          <p>Keep favourites, Scan & Go and digital receipts together in one place.</p>
-        </div>
-        <a className="button button--light" href="/app">
-          Discover the app
-        </a>
-      </section>
-      <StoreFinderBand compact />
-    </>
-  );
-}
-
-function AppPage() {
-  const [activeStep, setActiveStep] = useState(0);
-  const steps = [
-    ["CHECK IN", "Start a visit at the store entrance and see your active Store clearly."],
-    ["PICK UP", "Your detected items stay visible so you can review your basket as you shop."],
-    ["MOVE ON", "Leave when you’re ready and receive a clear digital receipt in the app."],
-  ];
-  return (
-    <>
-      <section className="app-page-hero">
-        <div>
-          <p className="eyebrow">CRAYS APP</p>
-          <h1>YOUR STORE IN YOUR POCKET.</h1>
-          <p>Offers, store visits, Scan & Go, receipts and support — together by design.</p>
-          <a className="button button--dark" href="#app-steps">
-            See how it works
-          </a>
-        </div>
-        <img src="/assets/crays-phone.png" alt="Crays App store session" />
-      </section>
-      <section className="app-steps" id="app-steps">
-        <div className="app-steps__tabs" role="tablist" aria-label="How the Crays App works">
-          {steps.map(([title], index) => (
-            <button
-              key={title}
-              type="button"
-              role="tab"
-              aria-selected={activeStep === index}
-              onClick={() => setActiveStep(index)}
-            >
-              <span>0{index + 1}</span>
-              {title}
-            </button>
-          ))}
-        </div>
-        <div className="app-steps__panel" role="tabpanel">
-          <span>0{activeStep + 1}</span>
-          <h2>{steps[activeStep][0]}</h2>
-          <p>{steps[activeStep][1]}</p>
-          <div className="status-chip">
-            <Check weight="bold" /> You stay in control
-          </div>
-        </div>
-      </section>
-      <StoreFinderBand compact />
+      <StoreFinderBand />
     </>
   );
 }
 
 function StoresPage() {
-  return (
-    <>
-      <section className="stores-hero">
-        <div>
-          <p className="eyebrow">FIND A CRAYS STORE</p>
-          <h1>YOUR NEXT STOP STARTS HERE.</h1>
-          <p>Search by city or postcode. New European locations will appear here as they open.</p>
-        </div>
-      </section>
-      <StoreFinderBand />
-      <section className="store-empty-state">
-        <MapPin />
-        <p className="eyebrow">OPENING NETWORK</p>
-        <h2>WE’RE PREPARING THE FIRST CRAYS STORE LOCATIONS.</h2>
-        <p>
-          We won’t show invented opening hours or availability. Verified stores will be published
-          here with their exact services and local range.
-        </p>
-      </section>
-    </>
-  );
+  return <>
+    <section className="stores-hero"><div>
+      <p className="eyebrow">CRAYS STORE · MALAYSIA</p>
+      <h1>FIND A STORE</h1>
+      <p>Choose your location to see the selection in your account.</p>
+    </div></section>
+    <StoreFinderBand />
+  </>;
 }
 
-function AccountPage() {
-  const [submitted, setSubmitted] = useState(false);
-  return (
-    <section className="account-page">
-      <div className="account-page__intro">
-        <p className="eyebrow">MY CRAYS</p>
-        <h1>ONE PLACE FOR EVERY STORE VISIT.</h1>
-        <p>Offers, Scan & Go, receipts and support will live behind one secure CRAYS sign-in.</p>
-      </div>
-      <div className="account-card">
-        {!submitted ? (
-          <>
-            <p className="eyebrow">EARLY ACCESS</p>
-            <h2>BE FIRST THROUGH THE DOOR.</h2>
-            <p>Leave your email to hear when customer accounts become available.</p>
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                setSubmitted(true);
-              }}
-            >
-              <label htmlFor="account-email">Email address</label>
-              <input id="account-email" type="email" required placeholder="you@example.com" />
-              <button className="button button--dark" type="submit">
-                Keep me updated
-              </button>
-            </form>
-          </>
-        ) : (
-          <div className="success-state" role="status">
-            <Check weight="bold" />
-            <h2>YOU’RE ON THE LIST.</h2>
-            <p>This frontend confirmation is local for now. Secure account persistence follows in Step 2.</p>
-          </div>
-        )}
-      </div>
-    </section>
-  );
+function HelpPage() {
+  return <section className="text-page">
+    <p className="eyebrow">FOREST CITY</p><h1>Shopping with Crays</h1>
+    <h2>Where can I see available products?</h2>
+    <p>Sign in to <a href={member.shop}>Retail in Member</a> for product details and availability.</p>
+    <h2>Where is my cart?</h2>
+    <p>Open your <a href={member.cart}>shared Member cart</a> to review items before paying.</p>
+    <h2>How do I check an order?</h2>
+    <p>Check <a href={member.payments}>your purchases</a> or <a href={member.support}>contact support</a>.</p>
+  </section>;
 }
 
 function TextPage({ kind }) {
@@ -742,7 +463,7 @@ function TextPage({ kind }) {
     privacy: ["PRIVACY", "Privacy comes before convenience.", "The production privacy notice will describe every purpose, legal basis, recipient, retention period and customer right before customer data is collected."],
     terms: ["TERMS", "Clear rules, written for real people.", "Customer terms, purchase terms and Store-specific seller information will be published before transactions are enabled."],
     accessibility: ["ACCESSIBILITY", "Crays Store should work for everyone.", "We are building keyboard, screen-reader, contrast, motion and responsive support into the frontend from its first release."],
-    about: ["ABOUT CRAYS STORE", "Convenience, redesigned for Europe.", "Crays Store combines fresh everyday retail, a premium customer experience and technology that removes friction without removing control."],
+    about: ["ABOUT CRAYS STORE", "Your Crays Store in Forest City.", "Crays Store combines fresh everyday retail, a premium customer experience and technology that removes friction without removing control."],
   };
   const [eyebrow, title, copy] = content[kind] || content.about;
   return (
@@ -758,42 +479,27 @@ function TextPage({ kind }) {
   );
 }
 
-function PageRouter(props) {
+function PageRouter() {
   const path = usePathname().replace(/\/+$/, "") || "/";
-  if (path === "/") return <HomePage {...props} />;
+  if (path === "/") return <HomePage />;
   if (path === "/food") return <CategoryPage type="food" />;
   if (path === "/drinks") return <CategoryPage type="drinks" />;
-  if (path === "/offers") return <OffersPage {...props} />;
-  if (path === "/app" || path === "/scan-and-go" || path === "/receipts") return <AppPage />;
+  if (path === "/faq" || path === "/app") return <HelpPage />;
   if (path === "/stores" || path === "/find-a-store") return <StoresPage />;
-  if (path === "/account") return <AccountPage />;
+  if (path === "/about-crays") return <TextPage kind="about" />;
   if (["/privacy", "/terms", "/accessibility", "/about"].includes(path)) {
     return <TextPage kind={path.slice(1)} />;
   }
-  return <TextPage kind="about" />;
+  return null;
 }
 
 /** @param {{pageContent?: import('react').ReactNode}} props */
 export function App({pageContent = null} = {}) {
-  const [quantities, setQuantities] = useState({});
-  const basketCount = useMemo(
-    () => Object.values(quantities).reduce((total, quantity) => total + quantity, 0),
-    [quantities],
-  );
-
-  function addOffer(id) {
-    setQuantities((current) => ({ ...current, [id]: (current[id] || 0) + 1 }));
-  }
-
-  function removeOffer(id) {
-    setQuantities((current) => ({ ...current, [id]: Math.max(0, (current[id] || 0) - 1) }));
-  }
-
   return (
     <div className="site-shell">
-      <Header basketCount={basketCount} />
+      <Header />
       {pageContent !== null ? <div id="main" tabIndex={-1}>{pageContent}</div> : <main id="main">
-        <PageRouter quantities={quantities} onAdd={addOffer} onRemove={removeOffer} />
+        <PageRouter />
       </main>}
       <Footer />
     </div>

@@ -1,12 +1,25 @@
-import {headers} from "next/headers";
-import {notFound} from "next/navigation";
+import {notFound, redirect} from "next/navigation";
 import {App} from "../../src/StoreApp";
-export const dynamicParams=true;
-export const dynamic="force-dynamic";
-export function generateStaticParams(){return [{"slug": []}, {"slug": ["food"]}, {"slug": ["drinks"]}, {"slug": ["offers"]}, {"slug": ["app"]}, {"slug": ["scan-and-go"]}, {"slug": ["receipts"]}, {"slug": ["stores"]}, {"slug": ["find-a-store"]}, {"slug": ["privacy"]}, {"slug": ["terms"]}, {"slug": ["accessibility"]}, {"slug": ["about"]}];}
-const generatedPaths = new Set(generateStaticParams().map(({slug}) => "/" + slug.join("/")));
+import {member, memberProduct} from "../../src/member";
+
+const pages = new Set(["", "food", "drinks", "stores", "find-a-store", "app", "faq",
+  "privacy", "terms", "accessibility", "about", "about-crays"]);
+const destinations = new Map([
+  ["offers",member.shop], ["shop",member.shop], ["cart",member.cart], ["checkout",member.cart],
+  ["orders",member.payments], ["receipts",member.payments], ["support",member.support],
+  ["contact-us",member.support], ["store-feedback",member.support]
+]);
+
 export default async function Page({params}: {params: Promise<{slug?: string[]}>}) {
   const {slug = []} = await params;
-  if (!generatedPaths.has("/" + slug.join("/")) && !(await headers()).get("accept")?.includes("text/html")) notFound();
+  if (slug.length === 2 && slug[0] === "shop") {
+    const href = memberProduct(slug[1]);
+    if (href) redirect(href);
+  }
+  if (slug.length > 1) notFound();
+  const path = slug[0] ?? "";
+  const target = destinations.get(path);
+  if (target) redirect(target);
+  if (!pages.has(path)) notFound();
   return <App/>;
 }

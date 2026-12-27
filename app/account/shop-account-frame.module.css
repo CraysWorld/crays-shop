@@ -16,3 +16,5 @@
 @media (max-width: 680px) {
   .frame main > section { padding-top: 16px; }
 }
+
+.frame main { --account-pink: #bd0e3c; }

@@ -2127,3 +2127,19 @@ p {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Keep the campaign red for large marks. Small text needs higher contrast. */
+.home-hero__content .eyebrow, .category-grid .eyebrow, .category-grid article a,
+.steps-section .eyebrow, .step-number { color: #b20c36; }
+.text-page p a { text-decoration: underline; }
+.text-page h2 { margin-top: 1.5rem; }
+.finder-band > .button { justify-self: start; padding-inline: 2rem; }
+.site-footer dialog { max-width:min(90vw,28rem); padding:2rem; border:0; border-radius:1rem; }
+.site-footer dialog p { margin-block:1.5rem; line-height:1.5; }
+.site-footer dialog::backdrop { background:#0009; }
+a:focus-visible, button:focus-visible { outline:3px solid #0986d7; outline-offset:4px; }
+@media(max-width:600px) {
+  .home-hero .home-hero__image { height: min(60vw, 270px); min-height:0; }
+}
+
+.text-page .eyebrow {color:#ff6587;}

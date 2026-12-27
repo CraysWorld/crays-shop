@@ -8,3 +8,6 @@ node_modules/
 *.pem
 *.key
 # Public website source is versioned; protected runtime data stays outside Git.
+/public/assets/*.png
+/public/__crays-shop/fonts/
+/public/__crays-account/v1/fonts/
