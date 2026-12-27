@@ -55,10 +55,10 @@ const foodCategories = [
 
 const drinkCategories = [
   {
-    eyebrow: "BARISTA QUALITY",
-    title: "Coffee, your way",
-    href: member.coffee,
-    copy: "Espresso, cappuccino, iced coffee and fast favourites from morning to late.",
+    eyebrow: "TAKE A BREAK",
+    title: "Drinks on the go",
+    href: "/retail?section=drinks",
+    copy: "Find iced tea, cold-pressed juices and drinks for the road.",
     icon: Coffee,
   },
   {
@@ -115,7 +115,7 @@ function Header({signedIn,cartQuantity}) {
           <a className="account-link" href="/account" aria-label={signedIn?"My account":"Log in to My account"}>
             {signedIn?"Account":"Log in"}
           </a>
-          <a className="basket-link" href={signedIn?"/cart":member.cart} aria-label={cartQuantity?undefined:"View shared cart"}>
+          <a className="basket-link" href="/cart" aria-label={cartQuantity?undefined:"View shared cart"}>
             <Basket /><span aria-hidden="true">Cart</span>
             {cartQuantity&&<strong className="shared-quantity" aria-live="polite">
               <i>View shared cart</i>{cartQuantity}
@@ -191,7 +191,7 @@ function MorningCampaign() {
 
 function MemberLinks() {
   const links = [
-    ["My cart", member.cart, ShoppingBag],
+    ["My cart", "/cart", ShoppingBag],
     ["My purchases", member.payments, Receipt],
     ["Member support", member.support, UserCircle],
   ];
@@ -218,7 +218,7 @@ function Footer() {
   const dialog = useRef(null);
   const columns = [
     ["Explore", [["Food","/food"],["Drinks","/drinks"],["Find a store","/stores"]]],
-    ["Member", [["Retail",member.shop],["Shared cart",member.cart],["My purchases",member.payments]]],
+    ["Member", [["Retail","/retail"],["Shared cart","/cart"],["My purchases",member.payments]]],
     ["Help", [["Pickup & delivery","/delivery"],["Returns & refunds","/returns"],["Contact","/contact"],["FAQ","/faq"],["Messages",member.support],["My account","/account"]]],
     ["About", [["About Crays","/about"],["Privacy","/privacy"],["Terms","/terms"]]],
   ];
@@ -263,8 +263,8 @@ function CategoryPage({ type }) {
               ? "Breakfast, lunch, late-night snacks and everything in between."
               : "From your first coffee to something ice-cold for the road."}
           </p>
-          <a className="button button--light" href="/stores">
-            Find a store
+          <a className="button button--light" href={"/retail?section="+type}>
+            {isFood ? "Shop food" : "Shop drinks"}
           </a>
         </div>
         <img
@@ -283,8 +283,8 @@ function CategoryPage({ type }) {
               <p className="eyebrow">{eyebrow}</p>
               <h3>{title}</h3>
               <p>{copy}</p>
-              <a href={href || member.shop}>
-                {href ? "Coffee in Member" : "Retail in Member"} <ArrowUpRight />
+              <a href={href || "/retail?section="+type}>
+                {isFood ? "Shop food" : "Shop drinks"} <ArrowUpRight />
               </a>
             </article>
           ))}
@@ -304,9 +304,9 @@ function HelpPage() {
   return <section className="text-page">
     <p className="eyebrow">FOREST CITY</p><h1>Shopping with Crays</h1>
     <h2>Where can I see available products?</h2>
-    <p>Sign in to <a href={member.shop}>Retail in Member</a> for product details and availability.</p>
+    <p>Browse <a href="/retail">food and drinks</a> for product details and availability.</p>
     <h2>Can I request delivery?</h2><p>Local Crays delivery is planned for Forest City at US$3.50 per delivery. <a href="/delivery">Check delivery information</a>.</p><h2>Where is my cart?</h2>
-    <p>Open your <a href={member.cart}>shared Member cart</a> to review items before paying.</p>
+    <p>Open your <a href="/cart">shared cart</a> to review items before paying.</p>
     <h2>How do I check an order?</h2>
     <p>Check <a href={member.payments}>your purchases</a> or <a href={member.support}>contact support</a>.</p>
   </section>;
@@ -319,7 +319,7 @@ function TextPage({kind}) {
 function PageRouter() {
   const path = usePathname().replace(/\/+$/, "") || "/";
   if (path === "/") return <HomePage />;
-  if (path === "/retail") return <Retail/>;
+  if (["/retail","/cart","/checkout","/shop","/offers"].includes(path) || path.startsWith("/shop/")) return <Retail path={path}/>;
   if (path === "/food") return <CategoryPage type="food" />;
   if (path === "/drinks") return <CategoryPage type="drinks" />;
   if (path === "/faq" || path === "/app") return <HelpPage />;

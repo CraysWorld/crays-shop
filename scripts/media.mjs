@@ -31,3 +31,22 @@ if(process.env.SHOP_RETAIL_MENU){
   if(JSON.stringify(location)!==JSON.stringify(published.find(entry=>entry.slug===location.slug)))
     throw Error('Member retail location changed. Reconcile public location information.');
 }
+
+// Image assets only. Prices, stock and order data are read via Core GraphQL.
+if(process.env.SHOP_RETAIL_IMAGES){
+  const {basename}=await import('node:path');
+  const menu=JSON.parse(await readFile(process.env.SHOP_RETAIL_MENU,'utf8'));
+  const verified=createHash('sha256');
+  const images=[];
+  for(const {sku,image} of menu.products){
+    if(!/^CRAYS-RETAIL-[A-Z0-9-]{1,100}$/.test(sku)||!/^[-a-z0-9_]+[.]webp$/i.test(image)||basename(image)!==image)
+      throw Error('Invalid retail photo');
+    const data=await readFile(join(process.env.SHOP_RETAIL_IMAGES,image));
+    verified.update(sku.slice('CRAYS-RETAIL-'.length).toLowerCase()).update(data);
+    images.push([image,data]);
+  }
+  if(images.length!==151||verified.digest('hex')!=='cbbc1f926f19ee329926583e3ea9709cf506bd892e1d261353c994a4d9a8af39')
+    throw Error('Review changed retail photos before publishing');
+  await mkdir('public/retail/images',{recursive:true});
+  for(const [image,data] of images)await writeFile(join('public/retail/images',image),data);
+}

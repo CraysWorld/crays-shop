@@ -1,11 +1,17 @@
 "use client";
 import {useEffect,useState} from "react";
+import {ArrowRight,ArrowLeft,Search,MapPin,Truck} from "lucide-react";
 import {forest} from "./Locations";
-import {member,memberProduct} from "./member";
 import {initialShopBrowse,browseShopProducts,shopPageSize} from "./shop-browse";
-import {Search,ArrowRight} from "lucide-react";
+import {memberProduct} from "./member";
+import {readCommerce,readCart} from "./core-commerce";
 
 const money=n=>"US$"+(n/100).toFixed(2);
+const image=p=>"/retail/images/"+p.image;
+
+const drinks=new Set(["Cold-pressed juice","Sports drinks","Energy shots","Water","Frozen drinks","Iced tea","Fountain drinks","Energy drinks"]);
+const sorts={selection:"Featured","price-asc":"Lowest price","price-desc":"Highest price","name-asc":"Name A–Z","name-desc":"Name Z–A"};
+
 const stock={IN_STOCK:"In stock",LOW_STOCK:"Low stock",OUT_OF_STOCK:"Out of stock"};
 // Match the existing Member retail read contract. A catalogue does not authorise a sale.
 export function readMenu(data){
@@ -24,93 +30,153 @@ export function readMenu(data){
     if(p.offer!==null&&(!verified||!p.offer||p.offer.stock!==report.level||report.level==="OUT_OF_STOCK"||
        !/^[1-9][0-9]{0,199}$/.test(p.offer.variantId)))throw Error("Invalid offer");
     return {id:p.sku,name:p.name,category:p.category,priceMinor:p.priceMinor,currency:data.currency,
-      status:verified?stock[report.level]:"Availability not confirmed",image:p.image};
+      stock:verified?report.level:null,status:verified?stock[report.level]:"Availability not confirmed",image:p.image};
   });
 }
+
 function Method({delivery,deliver}){
   return <div role="group" aria-label="Order method">
-      <button aria-pressed={!delivery} onClick={()=>deliver(false)}>Pickup</button>
-      <button aria-pressed={delivery} onClick={()=>deliver(true)}>Crays delivery · {money(forest.deliveryMinor)}</button>
-    </div>;
+    <button aria-pressed={!delivery} onClick={()=>deliver(false)}><MapPin/>Pickup</button>
+    <button aria-pressed={delivery} onClick={()=>deliver(true)}><Truck/>Crays delivery · {money(forest.deliveryMinor)}</button>
+  </div>;
 }
 
-function GuestStore(){
-  const [delivery,deliver]=useState(false);
-  return <section className="retail guest-store">
-    <p className="store-label">CRAYS RETAIL · FOREST CITY</p>
-    <h1>Food & drinks</h1>
-    <p>Choose how to get your order.</p>
-    <Method delivery={delivery} deliver={deliver}/>
-    <div aria-live="polite">
-      {delivery ? <>
-        <p>Crays delivery within Forest City costs {money(forest.deliveryMinor)} per order. Delivery booking is not available yet.</p>
-        <a className="retail-link" href="/delivery">Delivery details <ArrowRight aria-hidden="true"/></a>
-      </> : <>
-        <p>Sign in to see products and pickup availability at Crays Retail Forest City.</p>
-        <a className="retail-link" href={member.shop}>Open Retail in Member <ArrowRight aria-hidden="true"/></a>
-        <a href="/account">Sign in or register</a>
-      </>}
+function Summary({item,delivery,deliver}){
+  return <div className="store-summary">
+    <a className="back-products" href="/retail"><ArrowLeft/> Back to products</a>
+    <div className="summary-body">
+      <img src={image(item)} alt={item.name}/>
+      <div>
+        <p className="store-label">{item.category}</p>
+        <h1>{item.name}</h1>
+        <strong className="item-price">{money(item.priceMinor)}</strong>
+        <p>{forest.name}</p>
+        <Method delivery={delivery} deliver={deliver}/>
+        <p className="item-note">{item.status}</p>
+        <p className="item-note">Prices include applicable taxes. {delivery?"Delivery requires a confirmed Forest City address and time.":"Pickup at Crays Retail Forest City."}</p>
+        <p role="status">Ordering is unavailable until the store can confirm your order.</p>
+        <a className="back-products" href="/cart">View my cart <ArrowRight/></a>
+      </div>
     </div>
+  </div>;
+}
+
+function Basket({order,checkout}){
+  return <section className="retail shop-basket">
+    <h1>{checkout?"Checkout":"My cart"}</h1>
+    {!order?<p>Your cart is empty.</p>:<>
+      {order.lines.map((l,i)=><div className="summary-row" key={i}><span>{l.quantity} × {l.name}</span><strong>{money(l.total)}</strong></div>)}
+      <div className="summary-row estimated">Order total <strong>{money(order.total)}</strong></div>
+      {checkout?<p>Payment is unavailable. No order has been placed.</p>:<a className="button button--dark" href="/checkout">Review order <ArrowRight/></a>}
+    </>}
+    <a className="back-products" href="/retail">Browse products <ArrowRight/></a>
   </section>;
 }
 
-export default function Retail(){
-  return process.env.NEXT_PUBLIC_MEMBER_RETAIL==="same-origin" ? <ConnectedRetail/> : <GuestStore/>;
+function useStoreRead(cart){
+  const [state,show]=useState(null);
+  const [attempt,retry]=useState(0);
+  useEffect(()=>{
+    let controller;
+    const reset=()=>{controller?.abort();show(null)};
+    const load=async()=>{
+      reset();
+      if(document.hidden)return;
+      const request=new AbortController();
+      controller=request;
+      const {signal}=request;
+      const timer=setTimeout(()=>{if(!signal.aborted){request.abort();show({cart,error:"UNAVAILABLE"})}},12000);
+      try{
+        const data=await readCommerce(cart?null:forest.slug,signal);
+        if(!signal.aborted)show({cart,value:cart?readCart(data):readMenu(data)});
+      }catch(e){if(!signal.aborted)show({cart,error:e.message||"UNAVAILABLE"})}
+      finally{clearTimeout(timer)}
+    };
+    const restore=e=>{if(e.persisted)load()};
+    const events=[[window,"pagehide",reset],[window,"pageshow",restore],[document,"visibilitychange",load],[window,"storage",load],[window,"focus",load]];
+    events.forEach(([target,event,fn])=>target.addEventListener(event,fn));
+    load();
+    return ()=>{controller?.abort();events.forEach(([target,event,fn])=>target.removeEventListener(event,fn))};
+  },[cart,attempt]);
+  return [state?.cart===cart?state:null,()=>retry(n=>n+1)];
 }
 
-function ConnectedRetail(){
-  const [result,show]=useState(null),[attempt,retry]=useState(0),[filter,set]=useState(initialShopBrowse);
-  const [delivery,deliver]=useState(false),[selected,select]=useState(null);
-  const change=part=>set({...filter,page:1,...part});
-  useEffect(()=>{
-    const controller=new AbortController();
-    const clear=()=>{controller.abort();show(null);select(null);set(initialShopBrowse)};
-    const resume=event=>{if(event.persisted)retry(n=>n+1)};
-    window.addEventListener("pagehide",clear);
-    window.addEventListener("pageshow",resume);
-    fetch("/api/crays/member/retail",{cache:"no-store",credentials:"same-origin",redirect:"error",signal:controller.signal})
-        .then(async r=>r.ok?{items:readMenu(await r.json())}:{error:r.status})
-        .catch(()=>({error:503})).then(value=>{if(!controller.signal.aborted)show(value)});
-    return ()=>{controller.abort();window.removeEventListener("pagehide",clear);window.removeEventListener("pageshow",resume)};
-  },[attempt]);
-  const items=result?.items||[],matches=browseShopProducts(items,filter);
-  const first=(filter.page-1)*shopPageSize;
-  const heading=selected?selected.name:"Food & drinks";
-  const account=result?.error===401;
-  function detail(item){select(item);document.getElementById("retail-title")?.focus()}
-  return <section className="retail">
+function StoreStatus({path,error,retry}){
+  const title=path==="/cart"?"My cart":path==="/checkout"?"Checkout":"Food & drinks";
+  const signIn=error==="SIGN_IN";
+  return <section className="guest-store retail"><div>
     <p className="store-label">Crays Retail · Forest City</p>
-    <h1 id="retail-title" tabIndex={-1}>{heading}</h1>
-    {!selected&&<p className="method-intro">Choose pickup or local delivery.</p>}
-    <Method delivery={delivery} deliver={deliver}/>
-    {delivery&&<p role="status">Within Forest City only. Delivery booking is not available in this preview. <a href="/delivery">Delivery details</a></p>}
-    {!result?<p role="status">Loading products…</p>:result.error?<section>
-      <h2>{account?"Browse with your Crays account":result.error===403?"Retail access is unavailable for this account":"Products could not be loaded"}</h2>
-      <p>{account?"Sign in through Member to see the current selection.":"Check the connection or contact Member support. No order has been placed."}</p>
-      {account?<><a className="retail-link" href={member.shop}>Open Retail in Member <ArrowRight/></a> <a href="/account">Sign in or register</a></>:<><button onClick={()=>{show(null);retry(n=>n+1)}}>Try again</button> <a href={member.support}>Contact support</a></>}
-    </section>:selected?<section>
-      <button onClick={()=>detail(null)}>Back to products</button>
-      <div className="retail-detail"><img alt="" src={'/retail/images/'+selected.image}/><div>
-        <p>{selected.category}</p><h2>{money(selected.priceMinor)}</h2><p>{selected.status}</p>
-        <p>{forest.seller}</p>
-        {!delivery&&<a className="retail-link" href={memberProduct(selected.id)}>Check pickup in Member <ArrowRight/></a>}
-      </div></div></section>:<>
-      <div className="retail-fields">
-        <label><Search/><input aria-label="Search products" type="search" placeholder="Search products" value={filter.query} onChange={e=>change({query:e.target.value})}/></label>
-        <select aria-label="Category" value={filter.category} onChange={e=>change({category:e.target.value})}>
-        {["All categories",...new Set(items.map(p=>p.category))].map(c=><option key={c}>{c}</option>)}</select>
-        <select aria-label="Sort products" value={filter.sort} onChange={e=>change({sort:e.target.value})}>
-        {Object.entries({selection:"Featured","price-asc":"Lowest price","price-desc":"Highest price","name-asc":"Name A–Z","name-desc":"Name Z–A"}).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
-      </div>
-      <h2 aria-live="polite">{matches.length} {matches.length===1?"product":"products"}</h2>
-      {!matches.length&&<button onClick={()=>set(initialShopBrowse)}>Clear filters</button>}
-      <div className="retail-grid">{matches.slice(first,first+shopPageSize).map(p=><button key={p.id} onClick={()=>detail(p)}>
-        <img loading="lazy" src={'/retail/images/'+p.image} alt=""/><span>{p.category}</span><b>{p.name}</b>
-        <strong>{money(p.priceMinor)}</strong><span>{p.status}</span></button>)}</div>
-      {matches.length>shopPageSize&&<div className="retail-pages">
-        <button disabled={!first} onClick={()=>{change({page:filter.page-1});detail(null)}}>Previous</button>
-        {filter.page} / {Math.ceil(matches.length/shopPageSize)}
-        <button disabled={first+shopPageSize>=matches.length} onClick={()=>{change({page:filter.page+1});detail(null)}}>Next</button></div>}
-    </>}
+    <h1>{title}</h1>
+    <p role="status">{!error?"Checking store availability…":signIn?"Sign in with your Crays account to continue.":error==="DENIED"?"This account does not have access.":path==="/cart"?"Your shared cart could not be loaded.":path==="/checkout"?"Checkout could not be loaded. No order has been placed.":"The store cannot confirm products and availability right now."}</p>
+    {error&&<div className="item-actions">
+      {signIn?<a className="button button--light" href="/account">Sign in or register</a>:<button onClick={retry}>Try again</button>}
+      <a href={path==="/retail"?"/stores":"/retail"}>{path==="/retail"?"Store details":"Browse products"}</a>
+    </div>}
+  </div></section>;
+}
+
+export default function Retail({path="/retail"}){
+  const [params,update]=useState(null);
+  const [filter,set]=useState(initialShopBrowse);
+  const [delivery,deliver]=useState(false);
+  useEffect(()=>{
+    const sync=()=>{
+      const next=new URLSearchParams(location.search);
+      update(next);
+      deliver(next.get("method")==="delivery");
+      set({...initialShopBrowse,category:"All categories"});
+    };
+    sync();
+    window.addEventListener("popstate",sync);
+    return ()=>window.removeEventListener("popstate",sync);
+  },[path]);
+  const cart=path==="/cart"||path==="/checkout";
+  const [state,retry]=useStoreRead(cart);
+  if(!params||!state||state.error)return <StoreStatus path={path} error={state?.error} retry={retry}/>;
+  if(cart)return <Basket order={state.value} checkout={path==="/checkout"}/>;
+  const prices=state.value;
+  const code=params.get("product");
+  const section=params?.get("section");
+  const items=prices.filter(p=>section==="food"?!drinks.has(p.category):section==="drinks"?drinks.has(p.category):true);
+  const matches=browseShopProducts(items,filter);
+  const change=part=>set({...filter,page:1,...part});
+  const first=(filter.page-1)*shopPageSize;
+  const pages=Math.ceil(matches.length/shopPageSize);
+  function go(page){
+    set({...filter,page});
+    document.getElementById("result-count")?.focus();
+  }
+  if(code){
+    const item=prices.find(p=>p.id===code);
+    return <section className="retail">{item?<Summary key={item.id} item={item} delivery={delivery} deliver={deliver}/>:
+      <><h1>Product not found</h1><a href="/retail">Browse products</a></>}</section>;
+  }
+  return <section className="retail shop-list">
+    <p className="store-label">Crays Retail · Forest City</p>
+    <div className="list-heading"><h1>{section==="food"?"Food":section==="drinks"?"Drinks":"Food & drinks"}</h1>
+      <Method delivery={delivery} deliver={deliver}/>
+    </div>
+    <div className="retail-fields">
+      <label><Search/><input aria-label="Search products" type="search" placeholder="Search products" value={filter.query} onChange={e=>change({query:e.target.value})}/></label>
+      <select aria-label="Category" value={filter.category} onChange={e=>change({category:e.target.value})}>
+        {["All categories",...new Set(items.map(p=>p.category).sort())].map(c=><option key={c}>{c}</option>)}</select>
+      <select aria-label="Sort products" value={filter.sort} onChange={e=>change({sort:e.target.value})}>
+        {Object.entries(sorts).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
+    </div>
+    <div className="list-heading"><h2 aria-live="polite" tabIndex={-1} id="result-count">{matches.length} {matches.length===1?"product":"products"}</h2>
+      {(filter.query||filter.category!=="All categories"||section)&&<a href="/retail">Clear filters</a>}
+    </div>
+    <p className="item-note">Prices include applicable taxes. {delivery?"Local delivery costs US$3.50 per order within Forest City.":"Pickup at Crays Retail Forest City."}</p>
+    <div className="shop-cards">{matches.slice(first,first+shopPageSize).map(p=>
+      <a key={p.id} href={"/retail?product="+p.id+(delivery?"&method=delivery":"")}>
+        <img loading="lazy" src={image(p)} alt=""/>
+        <small>{p.category}</small><b>{p.name}</b>
+        <small>{p.status}</small><strong>{money(p.priceMinor)}</strong><span>View details <ArrowRight/></span>
+      </a>)}</div>
+    {pages>1&&<div className="retail-pages">
+      <button disabled={!first} onClick={()=>go(filter.page-1)}>Previous</button>
+      {filter.page} / {pages}
+      <button disabled={filter.page>=pages} onClick={()=>go(filter.page+1)}>Next</button></div>}
+    <p className="item-note">{forest.seller} · Forest City, Malaysia</p>
   </section>;
 }

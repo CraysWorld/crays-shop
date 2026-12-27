@@ -1,7 +1,7 @@
 'use client'
 import {useEffect, useState} from 'react'
 import {App} from './StoreApp'
-import {member, memberProduct} from './member'
+import {member} from './member'
 
 // Only the private Member host supplies the original reader and UI modules.
 // Keep this route local while the Shop preview has no qualified Member BFF.
@@ -54,12 +54,11 @@ function useAccount(readIdentity) {
 }
 
 function AccountNotice({identity, cart}) {
-  const sku = typeof window === 'undefined' ? '' : location.hash.match(/^#\/personal\/shop\/([^/]+)$/)?.[1]
-  const destination = cart ? member.cart : memberProduct(sku || '') || member.shop
+  const destination = "/account"
   return <section className="retail">
     <h1>{cart ? 'Your cart' : 'Retail'}</h1>
     {!identity ? <p role="status">Checking your account…</p> :
-      identity.kind === 'signed_out' ? <a href={destination}>Sign in to Member</a> :
+      identity.kind === 'signed_out' ? <a href={destination}>Sign in or register</a> :
       <p role="alert">Your account could not be verified. <a href={member.support}>Contact support</a></p>}
   </section>
 }

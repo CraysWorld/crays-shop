@@ -6,12 +6,11 @@ export const member = Object.freeze({
   login: origin + "/auth/login",
   signup: origin + "/auth/login?screen_hint=signup",
   team: origin + "/work/auth/login",
-  shop: origin + "/#/personal/shop",
-  cart: origin + "/personal/club#cart",
+  shop: "/retail",
+  cart: "/cart",
   payments: origin + "/personal/club#payments",
   support: origin + "/personal/club#support",
-  coffee: origin + "/#/personal/coffee",
 });
 export function memberProduct(sku: string) {
-  return /^CRAYS-RETAIL-[A-Z0-9-]{1,100}$/.test(sku) ? member.shop + "/" + sku : null;
+  return /^CRAYS-RETAIL-[A-Z0-9-]{1,100}$/.test(sku) ? member.shop + "?product=" + sku : null;
 }

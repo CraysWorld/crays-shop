@@ -25,7 +25,7 @@ const entry = `<!doctype html>
 <body>
   <main>
     <h1>Crays Retail</h1>
-    <p role="status">Opening your product in Member…</p>
+    <p role="status">Opening your product…</p>
     <a href="/shop">Browse Retail</a>
     <noscript>Enable JavaScript to open the product directly.</noscript>
   </main>
