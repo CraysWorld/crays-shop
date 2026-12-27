@@ -87,6 +87,7 @@ function Logo({ compact = false }) {
 function Header({signedIn,cartQuantity,accountHref="/account"}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
+  const menuRef = useRef(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -100,8 +101,17 @@ function Header({signedIn,cartQuantity,accountHref="/account"}) {
       setMenuOpen(false);
       menuButtonRef.current?.focus();
     };
+    const closeOutside = ({target}) => {
+      if (!menuRef.current?.contains(target) && !menuButtonRef.current?.contains(target)) setMenuOpen(false);
+    };
     document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
   }, [menuOpen]);
 
   return (
@@ -135,7 +145,7 @@ function Header({signedIn,cartQuantity,accountHref="/account"}) {
           </button>
         </div>
       </header>
-      <div id="mobile-menu" className={`mobile-menu ${menuOpen ? "is-open" : ""}`} aria-hidden={!menuOpen} inert={!menuOpen}>
+      <div ref={menuRef} id="mobile-menu" className={`mobile-menu ${menuOpen ? "is-open" : ""}`} aria-hidden={!menuOpen} inert={!menuOpen}>
         <nav aria-label="Mobile navigation">
           {navItems.map((item) => (
             <a key={item.href} href={item.href}>
@@ -227,7 +237,7 @@ function Footer() {
     <div className="footer-main">
       <div className="footer-brand"><Logo compact /></div>
       {columns.map(([title,links]) => <div key={title} className="footer-column">
-        <h3>{title}</h3>{links.map(([label,href]) => <a key={href} href={href}>{label}</a>)}
+        <h2>{title}</h2>{links.map(([label,href]) => <a key={href} href={href}>{label}</a>)}
       </div>)}
     </div>
     <div className="footer-legal">
@@ -338,7 +348,7 @@ export function App({pageContent = null, signedIn=false, cartQuantity=null, acco
   return (
     <div className="site-shell">
       <Header accountHref={accountHref} signedIn={signedIn} cartQuantity={cartQuantity} />
-      {pageContent !== null ? <div id="main" tabIndex={-1}>{pageContent}</div> : <main id="main">
+      {pageContent !== null ? <div id="main" tabIndex={-1}>{pageContent}</div> : <main id="main" tabIndex={-1}>
         <PageRouter />
       </main>}
       <Footer />

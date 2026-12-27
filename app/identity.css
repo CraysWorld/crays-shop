@@ -42,7 +42,7 @@
 .site-shell :is(.auto-section,.morning-campaign) .button{text-shadow:none}
 .site-shell .finder-band p{color:white}
 .site-shell .site-footer a,.site-shell .footer-legal button{font:400 15px/1.45 var(--display);min-height:32px}
-.site-shell .footer-column h3{font:700 17px/1.3 var(--display)}
+.site-shell .footer-column h2{font:700 17px/1.3 var(--display)}
 .site-shell .site-footer dialog{color:var(--ink);font-family:var(--display)}
 .site-shell :is(.page-hero,.stores-hero){min-height:calc(100vh - var(--store-head));min-height:calc(100dvh - var(--store-head))}
 .site-shell .stores-hero{display:flex;align-items:center;background:linear-gradient(90deg,#001525f7,#00152580),url('/assets/hero-storefront.png') center/cover}

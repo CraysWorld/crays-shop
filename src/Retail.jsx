@@ -68,7 +68,7 @@ function Basket({order,checkout}){
     {!order?<p>Your cart is empty.</p>:<>
       {order.lines.map((l,i)=><div className="summary-row" key={i}><span>{l.quantity} × {l.name}</span><strong>{money(l.total)}</strong></div>)}
       <div className="summary-row estimated">Order total <strong>{money(order.total)}</strong></div>
-      {checkout?<p>Payment is unavailable. No order has been placed.</p>:<a className="button button--dark" href="/checkout">Review order <ArrowRight/></a>}
+      {checkout?<p>Payment is unavailable. Check <a href="/orders">My purchases</a> for any earlier attempt.</p>:<a className="button button--dark" href="/checkout">Review order <ArrowRight/></a>}
     </>}
     <a className="back-products" href="/retail">Browse products <ArrowRight/></a>
   </section>;
@@ -83,9 +83,10 @@ function StoreStatus({path,error,retry,delivery,section}){
   return <section className="guest-store retail"><div>
     <p className="store-label">Crays Retail · Forest City{delivery?" · Delivery":""}</p>
     <h1>{title}</h1>
-    <p role="status">{!error?"Checking store availability…":signIn?"Sign in with your Crays account to continue.":error==="DENIED"?"This account does not have access.":path==="/cart"?"Your shared cart could not be loaded.":path==="/checkout"?"Checkout could not be loaded. No order has been placed.":"The store cannot confirm products and availability right now."}</p>
+    <p role="status">{!error?"Checking store availability…":signIn?"Sign in with your Crays account to continue.":error==="DENIED"?"This account does not have access.":path==="/cart"?"Your shared cart could not be loaded.":path==="/checkout"?"We couldn’t verify your checkout. Check My purchases before trying to order again.":"The store cannot confirm products and availability right now."}</p>
     {error&&<div className="item-actions">
       {signIn?<a className="button button--light" href="/account">Sign in or register</a>:<button onClick={retry}>Try again</button>}
+      {path==="/checkout"&&!signIn&&<a href="/orders">My purchases</a>}
       <a href={path==="/retail"?"/stores":"/retail"}>{path==="/retail"?"Store details":"Browse products"}</a>
     </div>}
   </div></section>;
