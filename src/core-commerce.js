@@ -5,6 +5,14 @@ const sha256Hash="sha256:3f9ad60e770a6df2bd84c8027f480eac95ee640f5ccc6c2bc6268a3
 export async function readCommerce(storeSlug,signal){
   const menu=storeSlug!==null;
   const input=menu?{contractVersion:"retail-menu.v1",sharedStoreSlug:storeSlug}:{contractVersion:"1.1.0"};
+  return readOperation(input,menu?"crays.member.retail-menu.v1":"crays.clubs.shared-cart-discovery.v1",signal);
+}
+
+export function readDirectory(signal){
+  return readOperation({contractVersion:"retail-directory.v1"},"crays.member.retail-directory.v1",signal);
+}
+
+async function readOperation(input,schema,signal){
   const res=await fetch(location.origin==="http://localhost:8990"?"/api/club-member/graphql":"/api/graphql",{
     method:"POST",credentials:"same-origin",cache:"no-store",redirect:"error",signal,
     headers:{"content-type":"application/json",accept:"application/graphql-response+json, application/json"},
@@ -13,9 +21,9 @@ export async function readCommerce(storeSlug,signal){
   const reply=await res.json().catch(()=>null);
   const code=reply?.errors?.[0]?.extensions?.code;
   if(res.status===401||code==="UNAUTHENTICATED"||code==="IDENTITY_BINDING_REQUIRED")throw Error("SIGN_IN");
-  if(code==="FORBIDDEN")throw Error("DENIED");
+  if(res.status===403||code==="FORBIDDEN")throw Error("DENIED");
   const payload=reply?.data?.clubMemberOwnCommerce;
-  if(!res.ok||reply?.errors?.length||payload?.schema!==(menu?"crays.member.retail-menu.v1":"crays.clubs.shared-cart-discovery.v1")||
+  if(!res.ok||reply?.errors?.length||payload?.schema!==schema||
      typeof payload.payloadJson!=="string"||payload.payloadJson.length>1048576)throw Error("UNAVAILABLE");
   return JSON.parse(payload.payloadJson);
 }

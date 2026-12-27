@@ -5,6 +5,7 @@ import {retailView,inSection} from "./shop-return.mjs";
 import {forest} from "./Locations";
 import {initialShopBrowse,browseShopProducts,shopPageSize} from "./shop-browse";
 import {memberProduct} from "./member";
+import {useStoreRead} from "./useStoreRead";
 import {readCommerce,readCart} from "./core-commerce";
 
 const money=n=>"US$"+(n/100).toFixed(2);
@@ -73,33 +74,8 @@ function Basket({order,checkout}){
   </section>;
 }
 
-function useStoreRead(cart){
-  const [state,show]=useState(null);
-  const [attempt,retry]=useState(0);
-  useEffect(()=>{
-    let controller;
-    const reset=()=>{controller?.abort();show(null)};
-    const load=async()=>{
-      reset();
-      if(document.hidden)return;
-      const request=new AbortController();
-      controller=request;
-      const {signal}=request;
-      const timer=setTimeout(()=>{if(!signal.aborted){request.abort();show({cart,error:"UNAVAILABLE"})}},12000);
-      try{
-        const data=await readCommerce(cart?null:forest.slug,signal);
-        if(!signal.aborted)show({cart,value:cart?readCart(data):readMenu(data)});
-      }catch(e){if(!signal.aborted)show({cart,error:e.message||"UNAVAILABLE"})}
-      finally{clearTimeout(timer)}
-    };
-    const restore=e=>{if(e.persisted)load()};
-    const events=[[window,"pagehide",reset],[window,"pageshow",restore],[document,"visibilitychange",load],[window,"storage",load],[window,"focus",load]];
-    events.forEach(([target,event,fn])=>target.addEventListener(event,fn));
-    load();
-    return ()=>{controller?.abort();events.forEach(([target,event,fn])=>target.removeEventListener(event,fn))};
-  },[cart,attempt]);
-  return [state?.cart===cart?state:null,()=>retry(n=>n+1)];
-}
+const loadCart=async signal=>readCart(await readCommerce(null,signal));
+const loadMenu=async signal=>readMenu(await readCommerce(forest.slug,signal));
 
 function StoreStatus({path,error,retry,delivery,section}){
   const title=path==="/cart"?"My cart":path==="/checkout"?"Checkout":section==="food"?"Food":section==="drinks"?"Drinks":"Food & drinks";
@@ -135,7 +111,7 @@ export default function Retail({path="/retail"}){
     return ()=>window.removeEventListener("popstate",sync);
   },[path]);
   const cart=path==="/cart"||path==="/checkout";
-  const [state,retry]=useStoreRead(cart);
+  const [state,retry]=useStoreRead(cart?loadCart:loadMenu);
   if(!params||!state||state.error)return <StoreStatus path={path} delivery={!cart&&delivery} section={cart?null:params?.get("section")} error={state?.error} retry={retry}/>;
   if(cart)return <Basket order={state.value} checkout={path==="/checkout"}/>;
   const prices=state.value;
