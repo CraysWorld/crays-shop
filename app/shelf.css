@@ -61,3 +61,10 @@
 .site-shell .guest-store .item-actions .button{color:var(--ink);text-decoration:none}
 .site-shell .guest-store .item-actions .button:hover{color:white}
 .summary-row span{overflow-wrap:anywhere;min-width:0}
+.order-list>div{max-width:980px;margin:auto;overflow-wrap:anywhere}
+.order-list p{max-width:60ch;margin-bottom:12px}
+.order-list ol{list-style:none;padding:0;margin-block:32px}
+.order-list li{display:grid;grid-template-columns:1.3fr 1fr auto;align-items:center;gap:12px 24px;padding:20px 0;border-block-start:1px solid #d5dce1}
+.order-list time{display:block;font-size:16px}
+.order-list .item-actions a{color:inherit;text-underline-offset:4px}
+@media(max-width:700px){.order-list li{grid-template-columns:1fr auto}.order-list li div{grid-column:1/-1}}

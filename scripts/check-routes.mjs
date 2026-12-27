@@ -3,7 +3,7 @@ const origin='http://127.0.0.1:'+(process.env.SHOP_TEST_PORT||'39180');
 const member='https://preview.d1n8ngocz28abe.amplifyapp.com';
 const cases={
 
- '/receipts':'/personal/club#payments','/orders':'/personal/club#payments',
+ '/receipts':'/personal/club#payments',
  '/support':'/personal/club#support','/contact-us':'/personal/club#support',
  '/store-feedback':'/personal/club#support',
 };
@@ -25,14 +25,14 @@ if(process.env.MEMBER_MENU) {
 }
 console.log('Route checks passed');
 
-for (const path of ['/cart','/checkout','/offers','/shop','/', '/account', '/en/account', '/food', '/drinks', '/stores', '/faq','/delivery','/returns','/imprint','/terms','/privacy','/contact','/retail']) {
+for (const path of ['/orders','/cart','/checkout','/offers','/shop','/', '/account', '/en/account', '/food', '/drinks', '/stores', '/faq','/delivery','/returns','/imprint','/terms','/privacy','/contact','/retail']) {
  const res=await fetch(origin+path);
  assert.equal(res.status,200);
  const html=await res.text();
  assert(!html.includes('member.crays.world'),path);
  assert(!html.includes(member+'/#/personal/shop')&&!html.includes(member+'/personal/club#cart'),path);
- for(const local of ["/retail","/cart"])assert(html.includes('href="'+local+'"'),path);
- for (const suffix of ['/personal/club#payments','/personal/club#support']) {
+ for(const local of ["/retail","/cart","/orders"])assert(html.includes('href="'+local+'"'),path);
+ for (const suffix of ['/personal/club#support']) {
    assert(html.includes('href="'+member+suffix+'"'),path+' '+suffix);
  }
  if(path.endsWith('account')) {

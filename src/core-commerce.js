@@ -46,3 +46,6 @@ export function readCart(result){
   });
   return {lines,total:order.totalMinorWithTax};
 }
+export function readHistory(signal){
+  return readOperation({contractVersion:"retail-history.v1"},"crays.member.retail-history.v1",signal);
+}

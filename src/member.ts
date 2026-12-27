@@ -8,7 +8,8 @@ export const member = Object.freeze({
   team: origin + "/work/auth/login",
   shop: "/retail",
   cart: "/cart",
-  payments: origin + "/personal/club#payments",
+  orders: "/orders",
+  receipts: origin + "/personal/club#payments",
   support: origin + "/personal/club#support",
 });
 export function memberProduct(sku: string) {

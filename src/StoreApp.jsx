@@ -1,4 +1,5 @@
 "use client";
+import {Orders} from "./Orders";
 import {usePathname} from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -29,7 +30,7 @@ const navItems = [
   { label: "Food", href: "/food" },
   { label: "Drinks", href: "/drinks" },
   { label: "Retail", href: "/retail" },
-  { label: "My purchases", href: member.payments },
+  { label: "My purchases", href: member.orders },
 ];
 
 const foodCategories = [
@@ -192,7 +193,7 @@ function MorningCampaign() {
 function MemberLinks() {
   const links = [
     ["My cart", "/cart", ShoppingBag],
-    ["My purchases", member.payments, Receipt],
+    ["My purchases", member.orders, Receipt],
     ["Member support", member.support, UserCircle],
   ];
   return <section className="member-shortcuts">
@@ -218,7 +219,7 @@ function Footer() {
   const dialog = useRef(null);
   const columns = [
     ["Explore", [["Food","/food"],["Drinks","/drinks"],["Find a store","/stores"]]],
-    ["Member", [["Retail","/retail"],["Shared cart","/cart"],["My purchases",member.payments]]],
+    ["Member", [["Retail","/retail"],["Shared cart","/cart"],["My purchases",member.orders]]],
     ["Help", [["Pickup & delivery","/delivery"],["Returns & refunds","/returns"],["Contact","/contact"],["FAQ","/faq"],["Messages",member.support],["My account","/account"]]],
     ["About", [["About Crays","/about"],["Privacy","/privacy"],["Terms","/terms"]]],
   ];
@@ -308,7 +309,7 @@ function HelpPage() {
     <h2>Can I request delivery?</h2><p>Local Crays delivery is planned for Forest City at US$3.50 per delivery. <a href="/delivery">Check delivery information</a>.</p><h2>Where is my cart?</h2>
     <p>Open your <a href="/cart">shared cart</a> to review items before paying.</p>
     <h2>How do I check an order?</h2>
-    <p>Check <a href={member.payments}>your purchases</a> or <a href={member.support}>contact support</a>.</p>
+    <p>Check <a href={member.orders}>your purchases</a> or <a href={member.support}>contact support</a>.</p>
   </section>;
 }
 
@@ -318,6 +319,7 @@ function TextPage({kind}) {
 
 function PageRouter() {
   const path = usePathname().replace(/\/+$/, "") || "/";
+  if (path === "/orders") return <Orders/>;
   if (path === "/") return <HomePage />;
   if (["/retail","/cart","/checkout","/shop","/offers"].includes(path) || path.startsWith("/shop/")) return <Retail path={path}/>;
   if (path === "/food") return <CategoryPage type="food" />;

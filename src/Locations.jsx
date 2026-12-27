@@ -66,7 +66,7 @@ export function Locations({onNavigate}){
 
 export function StorePhone({links,onNavigate,compact=false}){
  const options=compact?[[ShoppingBag,'My cart',links.cart],[Truck,'Pickup & delivery','/delivery']]:
-   [[ShoppingBag,'My cart',links.cart],[Receipt,'My purchases',links.payments],[MessageCircle,'Member support',links.support]]
+   [[ShoppingBag,'My cart',links.cart],[Receipt,'My purchases',links.orders],[MessageCircle,'Member support',links.support]]
  return <div className={'pocket'+(compact?' pocket-small':'')}>
    <div className="pocket-top"><span>Crays Retail</span><strong>Forest City</strong>
     <span>{forest.region} · {forest.currency}</span></div>
