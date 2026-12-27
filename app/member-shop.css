@@ -1,0 +1,29 @@
+.site-shell .retail-shop{
+ --web-ink:var(--ink);--web-muted:#496078;--web-rule:#d5dde3;--web-soft:#f5f7fa;--web-blue:var(--interaction);
+ --web-accent:var(--interaction);--web-red:var(--interaction);--web-primary:var(--interaction);
+ max-width:none;padding:0 0 64px
+}
+.retail-shop .gym-shopping-sections>*,.retail-shop>footer,.retail-shop .gym-shopping-product-detail{
+ margin-inline:auto;width:min(1440px,100% - var(--gutter)*2);min-width:0
+}
+.retail-shop .gym-shopping-sections>.gym-shopping-hero{
+ width:100%;margin:0;min-height:calc(100vh - var(--store-head));min-height:calc(100dvh - var(--store-head));
+ height:auto;border-radius:0;display:flex;align-items:center;
+ background:linear-gradient(90deg,#001525f7,#00152544),url('/assets/hero-storefront.png') center 26% / cover
+}
+.retail-shop .gym-shopping-hero>img{display:none}
+.retail-shop .gym-shopping-hero>div{padding:42px var(--gutter);width:min(100%,850px)}
+.retail-shop .gym-shopping-main .gym-shopping-hero h1{font-size:clamp(38px,5.3vw,82px);font-weight:400;line-height:1.04;letter-spacing:-.035em}
+.retail-shop .gym-shopping-main .gym-shopping-hero p{color:white}
+.retail-shop .gym-shopping-main .gym-shopping-hero .gym-design-action.primary{background:var(--interaction);color:white;border-color:transparent}
+.retail-shop .gym-shopping-product-detail{padding-top:32px}
+html:has(.retail-shop){scroll-behavior:auto}
+.retail-shop .gym-shopping-hero>div{background:linear-gradient(90deg,transparent,#00152522,transparent)}
+@media(max-width:820px){
+ .retail-shop .gym-shopping-sections>.gym-shopping-hero{background-image:linear-gradient(90deg,#001525d9,#00152580),url('/assets/hero-storefront.png')}
+}
+@media(max-width:560px){
+ .retail-shop .gym-shopping-search-row{grid-template-columns:minmax(0,1fr)}
+ .retail-shop .gym-shopping-search-row>*{grid-column:1}
+ .retail-shop .gym-shopping-detail-image{height:clamp(180px,32dvh,300px);padding:0;background:#f1f1f1}
+}

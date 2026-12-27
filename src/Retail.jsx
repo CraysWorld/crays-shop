@@ -27,7 +27,38 @@ export function readMenu(data){
       status:verified?stock[report.level]:"Availability not confirmed",image:p.image};
   });
 }
+function Method({delivery,deliver}){
+  return <div role="group" aria-label="Order method">
+      <button aria-pressed={!delivery} onClick={()=>deliver(false)}>Pickup</button>
+      <button aria-pressed={delivery} onClick={()=>deliver(true)}>Crays delivery · {money(forest.deliveryMinor)}</button>
+    </div>;
+}
+
+function GuestStore(){
+  const [delivery,deliver]=useState(false);
+  return <section className="retail guest-store">
+    <p className="store-label">CRAYS RETAIL · FOREST CITY</p>
+    <h1>Food & drinks</h1>
+    <p>Choose how to get your order.</p>
+    <Method delivery={delivery} deliver={deliver}/>
+    <div aria-live="polite">
+      {delivery ? <>
+        <p>Crays delivery within Forest City costs {money(forest.deliveryMinor)} per order. Delivery booking is not available yet.</p>
+        <a className="retail-link" href="/delivery">Delivery details <ArrowRight aria-hidden="true"/></a>
+      </> : <>
+        <p>Sign in to see products and pickup availability at Crays Retail Forest City.</p>
+        <a className="retail-link" href={member.shop}>Open Retail in Member <ArrowRight aria-hidden="true"/></a>
+        <a href="/account">Sign in or register</a>
+      </>}
+    </div>
+  </section>;
+}
+
 export default function Retail(){
+  return process.env.NEXT_PUBLIC_MEMBER_RETAIL==="same-origin" ? <ConnectedRetail/> : <GuestStore/>;
+}
+
+function ConnectedRetail(){
   const [result,show]=useState(null),[attempt,retry]=useState(0),[filter,set]=useState(initialShopBrowse);
   const [delivery,deliver]=useState(false),[selected,select]=useState(null);
   const change=part=>set({...filter,page:1,...part});
@@ -37,12 +68,9 @@ export default function Retail(){
     const resume=event=>{if(event.persisted)retry(n=>n+1)};
     window.addEventListener("pagehide",clear);
     window.addEventListener("pageshow",resume);
-    // Static previews have no session service. Never redirect API traffic to production.
-    if(process.env.NEXT_PUBLIC_MEMBER_RETAIL==="same-origin"){
-      fetch("/api/crays/member/retail",{cache:"no-store",credentials:"same-origin",redirect:"error",signal:controller.signal})
+    fetch("/api/crays/member/retail",{cache:"no-store",credentials:"same-origin",redirect:"error",signal:controller.signal})
         .then(async r=>r.ok?{items:readMenu(await r.json())}:{error:r.status})
         .catch(()=>({error:503})).then(value=>{if(!controller.signal.aborted)show(value)});
-    }else show({error:401});
     return ()=>{controller.abort();window.removeEventListener("pagehide",clear);window.removeEventListener("pageshow",resume)};
   },[attempt]);
   const items=result?.items||[],matches=browseShopProducts(items,filter);
@@ -54,10 +82,7 @@ export default function Retail(){
     <p className="store-label">Crays Retail · Forest City</p>
     <h1 id="retail-title" tabIndex={-1}>{heading}</h1>
     {!selected&&<p className="method-intro">Choose pickup or local delivery.</p>}
-    <div role="group" aria-label="Order method">
-      <button aria-pressed={!delivery} onClick={()=>deliver(false)}>Pickup</button>
-      <button aria-pressed={delivery} onClick={()=>deliver(true)}>Crays delivery · {money(forest.deliveryMinor)}</button>
-    </div>
+    <Method delivery={delivery} deliver={deliver}/>
     {delivery&&<p role="status">Within Forest City only. Delivery booking is not available in this preview. <a href="/delivery">Delivery details</a></p>}
     {!result?<p role="status">Loading products…</p>:result.error?<section>
       <h2>{account?"Browse with your Crays account":result.error===403?"Retail access is unavailable for this account":"Products could not be loaded"}</h2>
