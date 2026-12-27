@@ -4,7 +4,7 @@
 .site-shell.store-home {
   --rail:max(5vw,(100vw - 1660px)/2);
   --dock:82px;
-  --ink:#061827;
+  --ink:#061728;
   --berry:#ff2959;
   --mini:400 clamp(10px,.8vw,14px)/1.4 "Store Krona",sans-serif;
   background:var(--ink);
@@ -27,10 +27,10 @@
   display:grid;
   min-height:100vh;min-height:100svh;
   grid-template-rows:auto minmax(min-content,1fr) auto auto;
-  background:radial-gradient(ellipse at 0% 106%,#52182e,transparent 52%),
-             radial-gradient(ellipse at 96% 87%,#0d4c9a,transparent 40%),var(--ink);
+  background:radial-gradient(ellipse 58% 36% at 0 94%,#44172e,transparent),
+             radial-gradient(ellipse 65% 40% at 95% 81%,#142f60,transparent),var(--ink);
 }
-.store-tape {display:flex;overflow:hidden;background:#fcf9f2;color:#041d36}
+.store-tape {position:relative;display:flex;overflow:hidden;background:#fcf9f2;color:#041d36}
 .store-tape div {
   display:flex;align-items:center;justify-content:space-around;flex:none;
   width:max(75vw,980px);height:clamp(34px,4.6svh,54px);
@@ -50,14 +50,15 @@
 .store-home .store-scene img {width:100%;height:100%;object-fit:cover;object-position:50% 33%;left:25%}
 .store-scene::after {
   content:"";
-  background:linear-gradient(0deg,var(--ink),transparent 31%),
+  background:linear-gradient(0deg,var(--ink),transparent 35%),
+             linear-gradient(90deg,#00234a4d,#00234a0f),
              linear-gradient(90deg,var(--ink) 25%,#061827b3 48%,#06182714 87%);
 }
 .store-echo {
   position:absolute;right:-4vw;bottom:3%;z-index:1;
-  width:40vw;aspect-ratio:4;opacity:.38;background:#ff1c55;
+  width:min(46vw,82svh);aspect-ratio:4;opacity:.33;background:#ff1c55;
   mask:url(/assets/crays-logo.svg) center/contain no-repeat;
-  transform:rotate(-8deg);
+  transform:rotate(-3deg);
 }
 .store-home .store-intro h1 {
   margin:0;color:var(--berry);
@@ -125,15 +126,27 @@
 .store-address a {display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px}
 .store-breakfast,.store-members {position:relative;isolation:isolate;overflow:hidden}
 .store-breakfast {
-  text-align:center;padding:clamp(72px,8vw,150px) var(--rail) 5vw;
-  background:linear-gradient(#fff1 1px,transparent 1px) center/84px 84px,
-    linear-gradient(90deg,#ffffff09 1px,transparent 1px) center/84px 84px,
-    radial-gradient(ellipse at 93% -10%,#0b58af,transparent 70%),linear-gradient(#102d58,#071426);
+  text-align:center;padding:clamp(92px,11vw,190px) var(--rail) clamp(58px,6vw,112px);
+  background:radial-gradient(ellipse 66% 76% at 96% 17%,#0d4da3,transparent),
+    radial-gradient(ellipse 50% 64% at 0 29%,#103876,transparent),
+    linear-gradient(#071e42,#041a3a 69%,#08162c);
 }
-.store-breakfast::before,.store-members::before {
-  position:absolute;top:-.24em;left:-.4em;white-space:nowrap;z-index:-1;
-  font:900 9vw/1.2 var(--display);opacity:.045;
-  content:"FOREST CITY / CRAYS STORE / FOREST CITY";
+.store-breakfast::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/72px 72px,
+    linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/72px 72px;
+  mask-image:linear-gradient(black 68%,transparent);
+}
+.store-banner {
+  position:absolute;display:flex;top:clamp(14px,2vw,40px);left:0;
+  white-space:nowrap;pointer-events:none;user-select:none;z-index:-1;
+  font:900 clamp(54px,8.5vw,150px)/1 var(--display);
+  color:#ffffff12;letter-spacing:-.03em;
+}
+.store-banner span {flex:none;min-width:100vw;padding-right:.22em}
+.store-members .store-banner {
+  top:clamp(16px,2.1vw,44px);color:#ffffff30;
+  font-size:clamp(40px,6vw,108px);
 }
 .store-home .store-breakfast .eyebrow {display:inline-block;margin:0;color:#ff88a5}
 .store-breakfast h2,.store-members h2 {margin:3vw 0 2vw;font:900 clamp(48px,8vw,148px)/.95 var(--display);letter-spacing:-.04em}
@@ -150,9 +163,15 @@
 .store-members {
   display:grid;grid-template-columns:1fr .93fr;grid-template-rows:1fr 1fr;
   padding:10vw max(11vw,(100vw - 1200px)/2) 7vw;gap:22px 6vw;
-  background:radial-gradient(ellipse at 24% 48%,#631636,transparent 68%),linear-gradient(#071426,#27152a,#040d17);
+  background:radial-gradient(ellipse 63% 46% at 0 51%,#701436,transparent),
+    radial-gradient(ellipse 50% 45% at 98% 43%,#4c203c,transparent),
+    linear-gradient(#08162c,#27152a 13%,#1d1020 73%,#060c16);
 }
-.store-members::before{content:"My shopping / Crays Member / My shopping";top:0;font-size:6.7vw}
+.site-shell.store-home .site-footer {
+  background:radial-gradient(ellipse 55% 78% at 92% 91%,#092349,transparent),
+    linear-gradient(#060c16,#020508);
+  border-block:0;box-shadow:none;
+}
 .store-home .store-members .eyebrow {padding:0;border:none;background:none;font-size:14px;margin:0}
 .store-members>div:first-child{align-self:end}
 .store-members h2{font-size:clamp(56px,6.6vw,114px);margin:2vw 0}
@@ -227,14 +246,36 @@
   .store-ribbon a{height:29svh;padding:8px}
   .store-ribbon span{font-size:12px;gap:5px}
 }
-@media(prefers-reduced-motion:no-preference){
-  .store-tape div{animation:tape-in 4.5s ease-out both}
-  .store-echo{animation:mark-in 1.2s ease-out both}
-  @keyframes tape-in{from{transform:translateX(-22%)}to{transform:none}}
-  @keyframes mark-in{from{opacity:0;transform:translateX(24%) rotate(-8deg)}}
+/* Each repeat moves by its own width, including its trailing space. */
+.store-tape .tape-control {
+  position:absolute;right:0;inset-block:0;z-index:1;
+  display:grid;place-items:center;width:44px;background:var(--paper);
+  color:var(--night);border:0;box-shadow:-10px 0 12px var(--paper);
+  cursor:pointer;
 }
-@media(prefers-reduced-motion:reduce){.store-ribbon a,.store-trio a{transition:none}}
-
+.store-tape .tape-control svg {width:16px;height:16px;fill:currentColor}
+.store-home .store-tape .tape-control:focus-visible {outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){
+  .store-tape div {animation:store-loop 27s linear infinite}
+  .store-breakfast .store-banner span {animation:store-loop 38s linear infinite}
+  .store-members .store-banner span {animation:store-loop 46s linear infinite reverse}
+  .store-echo {animation:store-drift 14s ease-in-out infinite}
+  @keyframes store-loop {to{transform:translate3d(-100%,0,0)}}
+  @keyframes store-drift {
+    0%,100% {transform:translate3d(0,0,0) rotate(-3deg)}
+    50% {transform:translate3d(-3vw,-1.2svh,0) rotate(1deg)}
+  }
+}
+@media(hover:hover) {
+  .store-tape:hover div {animation-play-state:paused}
+}
+.store-home:has(.tape-control[aria-pressed="true"]) :is(.store-tape div,.store-echo,.store-banner span) {
+  animation-play-state:paused;
+}
+@media(prefers-reduced-motion:reduce){
+  .store-ribbon a,.store-trio a{transition:none}
+  .store-tape .tape-control{display:none}
+}
 @media(max-width:365px){
   .store-actions a{padding:7px 10px;font-size:13px;gap:4px}
   .store-home .store-lead{font-size:14px}

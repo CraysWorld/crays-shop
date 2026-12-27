@@ -14,13 +14,16 @@ async function check(path,dest){
  await res.body?.cancel();
 }
 for(const [path,dest] of Object.entries(cases)) await check(path+'?returnTo=ignored',dest);
-for(const path of ['/unknown-page','/shop/invalid','/shop/CRAYS-COFFEE-ONE','/shop/CRAYS-RETAIL-ABC/b']) await check(path);
-if(process.env.MEMBER_MENU) {
+for(const path of ['/unknown-page','/shop/invalid','/shop/CRAYS-COFFEE-','/shop/CRAYS-RETAIL-ABC/b']) await check(path);
+for(const file of [process.env.MEMBER_MENU,process.env.COFFEE_MENU].filter(Boolean)){
  const {readFile}=await import('node:fs/promises');
- const menu=JSON.parse(await readFile(process.env.MEMBER_MENU));
+ const menu=JSON.parse(await readFile(file));
  const ids=new Set(menu.products.map(x=>x.sku));
  assert.equal(ids.size,menu.products.length);
- for(const id of ids) await check('/shop/'+id,'/retail?product='+id);
+ for(const id of ids){
+   await check('/shop/'+id,'/retail?product='+id);
+   if(id.startsWith('CRAYS-COFFEE-'))await check('/shop/'+id+'?method=delivery&section=coffee&quantity=2','/retail?product='+id+'&section=coffee&method=delivery');
+ }
  console.log(ids.size,'distinct Member product routes');
 }
 console.log('Route checks passed');

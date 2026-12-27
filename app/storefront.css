@@ -103,3 +103,9 @@
 .site-shell .morning-campaign h2 span {color:var(--punch)}
 .site-shell .morning-campaign .button--light,.site-shell .finder-band .button--light {background:var(--sun);color:var(--night)}
 .site-shell .morning-campaign .button--light:hover,.site-shell .finder-band .button--light:hover {background:white}
+.store-home .store-nav{gap:clamp(14px,1.65vw,24px)}
+.site-shell .shop-list .shop-cards a {border-radius:18px;background:white}
+.site-shell .shop-list .shop-cards img {object-fit:contain;background:#f6f3eb}
+.site-shell .shop-list .shop-cards span {border-radius:32px}
+.site-shell .shop-list .shop-cards strong {font-weight:900}
+.site-shell .shop-list h1,.site-shell .store-summary h1 {font-family:var(--display);font-weight:900}

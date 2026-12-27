@@ -2,14 +2,15 @@
 import {useEffect,useState} from "react";
 import {ArrowRight,ArrowLeft,Search,MapPin,Truck} from "lucide-react";
 import {retailView,inSection} from "./shop-return.mjs";
+import {projectRetailDirectory} from "./directory.mjs";
 import {forest} from "./Locations";
 import {initialShopBrowse,browseShopProducts,shopPageSize} from "./shop-browse";
 import {memberProduct} from "./member";
 import {useStoreRead} from "./useStoreRead";
-import {readCommerce,readCart} from "./core-commerce";
+import {readCommerce,readCart,readStoreMenu} from "./core-commerce";
 
 const money=n=>"US$"+(n/100).toFixed(2);
-const image=p=>"/retail/images/"+p.image;
+const image=p=>(p.id.startsWith("CRAYS-COFFEE-")?"/retail/coffee/":"/retail/images/")+p.image;
 
 const sorts={selection:"Featured","price-asc":"Lowest price","price-desc":"Highest price","name-asc":"Name A–Z","name-desc":"Name Z–A"};
 
@@ -17,21 +18,23 @@ const stock={IN_STOCK:"In stock",LOW_STOCK:"Low stock",OUT_OF_STOCK:"Out of stoc
 // Match the existing Member retail read contract. A catalogue does not authorise a sale.
 export function readMenu(data){
   const store=data?.store;
-  if(store?.slug!==forest.slug||store.seller!==forest.seller||store.country!==forest.country||
-     store.name!==forest.name||store.timezone!==forest.timezone||store.sellerId!=="3"||store.fulfillment!=="pickup"||
-     data.currency!==forest.currency||data.pricesApproved!==true||!Array.isArray(data.products)||
+  if(store?.slug!==forest.slug||data.pricesApproved!==true||!Array.isArray(data.products)||
      new Set(data.products.map(p=>p.sku)).size!==data.products.length)throw Error("Invalid menu");
+  projectRetailDirectory([data]);
   return data.products.map(p=>{
+    const coffee=p.sku?.startsWith("CRAYS-COFFEE-");
+    const extension=coffee?/^[a-z0-9_-]+[.](png|avif|jpeg)$/i:/^[a-z0-9_-]+[.]webp$/i;
     if(typeof p.sku!=="string"||!memberProduct(p.sku)||typeof p.name!=="string"||!p.name.trim()||
        typeof p.category!=="string"||!p.category.trim()||typeof p.image!=="string"||
-       !/^[a-z0-9_-]+\.webp$/i.test(p.image)||!Number.isSafeInteger(p.priceMinor)||
-       p.priceMinor<=0||p.priceMinor%25!==0)throw Error("Invalid listing");
+       !extension.test(p.image)||!Number.isSafeInteger(p.priceMinor)||
+       p.priceMinor<=0)throw Error("Invalid listing");
     const report=p.reportedStock;
     const verified=p.bindingState==="matched"&&Object.hasOwn(stock,report?.level)&&Number.isFinite(Date.parse(report.observedAt));
     if(p.offer!==null&&(!verified||!p.offer||p.offer.stock!==report.level||report.level==="OUT_OF_STOCK"||
        !/^[1-9][0-9]{0,199}$/.test(p.offer.variantId)))throw Error("Invalid offer");
+    const showStock=verified&&(p.offer!==null||report.level==="OUT_OF_STOCK");
     return {id:p.sku,name:p.name,category:p.category,priceMinor:p.priceMinor,currency:data.currency,
-      stock:verified?report.level:null,status:verified?stock[report.level]:"Availability not confirmed",image:p.image};
+      stock:showStock?report.level:null,status:showStock?stock[report.level]:verified?"Ordering unavailable":"Availability not confirmed",image:p.image};
   });
 }
 
@@ -75,10 +78,10 @@ function Basket({order,checkout}){
 }
 
 const loadCart=async signal=>readCart(await readCommerce(null,signal));
-const loadMenu=async signal=>readMenu(await readCommerce(forest.slug,signal));
+const loadMenu=async signal=>readMenu(await readStoreMenu(forest.slug,null,signal));
 
 function StoreStatus({path,error,retry,delivery,section}){
-  const title=path==="/cart"?"My cart":path==="/checkout"?"Checkout":section==="food"?"Food":section==="drinks"?"Drinks":"Food & drinks";
+  const title=path==="/cart"?"My cart":path==="/checkout"?"Checkout":section==="coffee"?"Crays Coffee":section==="food"?"Food":section==="drinks"?"Drinks":"Food & drinks";
   const signIn=error==="SIGN_IN";
   return <section className="guest-store retail"><div>
     <p className="store-label">Crays Retail · Forest City{delivery?" · Delivery":""}</p>
@@ -87,6 +90,7 @@ function StoreStatus({path,error,retry,delivery,section}){
     {error&&<div className="item-actions">
       {signIn?<a className="button button--light" href="/account">Sign in or register</a>:<button onClick={retry}>Try again</button>}
       {path==="/checkout"&&!signIn&&<a href="/orders">My purchases</a>}
+      {path==="/retail"&&section!=="coffee"&&<a href={retailView(null,"coffee",delivery)}>Browse Crays Coffee</a>}
       <a href={path==="/retail"?"/stores":"/retail"}>{path==="/retail"?"Store details":"Browse products"}</a>
     </div>}
   </div></section>;
@@ -112,13 +116,14 @@ export default function Retail({path="/retail"}){
     return ()=>window.removeEventListener("popstate",sync);
   },[path]);
   const cart=path==="/cart"||path==="/checkout";
+  const coffee=!cart&&params?.get("section")==="coffee";
   const [state,retry]=useStoreRead(cart?loadCart:loadMenu);
   if(!params||!state||state.error)return <StoreStatus path={path} delivery={!cart&&delivery} section={cart?null:params?.get("section")} error={state?.error} retry={retry}/>;
   if(cart)return <Basket order={state.value} checkout={path==="/checkout"}/>;
   const prices=state.value;
   const code=params.get("product");
-  const section=params?.get("section");
-  const items=prices.filter(p=>inSection(p.category,section));
+  const section=coffee?"coffee":params?.get("section");
+  const items=prices.filter(p=>coffee?p.id.startsWith("CRAYS-COFFEE-"):inSection(p.category,section));
   const matches=browseShopProducts(items,filter);
   const change=part=>set({...filter,page:1,...part});
   const first=(filter.page-1)*shopPageSize;
@@ -134,9 +139,10 @@ export default function Retail({path="/retail"}){
   }
   return <section className="retail shop-list">
     <p className="store-label">Crays Retail · Forest City</p>
-    <div className="list-heading"><h1>{section==="food"?"Food":section==="drinks"?"Drinks":"Food & drinks"}</h1>
+    <div className="list-heading"><h1>{section==="coffee"?"Crays Coffee":section==="food"?"Food":section==="drinks"?"Drinks":"Food & drinks"}</h1>
       <Method delivery={delivery} deliver={deliver}/>
     </div>
+    {!items.length&&<p role="status">No products in this section at Forest City right now.</p>}
     <div className="retail-fields">
       <label><Search/><input aria-label="Search products" type="search" placeholder="Search products" value={filter.query} onChange={e=>change({query:e.target.value})}/></label>
       <select aria-label="Category" value={filter.category} onChange={e=>change({category:e.target.value})}>
@@ -145,7 +151,7 @@ export default function Retail({path="/retail"}){
         {Object.entries(sorts).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
     </div>
     <div className="list-heading"><h2 aria-live="polite" tabIndex={-1} id="result-count">{matches.length} {matches.length===1?"product":"products"}</h2>
-      {(filter.query||filter.category!=="All categories"||section)&&<a href={retailView(null,null,delivery)}>Clear filters</a>}
+      {(filter.query||filter.category!=="All categories"||(!coffee&&section))&&<a href={retailView(null,coffee?"coffee":null,delivery)}>Clear filters</a>}
     </div>
     <p className="item-note">Prices include applicable taxes. {delivery?"Local delivery costs US$3.50 per order within Forest City.":"Pickup at Crays Retail Forest City."}</p>
     <div className="shop-cards">{matches.slice(first,first+shopPageSize).map(p=>

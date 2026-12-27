@@ -17,7 +17,7 @@ export const member = Object.freeze({
 export type ProductQuery = { section?: string | string[]; method?: string | string[] };
 
 export function memberProduct(sku: string, query: ProductQuery = {}) {
-  if (!/^CRAYS-RETAIL-[A-Z0-9-]{1,100}$/.test(sku)) return null;
+  if (!/^CRAYS-(?:RETAIL|COFFEE)-[A-Z0-9-]{1,100}$/.test(sku)) return null;
   const section = typeof query.section === "string" ? query.section : null;
   const delivery = Array.isArray(query.method)
     ? query.method.includes("delivery")

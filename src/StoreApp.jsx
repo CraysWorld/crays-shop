@@ -22,7 +22,7 @@ import {
 } from "@phosphor-icons/react";
 
 import {Locations} from "./Locations";
-import Landing from "./Landing";
+import Landing, {StoreBanner} from "./Landing";
 import Retail from "./Retail";
 import {Information,topics} from "./Information";
 import {member} from "./member";
@@ -40,6 +40,7 @@ function BrowseLink(props) {
 const navItems = [
   { label: "Food", href: "/food" },
   { label: "Drinks", href: "/drinks" },
+  { label: "Crays Coffee", href: "/retail?section=coffee" },
   { label: "Retail", href: "/retail" },
   { label: "My purchases", href: member.orders },
 ];
@@ -67,10 +68,10 @@ const foodCategories = [
 
 const drinkCategories = [
   {
-    eyebrow: "TAKE A BREAK",
-    title: "Drinks on the go",
-    href: "/retail?section=drinks",
-    copy: "Find iced tea, cold-pressed juices and drinks for the road.",
+    eyebrow: "CRAYS COFFEE",
+    title: "Coffee at the Store",
+    href: "/retail?section=coffee",
+    copy: "Explore the full Crays Coffee range at the same prices, from espresso to seasonal matcha.",
     icon: Coffee,
   },
   {
@@ -136,6 +137,7 @@ function Header({signedIn,cartQuantity,accountHref="/account"}) {
         {pathname === "/" && <nav className="store-nav" aria-label="Shop">
           <a href="/food">Food</a>
           <a href="/drinks">Drinks</a>
+          <a href="/retail?section=coffee">Coffee</a>
           <a href="/stores">Locations</a>
         </nav>}
         <div className="header-actions">
@@ -217,6 +219,7 @@ function MorningCampaign() {
 
 function StoreBreakfast() {
   return <section className="store-breakfast">
+    <StoreBanner>FOREST CITY / CRAYS STORE / FOOD &amp; DRINKS /</StoreBanner>
     <p className="eyebrow">YOUR MORNING. YOUR STORE.</p>
     <h2><span>Mornings,</span><br/>made better.</h2>
     <p>Start with breakfast. Explore the food and drinks menu.</p>
@@ -225,7 +228,7 @@ function StoreBreakfast() {
     </BrowseLink>
     <div className="store-trio">
       {["coffee-croissant","sandwich-drink","donut-coffee"].map((item,i)=>
-        <BrowseLink key={item} href={i===2?"/drinks":"/food"}>
+        <BrowseLink key={item} href={i===2?"/retail?section=coffee":"/food"}>
           <img src={"/assets/offer-"+item+".webp"} alt="" loading="lazy"/>
           <span>{["Croissants","Sandwiches","Coffee"][i]} <ArrowRight/></span>
         </BrowseLink>)}
@@ -252,6 +255,7 @@ function MemberLinks() {
       {["hero-storefront","auto-checkout-store","morning-bundle"].map(name=>
         <img key={name} src={"/assets/"+name+".webp"} alt="" loading="lazy"/>)}
     </div>
+    <StoreBanner>My shopping / Crays Member / My shopping / Crays Member /</StoreBanner>
   </section>;
 }
 
@@ -265,7 +269,7 @@ function StoreFinderBand() {
 function Footer() {
   const dialog = useRef(null);
   const columns = [
-    ["Explore", [["Food","/food"],["Drinks","/drinks"],["Find a store","/stores"]]],
+    ["Explore", [["Food","/food"],["Drinks","/drinks"],["Crays Coffee","/retail?section=coffee"],["Find a store","/stores"]]],
     ["Member", [["Retail","/retail"],["Shared cart","/cart"],["My purchases",member.orders],["Invoices & receipts",member.receipts]]],
     ["Help", [["Pickup & delivery","/delivery"],["Returns & refunds","/returns"],["Contact","/contact"],["FAQ","/faq"],["Messages",member.support],["My account","/account"]]],
     ["About", [["About Crays","/about"],["Privacy","/privacy"],["Terms","/terms"]]],
@@ -332,7 +336,7 @@ function CategoryPage({ type }) {
               <h3>{title}</h3>
               <p>{copy}</p>
               <BrowseLink href={href || "/retail?section="+type}>
-                {isFood ? "Shop food" : "Shop drinks"} <ArrowUpRight />
+                {href?.endsWith("=coffee")?"Browse Crays Coffee":isFood ? "Shop food" : "Shop drinks"} <ArrowUpRight />
               </BrowseLink>
             </article>
           ))}

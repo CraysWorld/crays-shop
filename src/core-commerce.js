@@ -1,3 +1,5 @@
+import {projectRetailDirectory} from "./directory.mjs";
+
 // Fixed persisted operation registered by Core. Only the server selects the
 // account, Vendure deployment, stock scope and ERP mapping for this store.
 const operationName="ClubMemberOwnCommerce";
@@ -48,4 +50,43 @@ export function readCart(result){
 }
 export function readHistory(signal){
   return readOperation({contractVersion:"retail-history.v1"},"crays.member.retail-history.v1",signal);
+}
+
+// All sections use the same channel-scoped Member response. A menu from
+// the former file-backed provider cannot establish a Vendure assignment.
+export function currentPickupOffer(product,slug,now=Date.now()){
+  const offer=product?.offer;
+  if(!offer)return null;
+  if(!product.sku.startsWith("CRAYS-COFFEE-")){
+    if(offer.pickupStore!==undefined)return null;
+    if(offer.validUntil===undefined)return offer;
+    return typeof offer.validUntil==="string"&&Date.parse(offer.validUntil)>now?offer:null;
+  }
+  return slug==="crays-retail-forest-city"&&offer.pickupStore===slug&&
+    typeof offer.validUntil==="string"&&Date.parse(offer.validUntil)>now?offer:null;
+}
+
+export async function readStoreMenu(slug,section,signal) {
+  const menu=await readCommerce(slug,signal);
+  if(menu?.source!=="vendure"||menu.store?.slug!==slug||menu.currency!=="USD"||
+    menu.pricesApproved!==true||!Array.isArray(menu.products))throw Error("UNAVAILABLE");
+  // Verify the same operator and store as the location picker before any
+  // section filter, including Coffee products fulfilled by Retail.
+  projectRetailDirectory([menu]);
+  const variants=new Set(),skus=new Set();
+  for(const p of menu.products){
+    if(!p||typeof p.sku!=="string"||!/^CRAYS-(RETAIL|COFFEE)-[A-Z0-9-]{1,100}$/.test(p.sku)||
+      skus.has(p.sku)||typeof p.variantId!=="string"||!/^[1-9][0-9]{0,199}$/.test(p.variantId)||
+      variants.has(p.variantId)||p.bindingState!=="matched"||
+      !Number.isSafeInteger(p.priceMinor)||p.priceMinor<1||
+      !["IN_STOCK","LOW_STOCK","OUT_OF_STOCK"].includes(p.reportedStock?.level)||
+      !Number.isFinite(Date.parse(p.reportedStock.observedAt))||
+      (p.offer!==null&&(p.offer?.variantId!==p.variantId||p.offer.stock!==p.reportedStock.level||
+        p.reportedStock.level==="OUT_OF_STOCK")))throw Error("UNAVAILABLE");
+    p.offer=currentPickupOffer(p,slug);
+    skus.add(p.sku);
+    variants.add(p.variantId);
+  }
+  if(section==="coffee")return {...menu,products:menu.products.filter(p=>p.sku.startsWith("CRAYS-COFFEE-"))};
+  return menu;
 }

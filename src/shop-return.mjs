@@ -9,8 +9,8 @@ export function shopReturnView({pathname,search}) {
   const input = new URLSearchParams(search);
   const selected = new URLSearchParams();
   for (const [key,allowed] of [
-    ["product", /^CRAYS-RETAIL-[A-Z0-9-]{1,100}$/],
-    ["section", /^(food|drinks)$/],
+    ["product", /^CRAYS-(?:RETAIL|COFFEE)-[A-Z0-9-]{1,100}$/],
+    ["section", /^(food|drinks|coffee)$/],
     ["method", /^delivery$/],
   ]) {
     const values = input.getAll(key);
@@ -28,14 +28,17 @@ export function retailView(product,section,delivery) {
   return shopReturnView({pathname:"/retail",search:params.toString()});
 }
 
+const coffee = new Set(["Seasonals","Signatures","Classics","Soft Drinks","Products"]);
 const drinks = new Set(["Cold-pressed juice","Sports drinks","Energy shots","Water","Frozen drinks","Iced tea","Fountain drinks","Energy drinks"]);
 export function inSection(category,section) {
+  if(section==="coffee")return coffee.has(category);
+  if(coffee.has(category))return section!=="food";
   return section === "drinks" ? drinks.has(category) : section !== "food" || !drinks.has(category);
 }
 
 // A browsing preference only. Never transfer order details to another page.
 const browsePaths = new Set(["/food","/drinks","/retail","/shop","/offers"]);
-const browseTargets = new Set(["/food","/drinks","/retail","/retail?section=food","/retail?section=drinks"]);
+const browseTargets = new Set(["/food","/drinks","/retail","/retail?section=food","/retail?section=drinks","/retail?section=coffee"]);
 export function browseHref(href, pathname, search) {
   if (!browsePaths.has(pathname) || !browseTargets.has(href)) return href;
   if (!new URLSearchParams(search).getAll("method").includes("delivery")) return href;

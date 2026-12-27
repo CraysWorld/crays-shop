@@ -1,4 +1,5 @@
-import {ArrowRight,ForkKnife,CupSoda,MapPin,Truck} from 'lucide-react'
+import {useState} from 'react'
+import {Pause, Play, ArrowRight,ForkKnife,CupSoda,MapPin,Truck} from 'lucide-react'
 
 const aisles = [
   ['/food','Food',ForkKnife,'offer-sandwich-drink'],
@@ -8,12 +9,24 @@ const aisles = [
 ]
 
 function StoreTape(){
-  return <div className="store-tape" aria-hidden="true">
-    {[0,1,2,3].map(n=><div key={n}>
+  const [paused,setPaused] = useState(false)
+  const label = paused ? 'Resume moving banners' : 'Pause moving banners'
+  return <div className="store-tape">
+    <button type="button" className="tape-control" aria-label={label} title={label}
+      aria-pressed={paused} onClick={()=>setPaused(value=>!value)}>
+      {paused ? <Play/> : <Pause/>}
+    </button>
+    {[0,1,2,3].map(n=><div key={n} aria-hidden="true">
       <span>Forest City</span><span>Malaysia</span>
       <span><img src="/assets/crays-mark.svg" alt=""/>Crays Store</span>
       <span>In fast. Out easy.</span><span>Pickup</span><span>Delivery · US$3.50</span>
     </div>)}
+  </div>
+}
+
+export function StoreBanner({children}){
+  return <div aria-hidden="true" className="store-banner">
+    <span>{children}</span><span>{children}</span>
   </div>
 }
 
