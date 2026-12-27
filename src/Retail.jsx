@@ -51,6 +51,7 @@ export default function Retail(){
   return <section className="retail">
     <p className="store-label">Crays Retail · Forest City</p>
     <h1 id="retail-title" tabIndex={-1}>{heading}</h1>
+    {!selected&&<p className="method-intro">Choose pickup or local delivery.</p>}
     <div role="group" aria-label="Order method">
       <button aria-pressed={!delivery} onClick={()=>deliver(false)}>Pickup</button>
       <button aria-pressed={delivery} onClick={()=>deliver(true)}>Crays delivery · US$3.50</button>

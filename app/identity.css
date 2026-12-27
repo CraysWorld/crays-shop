@@ -1,0 +1,81 @@
+@font-face{font-family:"Crays Medium";font-weight:500;src:url("/__crays-account/v1/fonts/avenir-medium.woff2") format("woff2");font-display:swap}
+.site-shell{
+ --black:#001525;--off-white:#fbfbfa;--crays-red:#ef1c4a;--display:Crays,Arial,sans-serif;
+ --ink:#041d37;--gutter:clamp(20px,4vw,72px);--interaction:#c90040;
+ font:400 16px/1.48 var(--display);color:var(--ink);background:var(--off-white)
+}
+.site-header{display:flex;align-items:center;justify-content:space-between;height:var(--store-head);padding-right:40px}
+.header-actions{gap:20px}
+.header-actions .account-link,.menu-button{font:500 10px/40px 'Crays Medium',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.header-actions .account-link{width:126px;padding:0;border:1px solid #ffffff50;background:#232323d1;border-radius:5px}
+.header-actions .basket-link{width:149px;font-size:13px;border-radius:5px}
+.header-actions .basket-link svg{width:20px;height:20px}
+.header-actions .menu-button{width:116px;height:60px;display:flex;align-items:center;justify-content:center;gap:16px}
+.header-actions .menu-button svg{width:23px}
+.mobile-menu{position:absolute;z-index:45;right:0;top:var(--store-head);width:min(440px,100%);display:none;background:#001525;box-shadow:0 12px 30px #0015252b;color:white}
+.mobile-menu.is-open{display:block;max-height:calc(100dvh - var(--store-head));overflow:auto}
+.mobile-menu nav{padding:16px 24px 24px}
+.mobile-menu a{display:flex;justify-content:space-between;align-items:center;font:400 21px/1.25 var(--display);padding:16px 0;border-bottom:1px solid #ffffff3d;text-decoration:none}
+.mobile-menu a:hover{text-decoration:underline}
+.site-shell :is(.button,.text-link){font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:normal}
+.site-shell .button{border-radius:999px;min-height:49px}
+.site-shell .button--dark{background:var(--interaction);color:#fff}
+.site-shell .button--dark:hover{background:#001525}
+.site-shell .button--light{color:var(--ink);background:white}
+.site-shell .button--light:hover{color:white;background:var(--interaction)}
+.site-shell .eyebrow,.retail .store-label{font:800 13.824px/1.35 var(--display);letter-spacing:.12em}
+.site-shell :is(.steps-section,.category-grid-section,.offers-section,.app-band,.text-page){background:var(--off-white);color:var(--ink)}
+.site-shell :is(.auto-section,.morning-campaign,.page-hero,.stores-hero,.finder-band,.site-footer){background:#001525;color:white}
+.site-shell :is(.auto-section,.morning-campaign,.page-hero,.stores-hero) .eyebrow{color:#fff}
+.site-shell :is(.page-hero,.stores-hero,.text-page) h1{font:400 clamp(40px,4.45vw,64px)/1.06 var(--display);letter-spacing:-.042em}
+.site-shell :is(.auto-section,.morning-campaign,.app-band,.section-heading,.finder-band) h2{font:400 clamp(36px,4.45vw,64px)/1.06 var(--display);letter-spacing:-.042em}
+.site-shell :is(.step-card,.category-grid article,.offer-card) h3{font:700 24px/1.25 var(--display);letter-spacing:-.035em}
+.site-shell :is(.step-card,.category-grid article,.offer-card){border-radius:18px;border:1px solid #e0e5e9;background:white;color:var(--ink)}
+.site-shell :is(.step-card,.category-grid article) p:not(.eyebrow){font:400 16px/1.5 var(--display);color:#354e61}
+.site-shell .step-number,.site-shell .category-grid article a,.site-shell .text-page .eyebrow{color:var(--interaction)}
+.site-shell :is(.steps-section,.category-grid-section,.offers-section,.finder-band,.site-footer,.text-page,.stores-hero,.app-band__content,.page-hero>div){padding-inline:var(--gutter)}
+.site-shell :is(.auto-section,.morning-campaign){display:flex;align-items:center}
+.site-shell :is(.auto-section__content,.morning-campaign__content){width:min(46%,640px);padding:64px 32px 64px var(--gutter);text-shadow:0 2px 6px #001525}
+.site-shell :is(.auto-section__background,.morning-campaign>img){filter:saturate(.74) contrast(.94) brightness(.91)}
+.site-shell :is(.auto-section,.morning-campaign)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#001525ef,transparent 76%);pointer-events:none}
+.site-shell .auto-section__phone{left:45%}
+.site-shell :is(.auto-section,.morning-campaign) .button{text-shadow:none}
+.site-shell .finder-band p{color:white}
+.site-shell .site-footer a,.site-shell .footer-legal button{font:400 15px/1.45 var(--display);min-height:32px}
+.site-shell .footer-column h3{font:700 17px/1.3 var(--display)}
+.site-shell .site-footer dialog{color:var(--ink);font-family:var(--display)}
+.site-shell :is(.page-hero,.stores-hero){min-height:calc(100vh - var(--store-head));min-height:calc(100dvh - var(--store-head))}
+.site-shell .stores-hero{display:flex;align-items:center;background:linear-gradient(90deg,#001525f7,#00152580),url('/assets/hero-storefront.png') center/cover}
+.site-shell .page-hero{grid-template-columns:52% 48%;align-items:stretch}
+.site-shell .page-hero>div{align-self:center}
+.site-shell .page-hero>img{min-height:0;height:100%;max-height:none;object-fit:cover}
+.retail .retail-link+a{display:inline-flex;align-items:center;min-height:44px;margin-left:8px}
+.retail>h1{line-height:1.06;letter-spacing:-.04em;margin-bottom:18px}
+.retail .store-label{color:var(--interaction);margin-bottom:20px}
+.retail .method-intro{margin:0 0 20px}
+.retail button[aria-pressed=true]{background:var(--interaction);border-color:var(--interaction)}
+.retail button[aria-pressed=false]{border-color:var(--ink)}
+@media(max-width:820px){
+ .site-header{padding:0 8px 0 12px}
+ .header-actions{gap:8px}
+ .header-actions .account-link{width:78px;background:#001b2cb8}
+ .header-actions .basket-link{width:44px;color:white;background:transparent}
+ .header-actions .basket-link:hover{color:white}
+ .header-actions .menu-button{width:48px}
+ .header-actions span{display:none}
+ .site-shell :is(.auto-section__content,.morning-campaign__content){width:100%;padding:48px 20px}
+ .site-shell .auto-section__phone{left:4%}
+ .site-shell .auto-section::after{display:none}
+ .site-shell .morning-campaign::after{background:linear-gradient(#001525f7,transparent 90%)}
+ .site-shell .morning-campaign{align-items:flex-start}
+ .site-shell .page-hero{grid-template-columns:100%;grid-template-rows:auto minmax(180px,1fr)}
+ .site-shell .page-hero>div{padding-block:32px}
+ .site-shell .page-hero>img{height:0;min-height:100%}
+ .site-shell :is(.page-hero,.stores-hero,.text-page) h1,.retail>h1{font-size:clamp(32px,10.5vw,52px);line-height:1.08}
+ .site-shell :is(.auto-section,.morning-campaign,.app-band,.section-heading,.finder-band) h2{font-size:clamp(32px,9vw,48px)}
+ .retail{padding-top:26px;font-size:16px}
+ .retail .store-label{font-size:13px;line-height:1.4;margin-bottom:22px}
+ .retail button[aria-pressed]{min-height:47px;font-size:12px}
+ .retail-grid button{background:transparent;padding-inline:0;border:none}
+ .retail-grid img{border-radius:14px}
+}

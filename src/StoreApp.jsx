@@ -20,6 +20,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 
+import Landing from "./Landing";
 import Retail from "./Retail";
 import {Information,topics} from "./Information";
 import {member} from "./member";
@@ -110,24 +111,12 @@ function Header() {
 
       <header className="site-header">
         <Logo />
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
         <div className="header-actions">
-          <a className="store-link" aria-label="Find a store" href="/stores">
-            <MapPin weight="bold" />
-            <span>Find a store</span>
-          </a>
-          <a className="account-link" href="/account" aria-label="My account">
-            <UserCircle weight="regular" />
-            <span>My account</span>
+          <a className="account-link" href="/account" aria-label="Log in to My account">
+            Log in
           </a>
           <a className="basket-link" href={member.cart} aria-label="View shared cart">
-            <Basket />
+            <Basket /><span>Cart</span>
           </a>
           <button
             className="menu-button"
@@ -138,7 +127,7 @@ function Header() {
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
-            {menuOpen ? <X /> : <List />}
+            <span>Menu</span>{menuOpen ? <X /> : <List />}
           </button>
         </div>
       </header>
@@ -164,71 +153,23 @@ function Header() {
   );
 }
 
-function ServiceRibbon() {
-  const services = [
-    [ForkKnife, "Food"],
-    [Drop, "Drinks"],
-    [MapPin, "Forest City"],
-    [Basket, "Member cart"],
-  ];
-  return (
-    <div className="service-ribbon" aria-label="Crays Store services">
-      {services.map(([Icon, label]) => (
-        <div className="service-item" key={label}>
-          <Icon />
-          <span>{label}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function HomeHero() {
-  return (
-    <section className="home-hero">
-      <div className="home-hero__image">
-        <img
-          src="/assets/hero-storefront.png"
-          alt="Two customers walking past a Crays Store at dusk"
-          fetchPriority="high"
-        />
-      </div>
-      <div className="home-hero__content">
-        <p className="eyebrow">FOREST CITY · MALAYSIA</p>
-        <h1>EVERYTHING HERE. RIGHT NEAR.</h1>
-        <p className="hero-copy">
-          Food and drinks in Forest City. Explore pickup and local Crays delivery.
-        </p>
-        <div className="button-row">
-          <a className="button button--dark" href="/retail">
-            Open Retail
-          </a>
-          <a className="text-link text-link--dark" href={member.cart}>
-            View my cart
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function PickupSteps() {
   const steps = [
     {
       number: "01",
-      title: "CHOOSE",
-      copy: "Open Retail in Member to see the current selection.",
+      title: "Choose",
+      copy: "Choose food and drinks from Crays Retail.",
       icon: DeviceMobile,
     },
     {
       number: "02",
-      title: "REVIEW",
+      title: "Review",
       copy: "Check your items, order method and total.",
       icon: Basket,
     },
     {
       number: "03",
-      title: "RECEIVE",
+      title: "Receive",
       copy: "Check your order status for collection or delivery.",
       icon: Receipt,
     },
@@ -245,11 +186,11 @@ function PickupSteps() {
         <div className="auto-section__content">
           <p className="eyebrow">CRAYS RETAIL</p>
           <h2>
-            SIGN IN.
+            Sign in.
             <br />
-            CHOOSE.
+            Choose.
             <br />
-            GET IT.
+            Get it.
           </h2>
           <p>
             Use your Crays account to browse Retail and check your shared cart.
@@ -294,7 +235,7 @@ function AppBand() {
   return (
     <section className="app-band">
       <div className="app-band__content">
-        <h2>YOUR STORE IN YOUR POCKET.</h2>
+        <h2>Your store in your pocket.</h2>
         <p>Find your purchases and contact support in Member.</p>
         <a className="button button--dark" href={member.payments}>
           My purchases
@@ -319,7 +260,7 @@ function MorningCampaign() {
       />
       <div className="morning-campaign__content">
         <p className="eyebrow">YOUR MORNING. YOUR STORE.</p>
-        <h2>MORNINGS, MADE BETTER.</h2>
+        <h2>Mornings, made better.</h2>
         <p>Start with breakfast. Check today’s selection in Retail.</p>
         <a className="button button--light" href="/stores">
           Find a store
@@ -331,12 +272,12 @@ function MorningCampaign() {
 
 function MemberLinks() {
   const links = [
-    ["Retail", member.shop, "offer-sandwich-drink"],
+    ["Retail", "/retail", "offer-sandwich-drink"],
     ["My cart", member.cart, "offer-coffee-croissant"],
     ["My purchases", member.payments, "offer-donut-coffee"],
   ];
   return <section className="offers-section">
-    <div className="section-heading"><h2>YOUR STORE IN MEMBER</h2></div>
+    <div className="section-heading"><h2>Your store in Member</h2></div>
     <div className="offer-grid">
       {links.map(([label,href,image]) => <a key={href} href={href} className="offer-card">
         <div className="offer-card__image"><img loading="lazy" src={"/assets/"+image+".png"} alt="" /></div>
@@ -348,7 +289,7 @@ function MemberLinks() {
 
 function StoreFinderBand() {
   return <section className="finder-band">
-    <div><h2>FOREST CITY</h2><p>Malaysia · Pickup or local delivery for US$3.50.</p></div>
+    <div><h2>Forest City</h2><p>Malaysia · Pickup or local delivery for US$3.50.</p></div>
     <a className="button button--light" href="/delivery">Pickup &amp; delivery <ArrowRight /></a>
   </section>;
 }
@@ -383,7 +324,7 @@ function Footer() {
 
 function HomePage() {
   return <>
-    <HomeHero /><ServiceRibbon /><PickupSteps /><AppBand />
+    <Landing /><PickupSteps /><AppBand />
     <MorningCampaign /><MemberLinks /><StoreFinderBand />
   </>;
 }
@@ -396,7 +337,7 @@ function CategoryPage({ type }) {
       <section className={`page-hero page-hero--${type}`}>
         <div>
           <p className="eyebrow">{isFood ? "FRESH. FAST. FULL OF CHOICE." : "HOT. COLD. ALWAYS READY."}</p>
-          <h1>{isFood ? "FOOD FOR EVERY PART OF YOUR DAY." : "DRINKS THAT MOVE WITH YOU."}</h1>
+          <h1>{isFood ? "Food for every part of your day." : "Drinks that move with you."}</h1>
           <p>
             {isFood
               ? "Breakfast, lunch, late-night snacks and everything in between."
@@ -413,7 +354,7 @@ function CategoryPage({ type }) {
       </section>
       <section className="category-grid-section">
         <div className="section-heading">
-          <h2>{isFood ? "MADE FOR REAL DAYS" : "YOUR NEXT DRINK, SORTED"}</h2>
+          <h2>{isFood ? "Made for real days" : "Your next drink, sorted"}</h2>
         </div>
         <div className="category-grid">
           {categories.map(({ eyebrow, title, copy, icon: Icon, href }) => (
@@ -439,8 +380,8 @@ function StoresPage() {
   return <>
     <section className="stores-hero"><div>
       <p className="eyebrow">CRAYS STORE · MALAYSIA</p>
-      <h1>FIND A STORE</h1>
-      <p>Choose your location to see the selection in your account.</p>
+      <h1>Find a store</h1>
+      <p>Crays Retail Forest City · Johor, Malaysia</p><p>Pickup or local Crays delivery within Forest City for US$3.50.</p><a className="button button--light" href="/retail">Browse this store <ArrowRight/></a>
     </div></section>
     <StoreFinderBand />
   </>;

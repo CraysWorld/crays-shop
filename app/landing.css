@@ -1,0 +1,42 @@
+.store-intro,.store-ribbon{font-family:Crays,Arial,sans-serif}
+.store-intro{display:grid;grid-template-columns:57% 43%;min-height:clamp(560px,47.22vw,780px);color:#041d37;background:#fbfbfa}
+.store-scene{position:relative;overflow:hidden}
+.store-scene img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:48% center;filter:saturate(.74) contrast(.94) brightness(.91)}
+.store-message{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:64px clamp(36px,4vw,72px);min-width:0}
+.store-intro .store-tag{margin:0 0 20px;letter-spacing:.12em;text-transform:uppercase;color:#c90040;font:800 13.824px/1.35 Crays,Arial,sans-serif}
+.store-intro h1{color:#041d37;letter-spacing:-.042em;font:400 clamp(38px,4.44vw,64px)/1.06 Crays,Arial,sans-serif;margin:0}
+.store-intro .store-lead{font:400 19px/1.48 Crays,Arial,sans-serif;letter-spacing:-.012em;color:#041d37;margin:24px 0 28px;max-width:435px}
+.store-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.store-actions a{min-height:49px;padding:8px 20px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font:700 14px/1.2 Crays,Arial,sans-serif;color:#041d37;text-decoration:none;background:transparent;border:1px solid #041d37;border-radius:999px}
+.store-actions a:first-child{background:#c90040;border-color:#c90040;color:white}
+.store-actions svg{width:18px}
+.store-actions a:hover,.store-actions a:focus-visible{background:#001525;color:white;border-color:#001525}
+.store-ribbon{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch;background:#001525;color:white;padding:24px 0}
+.store-ribbon a{display:flex;gap:14px;align-items:center;justify-content:center;text-decoration:none;border-right:1px solid #ffffff38;min-height:56px;font:700 16px/1.3 Crays,Arial,sans-serif;color:white}
+.store-ribbon a:hover{text-decoration:underline;text-underline-offset:5px}
+.store-ribbon svg{width:26px;height:26px;stroke-width:1.55}
+@media(max-width:1100px){.store-intro{grid-template-columns:52% 48%}.store-message{padding-inline:28px}.store-ribbon a{font-size:14px}}
+@media(max-width:820px){
+.store-intro{display:block;min-height:0}
+.store-scene{height:clamp(216px,60vw,420px)}
+.store-scene img{object-position:43% center}
+.store-message{padding:26px 20px 36px}
+.store-intro .store-tag{font-size:13px;line-height:1.4;margin-bottom:22px}
+.store-intro h1{font-size:clamp(32px,10.5vw,52px);line-height:1.08;letter-spacing:-.04em}
+.store-intro .store-lead{margin:18px 0 20px;font-size:16px;line-height:1.5;letter-spacing:normal}
+.store-actions{gap:10px}
+.store-actions a{font-size:12px;min-height:47px;padding:8px 16px}
+.store-ribbon{grid-template-columns:repeat(2,1fr);padding:8px 0}
+.store-ribbon a{min-height:64px;padding:8px;gap:8px;font-size:13px}
+.store-ribbon a:nth-child(-n+2){border-bottom:1px solid #ffffff38}
+.store-ribbon svg{width:20px;height:20px;flex:none}
+}
+@media(max-width:370px){.store-actions a{padding:8px 10px}.store-ribbon a{font-size:12px}}
+:root{--store-head:67px}
+@media(min-width:821px) and (max-width:1199px){:root{--store-head:84px}}
+.store-intro{min-height:calc(100vh - var(--store-head));min-height:calc(100dvh - var(--store-head))}
+@media(max-width:820px){
+.store-intro{display:grid;grid-template-columns:100%;grid-template-rows:minmax(clamp(180px,44vw,320px),1fr) auto}
+.store-scene{height:auto}
+.store-message{padding-bottom:clamp(32px,5vh,56px)}
+}
