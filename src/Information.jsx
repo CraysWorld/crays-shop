@@ -12,6 +12,11 @@ export function Information({topic,link}){
  const [title,...sections]=topics[topic]
  return <section className="reader"><p className="kicker">Crays Store · Preview</p><h1>{title}</h1>
  {sections.map(([h,...lines])=><section key={h}><h2>{h}</h2>{lines.map(l=><p key={l}>{l==='info@craysclub.com'?<a href={'mailto:'+l}>{l}</a>:l}</p>)}</section>)}
+ {['returns','contact','terms'].includes(topic)&&<nav aria-label="Order help">
+   <a href="/orders">My purchases</a>
+   <a href="/receipts">Invoices &amp; receipts in Member</a>
+   <a href="/support">Member support</a>
+ </nav>}
  {topic==='delivery'&&<nav aria-label="Browse by order method">
    <a href="/retail">Browse for pickup</a>
    <a href="/retail?method=delivery">Browse for Crays delivery · US$3.50</a>

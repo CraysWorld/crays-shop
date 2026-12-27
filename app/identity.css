@@ -109,3 +109,6 @@
 @media(max-width:480px){
  .guest-store a:not(.retail-link){display:flex;width:fit-content;margin:6px 0 0}
 }
+
+.site-shell .retail .member-documents{margin:24px 0 0}
+.site-shell .retail .member-documents a{margin:0;color:inherit;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}

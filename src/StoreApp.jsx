@@ -219,7 +219,7 @@ function Footer() {
   const dialog = useRef(null);
   const columns = [
     ["Explore", [["Food","/food"],["Drinks","/drinks"],["Find a store","/stores"]]],
-    ["Member", [["Retail","/retail"],["Shared cart","/cart"],["My purchases",member.orders]]],
+    ["Member", [["Retail","/retail"],["Shared cart","/cart"],["My purchases",member.orders],["Invoices & receipts",member.receipts]]],
     ["Help", [["Pickup & delivery","/delivery"],["Returns & refunds","/returns"],["Contact","/contact"],["FAQ","/faq"],["Messages",member.support],["My account","/account"]]],
     ["About", [["About Crays","/about"],["Privacy","/privacy"],["Terms","/terms"]]],
   ];

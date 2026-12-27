@@ -50,6 +50,7 @@ export function Orders(){
         <div className="item-actions"><button onClick={reload}>Refresh</button>
           <a href="/retail">Shop food &amp; drinks</a><a href={member.support}>Contact support</a></div>
       </>}
+      <p className="member-documents"><a href={member.receipts}>Invoices &amp; receipts in Member</a></p>
     </div>
   </section>;
 }
