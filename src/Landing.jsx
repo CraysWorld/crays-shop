@@ -1,6 +1,6 @@
 import {ArrowRight,ForkKnife,CupSoda,MapPin,Truck} from 'lucide-react'
 export default function Landing(){
- return <>
+ return <div className="store-welcome">
  <section className="store-intro">
  <div className="store-scene"><img src="/assets/hero-storefront.png" alt="Two shoppers outside Crays Store at dusk" fetchPriority="high"/></div>
  <div className="store-message">
@@ -14,5 +14,5 @@ export default function Landing(){
  <a href="/food"><ForkKnife/> Food</a><a href="/drinks"><CupSoda/> Drinks</a>
  <a href="/stores"><MapPin/> Forest City pickup</a>
  <a href="/delivery"><Truck/> Delivery · US$3.50</a></nav>
- </>
+ </div>
 }

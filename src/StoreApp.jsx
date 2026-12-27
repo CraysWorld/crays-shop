@@ -7,7 +7,6 @@ import {
   Basket,
   CaretRight,
   Coffee,
-  DeviceMobile,
   Drop,
   ForkKnife,
   Leaf,
@@ -20,7 +19,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 
-import {Locations,StorePhone} from "./Locations";
+import {Locations} from "./Locations";
 import Landing from "./Landing";
 import Retail from "./Retail";
 import {Information,topics} from "./Information";
@@ -157,93 +156,17 @@ function Header({signedIn,cartQuantity}) {
   );
 }
 
-function PickupSteps() {
-  const steps = [
-    {
-      number: "01",
-      title: "Choose",
-      copy: "Choose food and drinks from Crays Retail.",
-      icon: DeviceMobile,
-    },
-    {
-      number: "02",
-      title: "Review",
-      copy: "Check your items, order method and total.",
-      icon: Basket,
-    },
-    {
-      number: "03",
-      title: "Receive",
-      copy: "Check your order status for collection or delivery.",
-      icon: Receipt,
-    },
-  ];
-
-  return (
-    <>
-      <section className="auto-section">
-        <img
-          className="auto-section__background"
-          src="/assets/auto-checkout-store.png"
-          alt="Crays Store automatic-checkout entrance at night"
-        />
-        <div className="auto-section__content">
-          <p className="eyebrow">CRAYS RETAIL</p>
-          <h2>
-            Sign in.
-            <br />
-            Choose.
-            <br />
-            Get it.
-          </h2>
-          <p>
-            Use your Crays account to browse Retail and check your shared cart.
-          </p>
-          <div className="button-row">
-            <a className="button button--light" href={member.cart}>
-              View my cart
-            </a>
-            <a className="text-link text-link--light" href="/stores">
-              Find a store <ArrowRight />
-            </a>
-          </div>
-        </div>
-        <StorePhone links={member} compact/>
-      </section>
-      <section className="steps-section" aria-labelledby="steps-heading">
-        <p className="eyebrow" id="steps-heading">
-          AS EASY AS THAT
-        </p>
-        <div className="steps-grid">
-          {steps.map(({ number, title, copy, icon: Icon }) => (
-            <article className="step-card" key={number}>
-              <div>
-                <span className="step-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </div>
-              <Icon />
-            </article>
-          ))}
-        </div>
-      </section>
-    </>
-  );
-}
-
-function AppBand() {
-  return (
-    <section className="app-band">
-      <div className="app-band__content">
-        <h2>Your store in your pocket.</h2>
-        <p>Find your purchases and contact support in Member.</p>
-        <a className="button button--dark" href={member.payments}>
-          My purchases
-        </a>
-      </div>
-      <StorePhone links={member}/>
-    </section>
-  );
+function LocalShopping() {
+  return <section className="local-shopping">
+    <img src="/assets/auto-checkout-store.png" alt="Inside the Crays store" loading="lazy" />
+    <div>
+      <p className="eyebrow">Forest City · Malaysia</p>
+      <h2>Pick it up or have it delivered.</h2>
+      <p>On your way home? Collect your order at the store. Staying in? Crays delivers within Forest City for US$3.50 per order.</p>
+      <a href="/stores">Find your pickup point <ArrowRight/></a>
+      <a href="/delivery">How delivery works <ArrowRight/></a>
+    </div>
+  </section>;
 }
 
 function MorningCampaign() {
@@ -257,9 +180,9 @@ function MorningCampaign() {
       <div className="morning-campaign__content">
         <p className="eyebrow">YOUR MORNING. YOUR STORE.</p>
         <h2>Mornings, made better.</h2>
-        <p>Start with breakfast. Check today’s selection in Retail.</p>
-        <a className="button button--light" href="/stores">
-          Find a store
+        <p>Start with breakfast. Explore the food and drinks menu.</p>
+        <a className="button button--light" href="/retail">
+          Browse the menu
         </a>
       </div>
     </section>
@@ -268,18 +191,19 @@ function MorningCampaign() {
 
 function MemberLinks() {
   const links = [
-    ["Retail", "/retail", "offer-sandwich-drink"],
-    ["My cart", member.cart, "offer-coffee-croissant"],
-    ["My purchases", member.payments, "offer-donut-coffee"],
+    ["My cart", member.cart, ShoppingBag],
+    ["My purchases", member.payments, Receipt],
+    ["Member support", member.support, UserCircle],
   ];
-  return <section className="offers-section">
-    <div className="section-heading"><h2>Your store in Member</h2></div>
-    <div className="offer-grid">
-      {links.map(([label,href,image]) => <a key={href} href={href} className="offer-card">
-        <div className="offer-card__image"><img loading="lazy" src={"/assets/"+image+".png"} alt="" /></div>
-        <div className="offer-card__body"><h3>{label}</h3><ArrowUpRight /></div>
-      </a>)}
+  return <section className="member-shortcuts">
+    <div>
+      <p className="eyebrow">Crays Member</p>
+      <h2>My shopping</h2>
+      <a className="button button--dark" href="/account">My account <ArrowRight/></a>
     </div>
+    <nav aria-label="My shopping">
+      {links.map(([label,href,Icon]) => <a key={href} href={href}><Icon/>{label}<ArrowUpRight/></a>)}
+    </nav>
   </section>;
 }
 
@@ -320,8 +244,8 @@ function Footer() {
 
 function HomePage() {
   return <>
-    <Landing /><PickupSteps /><AppBand />
-    <MorningCampaign /><MemberLinks /><StoreFinderBand />
+    <Landing /><LocalShopping />
+    <MorningCampaign /><MemberLinks />
   </>;
 }
 

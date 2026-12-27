@@ -1,0 +1,58 @@
+.site-shell{
+  --paper:#fffef7;
+  --mist:#edf4f7;
+  --frame:max(clamp(20px,4vw,72px), (100% - 1440px)/2);
+  --chrome:max(40px, (100% - 1460px)/2);
+  --space:clamp(48px,6vw,88px);
+  background:var(--paper);
+}
+.site-shell .site-header{min-height:var(--store-head);padding-inline:var(--chrome)}
+.site-shell footer.site-footer{padding-inline:var(--chrome)}
+.site-shell main :is(.category-grid-section,.stores-hero,.finder-band,.store-ribbon,.text-page){padding-inline:var(--frame)}
+.site-shell .page-hero>div{padding-left:max(var(--gutter), (100vw - 1440px)/2)}
+.site-shell .store-intro,.site-shell .category-grid-section,.site-shell .reader{background:var(--paper)}
+.local-shopping,.member-shortcuts{
+  display:grid;
+  align-items:center;
+  gap:clamp(40px,6vw,96px);
+  margin:var(--space) auto;
+  width:calc(100% - 2 * var(--gutter));
+}
+.local-shopping{max-width:1360px;grid-template-columns:1.16fr 1fr}
+.local-shopping img{width:100%;height:100%;min-height:400px;max-height:520px;object-fit:cover;object-position:77% center;border-radius:28px}
+.local-shopping>div{max-width:490px;padding-block:32px}
+:is(.local-shopping,.member-shortcuts) .eyebrow{color:var(--interaction);margin:0 0 16px;text-transform:uppercase}
+:is(.local-shopping,.member-shortcuts) h2{font:400 clamp(36px,4vw,58px)/1 var(--display);letter-spacing:-.045em;margin:0 0 24px;text-wrap:balance}
+.local-shopping p:not(.eyebrow){font-size:19px;letter-spacing:-.012em;margin:0 0 24px}
+.local-shopping a,.member-shortcuts nav a{display:flex;align-items:center;gap:14px;min-height:60px;border-bottom:1px solid #041d3730;font-weight:700;text-decoration:none}
+.local-shopping a:hover,.member-shortcuts nav a:hover{color:var(--interaction)}
+.local-shopping svg,.member-shortcuts nav svg{width:22px;height:22px}
+.local-shopping svg,.member-shortcuts nav svg:last-child{margin-left:auto}
+.member-shortcuts{max-width:1120px;grid-template-columns:1fr 1.15fr;padding:clamp(32px,5vw,68px);background:var(--mist);border-radius:28px}
+.member-shortcuts nav a{min-height:68px;font-size:19px}
+.member-shortcuts nav a:last-child{border-bottom:none}
+.site-shell .morning-campaign{min-height:clamp(460px,36vw,610px);padding-inline:var(--frame)}
+.site-shell .morning-campaign__content{padding:48px 0;background:none;width:min(46%,540px)}
+.site-shell .morning-campaign h2{line-height:1;text-wrap:balance}
+@media(max-width:820px){
+  .site-shell{--chrome:14px}
+  .site-shell .store-ribbon{padding-inline:0}
+  .local-shopping,.member-shortcuts{grid-template-columns:100%;gap:24px}
+  .local-shopping img{min-height:0;height:auto;aspect-ratio:1.5;border-radius:18px}
+  .local-shopping>div{padding:0;max-width:560px}
+  .local-shopping p:not(.eyebrow),.member-shortcuts nav a{font-size:17px}
+  .member-shortcuts{padding:28px 20px;border-radius:18px}
+  .site-shell .morning-campaign{min-height:540px}
+  .site-shell .morning-campaign__content{width:100%;padding-top:36px}
+  .site-shell .morning-campaign::after{background:linear-gradient(#001525 0%,#001525ea 40%,transparent 78%)}
+  .site-shell .morning-campaign>img{object-position:78% bottom;height:72%;top:auto}
+}
+.member-shortcuts .button{gap:10px}
+@media(max-width:350px){
+  .site-header .brand img{width:88px}
+}
+@media(min-width:821px){
+  .header-actions .basket-link{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .header-actions .basket-link span{display:inline}
+  .store-scene img{object-position:32% 32%}
+}
