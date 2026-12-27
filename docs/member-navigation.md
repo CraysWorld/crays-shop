@@ -27,3 +27,7 @@ Supply SHOP_MEMBER_BROWSE pointing to the existing Member private-web-shell/src/
 The /retail page has a separate static entry state for Member sign-in. Only set NEXT_PUBLIC_MEMBER_RETAIL=same-origin where the existing Member retail read service and corresponding /retail/images/ assets are mounted on the same origin. This setting grants no access. Exercise the 401, 403, 503 and malformed catalogue cases before accepting a deployment. Customer orders and shipping remain disabled until the original service confirms authority.
 
 Forest City supports a planned local Crays delivery option at USD 3.50 per delivery. The current Member contract returns pickup only. A delivery quote must bind a verified local destination, a time window and the final total to the current account and order. The browser cannot infer coverage from a postcode or use a fictional shipping example.
+
+## Locations and local fulfilment
+
+For a release check set SHOP_RETAIL_MENU to the existing Member retail-menu.json and run node scripts/check-stores.mjs. Prebuild also checks the public projection when the input is present. The directory uses only the reviewed store fields in src/locations.json. No personal address, warehouse identifier, variant or stock report is included. Only the matching Forest City store has the local delivery tariff of USD 3.50. Store search and local time do not infer availability, delivery coverage or opening hours.

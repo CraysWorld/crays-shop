@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import {forest} from "./Locations";
 import {member,memberProduct} from "./member";
 import {initialShopBrowse,browseShopProducts,shopPageSize} from "./shop-browse";
 import {Search,ArrowRight} from "lucide-react";
@@ -9,8 +10,9 @@ const stock={IN_STOCK:"In stock",LOW_STOCK:"Low stock",OUT_OF_STOCK:"Out of stoc
 // Match the existing Member retail read contract. A catalogue does not authorise a sale.
 export function readMenu(data){
   const store=data?.store;
-  if(store?.slug!=="crays-retail-forest-city"||store.sellerId!=="3"||store.fulfillment!=="pickup"||
-     data.currency!=="USD"||data.pricesApproved!==true||!Array.isArray(data.products)||
+  if(store?.slug!==forest.slug||store.seller!==forest.seller||store.country!==forest.country||
+     store.name!==forest.name||store.timezone!==forest.timezone||store.sellerId!=="3"||store.fulfillment!=="pickup"||
+     data.currency!==forest.currency||data.pricesApproved!==true||!Array.isArray(data.products)||
      new Set(data.products.map(p=>p.sku)).size!==data.products.length)throw Error("Invalid menu");
   return data.products.map(p=>{
     if(typeof p.sku!=="string"||!memberProduct(p.sku)||typeof p.name!=="string"||!p.name.trim()||
@@ -54,7 +56,7 @@ export default function Retail(){
     {!selected&&<p className="method-intro">Choose pickup or local delivery.</p>}
     <div role="group" aria-label="Order method">
       <button aria-pressed={!delivery} onClick={()=>deliver(false)}>Pickup</button>
-      <button aria-pressed={delivery} onClick={()=>deliver(true)}>Crays delivery · US$3.50</button>
+      <button aria-pressed={delivery} onClick={()=>deliver(true)}>Crays delivery · {money(forest.deliveryMinor)}</button>
     </div>
     {delivery&&<p role="status">Within Forest City only. Delivery booking is not available in this preview. <a href="/delivery">Delivery details</a></p>}
     {!result?<p role="status">Loading products…</p>:result.error?<section>
@@ -65,7 +67,7 @@ export default function Retail(){
       <button onClick={()=>detail(null)}>Back to products</button>
       <div className="retail-detail"><img alt="" src={'/retail/images/'+selected.image}/><div>
         <p>{selected.category}</p><h2>{money(selected.priceMinor)}</h2><p>{selected.status}</p>
-        <p>Crays Club Malaysia Sdn. Bhd.</p>
+        <p>{forest.seller}</p>
         {!delivery&&<a className="retail-link" href={memberProduct(selected.id)}>Check pickup in Member <ArrowRight/></a>}
       </div></div></section>:<>
       <div className="retail-fields">

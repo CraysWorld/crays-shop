@@ -1,0 +1,51 @@
+.place,.pocket{box-sizing:border-box;font:400 16px/1.48 Crays,Arial,sans-serif}
+.place{width:min(100%,660px);color:white}
+.place .place-label{font:800 13.824px/1.35 Crays,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px}
+.place h1{font:400 clamp(36px,4.45vw,64px)/1.06 Crays,Arial,sans-serif;letter-spacing:-.042em;margin:0 0 28px}
+.place-query{display:flex;align-items:center;gap:12px;padding:0 18px;min-height:54px;background:#fff;color:#041d37;border-radius:12px}
+.place-query input{background:#fff;font:400 17px Crays,Arial,sans-serif;color:inherit;min-width:0;width:100%;height:44px;border:0}
+.place-query input::placeholder{color:#46596b}
+.place .place-count{font:400 16px/1.5 Crays,Arial,sans-serif;margin:20px 0 12px}
+.place-card{display:block;color:#041d37;background:#fbfbfa;padding:28px;border-radius:18px;border:0}
+.place .place-card h2{font:700 24px/1.25 Crays,Arial,sans-serif;letter-spacing:-.035em;margin:0 0 6px}
+.place .place-card p{font:400 16px/1.48 Crays,Arial,sans-serif;color:#46596b;margin:0}
+.place-card small{display:block;font:400 14px/1.4 Crays,Arial,sans-serif;color:#46596b;margin-top:18px}
+.place-services,.place-actions,.place-services span,.place-actions a,.pocket a{display:flex;align-items:center;gap:12px}
+.place-services,.place-actions{flex-wrap:wrap;gap:8px 20px}
+.place-services{margin:20px 0;padding:16px 0;border-block:1px solid #d5dce1}
+.place-services span,.place-actions a{font:700 15px/1.4 Crays,Arial,sans-serif;gap:8px}
+.place svg,.pocket svg{width:20px;height:20px;flex:none;stroke-width:1.75}
+.place-actions a{min-height:44px;color:#041d37;text-underline-offset:4px}
+.place-actions .place-primary,.pocket .pocket-shop,.place .reset-locations{min-height:48px;color:#fff;background:#c90040;padding:0 20px;border:0;border-radius:99px;text-decoration:none;cursor:pointer;font:700 15px/1.3 Crays,Arial,sans-serif}
+.place-actions .place-primary:hover,.pocket .pocket-shop:hover{background:#001525;color:white}
+.place :focus-visible,.pocket :focus-visible{outline:2px solid #ef1c4a;outline-offset:3px;box-shadow:0 0 0 3px white}
+.pocket{position:relative;display:grid;align-content:center;justify-self:center;gap:24px;width:min(346px,90%);min-height:548px;padding:48px 20px 36px;background:#fbfbfa;color:#041d37;border:9px solid #001525;box-shadow:0 0 0 2px #8593a1,0 24px 64px #00152533;border-radius:46px;isolation:isolate}
+.pocket:before,.pocket:after{content:'';position:absolute;justify-self:center;width:30%;height:18px;background:#001525;top:10px;border-radius:99px}
+.pocket:after{top:auto;bottom:10px;height:4px}
+.pocket-top{display:grid;gap:4px}
+.pocket-top span{font-size:14px;color:#46596b}
+.pocket-top span:first-child{color:#c90040;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:800}
+.pocket-top strong{font:400 34px/1.08 Crays,Arial,sans-serif;letter-spacing:-.042em}
+.pocket a{color:inherit;text-decoration:none;font-size:16px;font-weight:700;min-height:62px;border-bottom:1px solid #d5dce1}
+.pocket-links a:hover{color:#c90040}
+.pocket-links svg:last-child{margin-left:auto;width:16px}
+.pocket .pocket-shop{justify-content:center}
+.auto-section .pocket{position:absolute;z-index:3;left:46%;top:50%;transform:translateY(-50%);width:min(310px,33vw);min-height:480px}
+.app-band .pocket{margin-block:54px}
+@media(max-width:820px){
+ .place-card{padding:18px}
+ .place .place-card h2{font-size:21px}
+ .place .place-card p{font-size:15px}
+ .place-services{display:grid;gap:12px;margin:16px 0}
+ .place-actions{gap:4px 12px}
+ .place-actions a{font-size:14px}
+ .place-card small{margin-top:8px}
+ .auto-section .pocket{display:none}
+ .app-band .pocket{margin:30px auto 48px;width:min(318px,88%);min-height:480px}
+}
+.site-shell .stores-hero{padding-block:48px;align-items:center}
+.site-shell .stores-hero .place .place-count{margin-block:16px 12px}
+.site-shell .place-card{margin:0 0 16px}
+.site-shell .place-card:last-child{margin-bottom:0}
+.site-shell .place-card p{max-width:100%;margin-bottom:0}
+@media(max-width:820px){.site-shell .stores-hero{padding-block:26px 36px}}

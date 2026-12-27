@@ -20,6 +20,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 
+import {Locations,StorePhone} from "./Locations";
 import Landing from "./Landing";
 import Retail from "./Retail";
 import {Information,topics} from "./Information";
@@ -204,11 +205,7 @@ function PickupSteps() {
             </a>
           </div>
         </div>
-        <img
-          className="auto-section__phone"
-          src="/assets/crays-phone.png"
-          alt="Crays App showing a checked-in visit, detected items and a ready receipt"
-        />
+        <StorePhone links={member} compact/>
       </section>
       <section className="steps-section" aria-labelledby="steps-heading">
         <p className="eyebrow" id="steps-heading">
@@ -241,11 +238,7 @@ function AppBand() {
           My purchases
         </a>
       </div>
-      <img
-        src="/assets/crays-phone.png"
-        alt="Crays App automatic-checkout visit"
-        loading="lazy"
-      />
+      <StorePhone links={member}/>
     </section>
   );
 }
@@ -290,7 +283,7 @@ function MemberLinks() {
 function StoreFinderBand() {
   return <section className="finder-band">
     <div><h2>Forest City</h2><p>Malaysia · Pickup or local delivery for US$3.50.</p></div>
-    <a className="button button--light" href="/delivery">Pickup &amp; delivery <ArrowRight /></a>
+    <a className="button button--light" href="/stores">Find a store <ArrowRight /></a>
   </section>;
 }
 
@@ -377,14 +370,7 @@ function CategoryPage({ type }) {
 }
 
 function StoresPage() {
-  return <>
-    <section className="stores-hero"><div>
-      <p className="eyebrow">CRAYS STORE · MALAYSIA</p>
-      <h1>Find a store</h1>
-      <p>Crays Retail Forest City · Johor, Malaysia</p><p>Pickup or local Crays delivery within Forest City for US$3.50.</p><a className="button button--light" href="/retail">Browse this store <ArrowRight/></a>
-    </div></section>
-    <StoreFinderBand />
-  </>;
+  return <section className="stores-hero"><Locations/></section>;
 }
 
 function HelpPage() {

@@ -20,3 +20,14 @@ const browse = await readFile(process.env.SHOP_MEMBER_BROWSE || 'src/shop-browse
 if (createHash('sha256').update(browse).digest('hex') !== 'd203398241be24a7f15519d7770c4ccb4c842c109155b3e8d7eb9b92babf5831')
   throw Error('Member browse utility changed. Check parity before building.');
 if(process.env.SHOP_MEMBER_BROWSE) await writeFile('src/shop-browse.ts',browse);
+
+// Compare public location fields only. No product, availability or customer
+// record is copied into the storefront from this protected build input.
+if(process.env.SHOP_RETAIL_MENU){
+  const {projectRetailDirectory}=await import('../src/directory.mjs');
+  const menu=JSON.parse(await readFile(process.env.SHOP_RETAIL_MENU,'utf8'));
+  const published=JSON.parse(await readFile('src/locations.json','utf8'));
+  const [location]=projectRetailDirectory([menu]);
+  if(JSON.stringify(location)!==JSON.stringify(published.find(entry=>entry.slug===location.slug)))
+    throw Error('Member retail location changed. Reconcile public location information.');
+}
