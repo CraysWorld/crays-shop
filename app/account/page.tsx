@@ -1,3 +1,4 @@
+import {member} from "../../src/member";
 import type {Metadata} from "next";
 import {App} from "../../src/StoreApp";
 import {AccountEntry} from "../../src/account-entry/AccountEntry";
@@ -11,12 +12,6 @@ export const metadata: Metadata = {
 
 // The common service owns Auth0 state, cookies and server-side entitlements.
 // No URL input can change the destination host or grant a role.
-const links = Object.freeze({
-  login: "https://member.crays.world/auth/login",
-  signup: "https://member.crays.world/auth/login?screen_hint=signup",
-  team: "https://member.crays.world/work/auth/login",
-});
-
 export default function ShopAccountPage() {
-  return <App pageContent={<div className={styles.frame}><AccountEntry locale="en" links={links} header={null}/></div>}/>;
+  return <App pageContent={<div className={styles.frame}><AccountEntry locale="en" links={member} header={null}/></div>}/>;
 }

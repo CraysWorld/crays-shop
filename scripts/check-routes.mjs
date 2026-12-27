@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 const origin='http://127.0.0.1:39180';
-const member='https://member.crays.world';
+const member='https://preview.d1n8ngocz28abe.amplifyapp.com';
 const cases={
  '/cart':'/personal/club#cart','/checkout':'/personal/club#cart',
  '/receipts':'/personal/club#payments','/orders':'/personal/club#payments',
@@ -24,3 +24,18 @@ if(process.env.MEMBER_MENU) {
  console.log(ids.size,'distinct Member product routes');
 }
 console.log('Route checks passed');
+
+for (const path of ['/', '/account', '/en/account', '/food', '/drinks', '/stores', '/faq']) {
+ const res=await fetch(origin+path);
+ assert.equal(res.status,200);
+ const html=await res.text();
+ assert(!html.includes('member.crays.world'),path);
+ for (const suffix of ['/#/personal/shop','/personal/club#cart','/personal/club#payments','/personal/club#support']) {
+   assert(html.includes('href="'+member+suffix+'"'),path+' '+suffix);
+ }
+ if(path.endsWith('account')) {
+   for(const suffix of ['/auth/login','/auth/login?screen_hint=signup','/work/auth/login'])
+     assert(html.includes('href="'+member+suffix+'"'),suffix);
+ }
+}
+console.log('Preview-only navigation and account links passed');
