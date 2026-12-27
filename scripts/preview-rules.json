@@ -1,0 +1,7 @@
+[
+  {
+    "source": "/shop/<*>",
+    "target": "/retail-entry.html",
+    "status": "200"
+  }
+]

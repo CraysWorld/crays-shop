@@ -13,3 +13,9 @@ Run node scripts/check-routes.mjs against that server. MEMBER_MENU may point to 
 ## Development branch
 
 Every account link and commerce destination on this branch uses the shared Member preview. A service outage there must remain visible. Never fall back to a production account or catalogue. Route checks cover both account URLs, the storefront, the canonical cart and all supplied Member product IDs. The public Amplify export contains no server bundle, customer data or product listing.
+
+### Product links on the static preview
+
+For the manual Amplify export, run `node scripts/preview-product.mjs <export-directory>` before packing the checked public files. Include the generated retail-entry.html at the archive root. The preview-only rule in scripts/preview-rules.json serves that entry under /shop/<sku>. The normal Next.js server continues to handle the same path directly.
+
+The entry compiles src/member.ts and validates a single Retail SKU without embedding a product list. An optional trailing slash is accepted. Query parameters and fragments are not sent to Member. Invalid product paths show a link back to Retail and cannot initiate purchases. Verify the destination after browser navigation as well as the response status. A successful handoff does not establish that Member rendered the product after authentication.
