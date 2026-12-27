@@ -1,6 +1,10 @@
 // Rebuild a view only. Login never carries a quantity, price, address or command.
 export function shopReturnView({pathname,search}) {
-  if (pathname === "/cart" || pathname === "/checkout") return pathname;
+  if (["/orders","/stores","/find-a-store","/cart","/checkout"].includes(pathname)) return pathname;
+  if (pathname === "/food" || pathname === "/drinks") {
+    const delivery = new URLSearchParams(search).getAll("method").includes("delivery");
+    return retailView(null, pathname.slice(1), delivery);
+  }
   if (!["/retail","/shop","/offers"].includes(pathname)) return "/retail";
   const input = new URLSearchParams(search);
   const selected = new URLSearchParams();

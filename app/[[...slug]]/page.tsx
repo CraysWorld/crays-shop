@@ -1,6 +1,6 @@
 import {notFound, redirect} from "next/navigation";
 import {App} from "../../src/StoreApp";
-import {member, memberProduct} from "../../src/member";
+import {member, memberProduct, type ProductQuery} from "../../src/member";
 
 const pages = new Set(["", "food", "drinks", "stores", "find-a-store", "app", "faq",
   "orders","retail","cart","checkout","offers","shop","imprint","contact","returns","delivery","privacy", "terms", "accessibility", "about", "about-crays"]);
@@ -15,10 +15,10 @@ export async function generateMetadata({params}: {params:Promise<{slug?:string[]
   return page && Object.hasOwn(titles,page) ? {title:titles[page]+" | Crays Store"} : {};
 }
 
-export default async function Page({params}: {params: Promise<{slug?: string[]}>}) {
+export default async function Page({params, searchParams}: {params: Promise<{slug?: string[]}>; searchParams: Promise<ProductQuery>}) {
   const {slug = []} = await params;
   if (slug.length === 2 && slug[0] === "shop") {
-    const href = memberProduct(slug[1]);
+    const href = memberProduct(slug[1], await searchParams);
     if (href) redirect(href);
   }
   if (slug.length > 1) notFound();

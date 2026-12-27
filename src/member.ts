@@ -1,3 +1,5 @@
+import {retailView} from './shop-return.mjs';
+
 // Canonical views only. Member resolves the customer's session and active order.
 // Preview is the default even when the build environment is empty.
 // The branch never accepts a destination from a query string or a Host header.
@@ -12,6 +14,13 @@ export const member = Object.freeze({
   receipts: origin + "/personal/club#payments",
   support: origin + "/personal/club#support",
 });
-export function memberProduct(sku: string) {
-  return /^CRAYS-RETAIL-[A-Z0-9-]{1,100}$/.test(sku) ? member.shop + "?product=" + sku : null;
+export type ProductQuery = { section?: string | string[]; method?: string | string[] };
+
+export function memberProduct(sku: string, query: ProductQuery = {}) {
+  if (!/^CRAYS-RETAIL-[A-Z0-9-]{1,100}$/.test(sku)) return null;
+  const section = typeof query.section === "string" ? query.section : null;
+  const delivery = Array.isArray(query.method)
+    ? query.method.includes("delivery")
+    : query.method === "delivery";
+  return retailView(sku, section, delivery);
 }
