@@ -4,7 +4,8 @@ import {member} from "./member";
 
 const states = {
   submitting:"Checkout started", open:"Checkout open", pending:"Payment pending",
-  paid:"Test payment confirmed", expired:"Checkout expired"
+  paid:"Test payment confirmed", expired:"Checkout expired",
+  not_started:"Checkout stopped before payment"
 };
 const date = new Intl.DateTimeFormat("en-GB",{
   dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kuala_Lumpur"
