@@ -1,0 +1,30 @@
+// Rebuild a view only. Login never carries a quantity, price, address or command.
+export function shopReturnView({pathname,search}) {
+  if (pathname === "/cart" || pathname === "/checkout") return pathname;
+  if (!["/retail","/shop","/offers"].includes(pathname)) return "/retail";
+  const input = new URLSearchParams(search);
+  const selected = new URLSearchParams();
+  for (const [key,allowed] of [
+    ["product", /^CRAYS-RETAIL-[A-Z0-9-]{1,100}$/],
+    ["section", /^(food|drinks)$/],
+    ["method", /^delivery$/],
+  ]) {
+    const values = input.getAll(key);
+    if (key === "method" && values.includes("delivery")) selected.set(key,"delivery");
+    else if (values.length === 1 && allowed.test(values[0])) selected.set(key,values[0]);
+  }
+  return selected.size ? "/retail?" + selected.toString() : "/retail";
+}
+
+export function retailView(product,section,delivery) {
+  const params = new URLSearchParams();
+  if (product) params.set("product",product);
+  if (section) params.set("section",section);
+  if (delivery) params.set("method","delivery");
+  return shopReturnView({pathname:"/retail",search:params.toString()});
+}
+
+const drinks = new Set(["Cold-pressed juice","Sports drinks","Energy shots","Water","Frozen drinks","Iced tea","Fountain drinks","Energy drinks"]);
+export function inSection(category,section) {
+  return section === "drinks" ? drinks.has(category) : section !== "food" || !drinks.has(category);
+}

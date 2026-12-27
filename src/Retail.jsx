@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {ArrowRight,ArrowLeft,Search,MapPin,Truck} from "lucide-react";
+import {retailView,inSection} from "./shop-return.mjs";
 import {forest} from "./Locations";
 import {initialShopBrowse,browseShopProducts,shopPageSize} from "./shop-browse";
 import {memberProduct} from "./member";
@@ -9,7 +10,6 @@ import {readCommerce,readCart} from "./core-commerce";
 const money=n=>"US$"+(n/100).toFixed(2);
 const image=p=>"/retail/images/"+p.image;
 
-const drinks=new Set(["Cold-pressed juice","Sports drinks","Energy shots","Water","Frozen drinks","Iced tea","Fountain drinks","Energy drinks"]);
 const sorts={selection:"Featured","price-asc":"Lowest price","price-desc":"Highest price","name-asc":"Name A–Z","name-desc":"Name Z–A"};
 
 const stock={IN_STOCK:"In stock",LOW_STOCK:"Low stock",OUT_OF_STOCK:"Out of stock"};
@@ -34,16 +34,16 @@ export function readMenu(data){
   });
 }
 
-function Method({delivery,deliver}){
+export function Method({delivery,deliver}){
   return <div role="group" aria-label="Order method">
     <button aria-pressed={!delivery} onClick={()=>deliver(false)}><MapPin/>Pickup</button>
     <button aria-pressed={delivery} onClick={()=>deliver(true)}><Truck/>Crays delivery · {money(forest.deliveryMinor)}</button>
   </div>;
 }
 
-function Summary({item,delivery,deliver}){
+function Summary({item,delivery,deliver,section}){
   return <div className="store-summary">
-    <a className="back-products" href="/retail"><ArrowLeft/> Back to products</a>
+    <a className="back-products" href={retailView(null,section,delivery)}><ArrowLeft/> Back to products</a>
     <div className="summary-body">
       <img src={image(item)} alt={item.name}/>
       <div>
@@ -101,11 +101,11 @@ function useStoreRead(cart){
   return [state?.cart===cart?state:null,()=>retry(n=>n+1)];
 }
 
-function StoreStatus({path,error,retry}){
-  const title=path==="/cart"?"My cart":path==="/checkout"?"Checkout":"Food & drinks";
+function StoreStatus({path,error,retry,delivery,section}){
+  const title=path==="/cart"?"My cart":path==="/checkout"?"Checkout":section==="food"?"Food":section==="drinks"?"Drinks":"Food & drinks";
   const signIn=error==="SIGN_IN";
   return <section className="guest-store retail"><div>
-    <p className="store-label">Crays Retail · Forest City</p>
+    <p className="store-label">Crays Retail · Forest City{delivery?" · Delivery":""}</p>
     <h1>{title}</h1>
     <p role="status">{!error?"Checking store availability…":signIn?"Sign in with your Crays account to continue.":error==="DENIED"?"This account does not have access.":path==="/cart"?"Your shared cart could not be loaded.":path==="/checkout"?"Checkout could not be loaded. No order has been placed.":"The store cannot confirm products and availability right now."}</p>
     {error&&<div className="item-actions">
@@ -118,12 +118,16 @@ function StoreStatus({path,error,retry}){
 export default function Retail({path="/retail"}){
   const [params,update]=useState(null);
   const [filter,set]=useState(initialShopBrowse);
-  const [delivery,deliver]=useState(false);
+  const delivery=params?.getAll("method").includes("delivery");
+  function deliver(selected){
+    const href=retailView(params.get("product"),params.get("section"),selected);
+    window.history.replaceState(window.history.state,"",href);
+    update(new URLSearchParams(location.search));
+  }
   useEffect(()=>{
     const sync=()=>{
       const next=new URLSearchParams(location.search);
       update(next);
-      deliver(next.get("method")==="delivery");
       set({...initialShopBrowse,category:"All categories"});
     };
     sync();
@@ -132,12 +136,12 @@ export default function Retail({path="/retail"}){
   },[path]);
   const cart=path==="/cart"||path==="/checkout";
   const [state,retry]=useStoreRead(cart);
-  if(!params||!state||state.error)return <StoreStatus path={path} error={state?.error} retry={retry}/>;
+  if(!params||!state||state.error)return <StoreStatus path={path} delivery={!cart&&delivery} section={cart?null:params?.get("section")} error={state?.error} retry={retry}/>;
   if(cart)return <Basket order={state.value} checkout={path==="/checkout"}/>;
   const prices=state.value;
   const code=params.get("product");
   const section=params?.get("section");
-  const items=prices.filter(p=>section==="food"?!drinks.has(p.category):section==="drinks"?drinks.has(p.category):true);
+  const items=prices.filter(p=>inSection(p.category,section));
   const matches=browseShopProducts(items,filter);
   const change=part=>set({...filter,page:1,...part});
   const first=(filter.page-1)*shopPageSize;
@@ -148,7 +152,7 @@ export default function Retail({path="/retail"}){
   }
   if(code){
     const item=prices.find(p=>p.id===code);
-    return <section className="retail">{item?<Summary key={item.id} item={item} delivery={delivery} deliver={deliver}/>:
+    return <section className="retail">{item?<Summary section={section} key={item.id} item={item} delivery={delivery} deliver={deliver}/>:
       <><h1>Product not found</h1><a href="/retail">Browse products</a></>}</section>;
   }
   return <section className="retail shop-list">
@@ -164,11 +168,11 @@ export default function Retail({path="/retail"}){
         {Object.entries(sorts).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
     </div>
     <div className="list-heading"><h2 aria-live="polite" tabIndex={-1} id="result-count">{matches.length} {matches.length===1?"product":"products"}</h2>
-      {(filter.query||filter.category!=="All categories"||section)&&<a href="/retail">Clear filters</a>}
+      {(filter.query||filter.category!=="All categories"||section)&&<a href={retailView(null,null,delivery)}>Clear filters</a>}
     </div>
     <p className="item-note">Prices include applicable taxes. {delivery?"Local delivery costs US$3.50 per order within Forest City.":"Pickup at Crays Retail Forest City."}</p>
     <div className="shop-cards">{matches.slice(first,first+shopPageSize).map(p=>
-      <a key={p.id} href={"/retail?product="+p.id+(delivery?"&method=delivery":"")}>
+      <a key={p.id} href={retailView(p.id,section,delivery)}>
         <img loading="lazy" src={image(p)} alt=""/>
         <small>{p.category}</small><b>{p.name}</b>
         <small>{p.status}</small><strong>{money(p.priceMinor)}</strong><span>View details <ArrowRight/></span>

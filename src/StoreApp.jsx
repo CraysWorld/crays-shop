@@ -83,7 +83,7 @@ function Logo({ compact = false }) {
   );
 }
 
-function Header({signedIn,cartQuantity}) {
+function Header({signedIn,cartQuantity,accountHref="/account"}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
   const pathname = usePathname();
@@ -112,7 +112,7 @@ function Header({signedIn,cartQuantity}) {
       <header className="site-header">
         <Logo />
         <div className="header-actions">
-          <a className="account-link" href="/account" aria-label={signedIn?"My account":"Log in to My account"}>
+          <a className="account-link" href={accountHref} aria-label={signedIn?"My account":"Log in to My account"}>
             {signedIn?"Account":"Log in"}
           </a>
           <a className="basket-link" href="/cart" aria-label={cartQuantity?undefined:"View shared cart"}>
@@ -146,7 +146,7 @@ function Header({signedIn,cartQuantity}) {
             <span>Find a store</span>
             <MapPin />
           </a>
-          <a href="/account">
+          <a href={accountHref}>
             <span>My account</span>
             <UserCircle />
           </a>
@@ -331,11 +331,11 @@ function PageRouter() {
   return null;
 }
 
-/** @param {{pageContent?: import('react').ReactNode, signedIn?:boolean, cartQuantity?:import('react').ReactNode}} props */
-export function App({pageContent = null, signedIn=false, cartQuantity=null} = {}) {
+/** @param {{pageContent?: import('react').ReactNode, signedIn?:boolean, accountHref?:string, cartQuantity?:import('react').ReactNode}} props */
+export function App({pageContent = null, signedIn=false, cartQuantity=null, accountHref} = {}) {
   return (
     <div className="site-shell">
-      <Header signedIn={signedIn} cartQuantity={cartQuantity} />
+      <Header accountHref={accountHref} signedIn={signedIn} cartQuantity={cartQuantity} />
       {pageContent !== null ? <div id="main" tabIndex={-1}>{pageContent}</div> : <main id="main">
         <PageRouter />
       </main>}
