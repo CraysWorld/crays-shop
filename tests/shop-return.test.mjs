@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {memberProduct} from '../src/member.ts'
-import {shopReturnView} from '../src/shop-return.mjs'
+import {browseHref,shopReturnView} from '../src/shop-return.mjs'
 
 const sku='CRAYS-RETAIL-TEST'
 const view=path=>shopReturnView(new URL(path,'https://shop.invalid'))
@@ -30,4 +30,24 @@ test('Account return keeps only the requested cart, account history or store vie
   for(const path of ['/cart','/checkout','/orders','/stores','/find-a-store']){
     assert.equal(view(path+'?orderId=1&operation=checkout'),path)
   }
+})
+
+test('Category and navigation links carry only the delivery preference',()=>{
+  const selected='?product='+sku+'&method=delivery&price=100&address=example&operation=cart.add'
+  for(const source of ['/retail','/food','/drinks','/offers','/shop']){
+    for(const section of ['food','drinks']){
+      const browse='/retail?section='+section
+      const next=browseHref('/'+section,source,selected)
+      assert.equal(next,'/'+section+'?method=delivery')
+      const target=browseHref(browse,'/'+section,new URL(next,'https://shop.invalid').searchParams)
+      assert.equal(target,browse+'&method=delivery')
+      assert.equal(view(next),target)
+      assert.equal(browseHref(browse,source,'?method=pickup'),browse)
+    }
+    assert.equal(browseHref('/retail',source,selected),'/retail?method=delivery')
+    for(const href of ['/cart','/checkout','/orders','/account','/stores','https://example.org/food']){
+      assert.equal(browseHref(href,source,selected),href)
+    }
+  }
+  assert.equal(browseHref('/retail','/checkout',selected),'/retail')
 })

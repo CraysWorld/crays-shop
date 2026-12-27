@@ -32,3 +32,12 @@ const drinks = new Set(["Cold-pressed juice","Sports drinks","Energy shots","Wat
 export function inSection(category,section) {
   return section === "drinks" ? drinks.has(category) : section !== "food" || !drinks.has(category);
 }
+
+// A browsing preference only. Never transfer order details to another page.
+const browsePaths = new Set(["/food","/drinks","/retail","/shop","/offers"]);
+const browseTargets = new Set(["/food","/drinks","/retail","/retail?section=food","/retail?section=drinks"]);
+export function browseHref(href, pathname, search) {
+  if (!browsePaths.has(pathname) || !browseTargets.has(href)) return href;
+  if (!new URLSearchParams(search).getAll("method").includes("delivery")) return href;
+  return href + (href.includes("?") ? "&" : "?") + "method=delivery";
+}

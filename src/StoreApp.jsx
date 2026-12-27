@@ -1,7 +1,8 @@
 "use client";
 import {Orders} from "./Orders";
-import {usePathname} from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import {browseHref} from "./shop-return.mjs";
+import {usePathname,useSearchParams} from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -25,6 +26,16 @@ import Landing from "./Landing";
 import Retail from "./Retail";
 import {Information,topics} from "./Information";
 import {member} from "./member";
+
+function MethodLink({href, ...props}) {
+  const pathname = usePathname();
+  const search = useSearchParams();
+  return <a {...props} href={browseHref(href, pathname, search)}/>;
+}
+
+function BrowseLink(props) {
+  return <Suspense fallback={<a {...props}/>}><MethodLink {...props}/></Suspense>;
+}
 
 const navItems = [
   { label: "Food", href: "/food" },
@@ -148,10 +159,10 @@ function Header({signedIn,cartQuantity,accountHref="/account"}) {
       <div ref={menuRef} id="mobile-menu" className={`mobile-menu ${menuOpen ? "is-open" : ""}`} aria-hidden={!menuOpen} inert={!menuOpen}>
         <nav aria-label="Mobile navigation">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href}>
+            <BrowseLink key={item.href} href={item.href}>
               <span>{item.label}</span>
               <CaretRight />
-            </a>
+            </BrowseLink>
           ))}
           <a href="/stores">
             <span>Find a store</span>
@@ -192,9 +203,9 @@ function MorningCampaign() {
         <p className="eyebrow">YOUR MORNING. YOUR STORE.</p>
         <h2>Mornings, made better.</h2>
         <p>Start with breakfast. Explore the food and drinks menu.</p>
-        <a className="button button--light" href="/retail">
+        <BrowseLink className="button button--light" href="/retail">
           Browse the menu
-        </a>
+        </BrowseLink>
       </div>
     </section>
   );
@@ -237,7 +248,7 @@ function Footer() {
     <div className="footer-main">
       <div className="footer-brand"><Logo compact /></div>
       {columns.map(([title,links]) => <div key={title} className="footer-column">
-        <h2>{title}</h2>{links.map(([label,href]) => <a key={href} href={href}>{label}</a>)}
+        <h2>{title}</h2>{links.map(([label,href]) => <BrowseLink key={href} href={href}>{label}</BrowseLink>)}
       </div>)}
     </div>
     <div className="footer-legal">
@@ -274,9 +285,9 @@ function CategoryPage({ type }) {
               ? "Breakfast, lunch, late-night snacks and everything in between."
               : "From your first coffee to something ice-cold for the road."}
           </p>
-          <a className="button button--light" href={"/retail?section="+type}>
+          <BrowseLink className="button button--light" href={"/retail?section="+type}>
             {isFood ? "Shop food" : "Shop drinks"}
-          </a>
+          </BrowseLink>
         </div>
         <img
           src={isFood ? "/assets/offer-sandwich-drink.png" : "/assets/offer-coffee-croissant.png"}
@@ -294,9 +305,9 @@ function CategoryPage({ type }) {
               <p className="eyebrow">{eyebrow}</p>
               <h3>{title}</h3>
               <p>{copy}</p>
-              <a href={href || "/retail?section="+type}>
+              <BrowseLink href={href || "/retail?section="+type}>
                 {isFood ? "Shop food" : "Shop drinks"} <ArrowUpRight />
-              </a>
+              </BrowseLink>
             </article>
           ))}
         </div>
