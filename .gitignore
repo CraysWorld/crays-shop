@@ -11,3 +11,4 @@ node_modules/
 /public/assets/*.png
 /public/__crays-shop/fonts/
 /public/__crays-account/v1/fonts/
+/src/shop-browse.ts

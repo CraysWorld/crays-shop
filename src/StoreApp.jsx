@@ -20,12 +20,14 @@ import {
   X,
 } from "@phosphor-icons/react";
 
+import Retail from "./Retail";
+import {Information,topics} from "./Information";
 import {member} from "./member";
 
 const navItems = [
   { label: "Food", href: "/food" },
   { label: "Drinks", href: "/drinks" },
-  { label: "Retail", href: member.shop },
+  { label: "Retail", href: "/retail" },
   { label: "My purchases", href: member.payments },
 ];
 
@@ -75,9 +77,7 @@ const drinkCategories = [
 function Logo({ compact = false }) {
   return (
     <a className={`brand ${compact ? "brand--compact" : ""}`} href="/" aria-label="Crays Store home">
-      <img src="/assets/crays-mark.svg" alt="" />
-      <strong>crays</strong>{" "}
-      <span>store</span>
+      <img src="/assets/crays-logo.svg" alt="" />
     </a>
   );
 }
@@ -107,7 +107,7 @@ function Header() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <div className="utility-bar">In fast. Out easy.</div>
+
       <header className="site-header">
         <Logo />
         <nav className="desktop-nav" aria-label="Primary navigation">
@@ -197,10 +197,10 @@ function HomeHero() {
         <p className="eyebrow">FOREST CITY · MALAYSIA</p>
         <h1>EVERYTHING HERE. RIGHT NEAR.</h1>
         <p className="hero-copy">
-          Explore food and drinks in Retail. Check availability and pick up in Forest City.
+          Food and drinks in Forest City. Explore pickup and local Crays delivery.
         </p>
         <div className="button-row">
-          <a className="button button--dark" href={member.shop}>
+          <a className="button button--dark" href="/retail">
             Open Retail
           </a>
           <a className="text-link text-link--dark" href={member.cart}>
@@ -223,13 +223,13 @@ function PickupSteps() {
     {
       number: "02",
       title: "REVIEW",
-      copy: "Check your items and pickup details in your shared cart.",
+      copy: "Check your items, order method and total.",
       icon: Basket,
     },
     {
       number: "03",
-      title: "PICK UP",
-      copy: "Wait for confirmation before collecting your order.",
+      title: "RECEIVE",
+      copy: "Check your order status for collection or delivery.",
       icon: Receipt,
     },
   ];
@@ -247,9 +247,9 @@ function PickupSteps() {
           <h2>
             SIGN IN.
             <br />
-            PICK UP.
+            CHOOSE.
             <br />
-            MOVE ON.
+            GET IT.
           </h2>
           <p>
             Use your Crays account to browse Retail and check your shared cart.
@@ -348,8 +348,8 @@ function MemberLinks() {
 
 function StoreFinderBand() {
   return <section className="finder-band">
-    <div><h2>FOREST CITY</h2><p>Malaysia · Check pickup availability in Member.</p></div>
-    <a className="button button--light" href={member.shop}>Open Retail <ArrowRight /></a>
+    <div><h2>FOREST CITY</h2><p>Malaysia · Pickup or local delivery for US$3.50.</p></div>
+    <a className="button button--light" href="/delivery">Pickup &amp; delivery <ArrowRight /></a>
   </section>;
 }
 
@@ -358,7 +358,7 @@ function Footer() {
   const columns = [
     ["Explore", [["Food","/food"],["Drinks","/drinks"],["Find a store","/stores"]]],
     ["Member", [["Retail",member.shop],["Shared cart",member.cart],["My purchases",member.payments]]],
-    ["Help", [["FAQ","/faq"],["Messages",member.support],["My account","/account"]]],
+    ["Help", [["Pickup & delivery","/delivery"],["Returns & refunds","/returns"],["Contact","/contact"],["FAQ","/faq"],["Messages",member.support],["My account","/account"]]],
     ["About", [["About Crays","/about"],["Privacy","/privacy"],["Terms","/terms"]]],
   ];
   return <footer className="site-footer">
@@ -369,7 +369,7 @@ function Footer() {
       </div>)}
     </div>
     <div className="footer-legal">
-      <div><a href="/accessibility">Accessibility</a>
+      <div><a href="/imprint">Imprint</a><a href="/accessibility">Accessibility</a>
         <button type="button" onClick={()=>dialog.current.showModal()}>Cookie settings</button></div>
       <span>© 2026 Crays. All rights reserved.</span>
     </div>
@@ -451,43 +451,27 @@ function HelpPage() {
     <p className="eyebrow">FOREST CITY</p><h1>Shopping with Crays</h1>
     <h2>Where can I see available products?</h2>
     <p>Sign in to <a href={member.shop}>Retail in Member</a> for product details and availability.</p>
-    <h2>Where is my cart?</h2>
+    <h2>Can I request delivery?</h2><p>Local Crays delivery is planned for Forest City at US$3.50 per delivery. <a href="/delivery">Check delivery information</a>.</p><h2>Where is my cart?</h2>
     <p>Open your <a href={member.cart}>shared Member cart</a> to review items before paying.</p>
     <h2>How do I check an order?</h2>
     <p>Check <a href={member.payments}>your purchases</a> or <a href={member.support}>contact support</a>.</p>
   </section>;
 }
 
-function TextPage({ kind }) {
-  const content = {
-    privacy: ["PRIVACY", "Privacy comes before convenience.", "The production privacy notice will describe every purpose, legal basis, recipient, retention period and customer right before customer data is collected."],
-    terms: ["TERMS", "Clear rules, written for real people.", "Customer terms, purchase terms and Store-specific seller information will be published before transactions are enabled."],
-    accessibility: ["ACCESSIBILITY", "Crays Store should work for everyone.", "We are building keyboard, screen-reader, contrast, motion and responsive support into the frontend from its first release."],
-    about: ["ABOUT CRAYS STORE", "Your Crays Store in Forest City.", "Crays Store combines fresh everyday retail, a premium customer experience and technology that removes friction without removing control."],
-  };
-  const [eyebrow, title, copy] = content[kind] || content.about;
-  return (
-    <section className="text-page">
-      <p className="eyebrow">{eyebrow}</p>
-      <h1>{title}</h1>
-      <p>{copy}</p>
-      <section aria-label="Operating Entity"><p className="eyebrow">Operating Entity</p><h2>Crays AG</h2><address>Schindellegistrasse 73<br />CH-8808 Pfäffikon<br />Switzerland</address><p>CEO: Kai Thorben Biesenbach</p></section>
-      <a className="text-link text-link--dark" href="/">
-        Back to home <ArrowRight />
-      </a>
-    </section>
-  );
+function TextPage({kind}) {
+  return <Information topic={kind} link={(id,label)=><a key={id} href={'/'+id}>{label}</a>}/>;
 }
 
 function PageRouter() {
   const path = usePathname().replace(/\/+$/, "") || "/";
   if (path === "/") return <HomePage />;
+  if (path === "/retail") return <Retail/>;
   if (path === "/food") return <CategoryPage type="food" />;
   if (path === "/drinks") return <CategoryPage type="drinks" />;
   if (path === "/faq" || path === "/app") return <HelpPage />;
   if (path === "/stores" || path === "/find-a-store") return <StoresPage />;
   if (path === "/about-crays") return <TextPage kind="about" />;
-  if (["/privacy", "/terms", "/accessibility", "/about"].includes(path)) {
+  if (Object.hasOwn(topics,path.slice(1))) {
     return <TextPage kind={path.slice(1)} />;
   }
   return null;

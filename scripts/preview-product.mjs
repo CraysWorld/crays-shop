@@ -33,7 +33,9 @@ const entry = `<!doctype html>
 ${outputText}
 const match = /^\\/shop\\/([^/]+)\\/?$/.exec(location.pathname);
 const destination = match && memberProduct(match[1]);
-if (destination) {
+if (location.pathname === "/shop/" || location.pathname === "/shop") {
+  location.replace("/retail");
+} else if (destination) {
   document.querySelector("a").href = destination;
   document.querySelector("a").textContent = "Continue to product";
   location.replace(destination);

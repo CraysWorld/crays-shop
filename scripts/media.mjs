@@ -14,3 +14,9 @@ for (const [file, hash] of Object.entries(assets)) {
   await mkdir(folder,{recursive:true});
   if(base !== folder) await writeFile(join(folder,file),data);
 }
+
+// Use the original Member presentation utility, without packaging the catalogue.
+const browse = await readFile(process.env.SHOP_MEMBER_BROWSE || 'src/shop-browse.ts');
+if (createHash('sha256').update(browse).digest('hex') !== 'd203398241be24a7f15519d7770c4ccb4c842c109155b3e8d7eb9b92babf5831')
+  throw Error('Member browse utility changed. Check parity before building.');
+if(process.env.SHOP_MEMBER_BROWSE) await writeFile('src/shop-browse.ts',browse);

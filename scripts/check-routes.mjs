@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-const origin='http://127.0.0.1:39180';
+const origin='http://127.0.0.1:'+(process.env.SHOP_TEST_PORT||'39180');
 const member='https://preview.d1n8ngocz28abe.amplifyapp.com';
 const cases={
  '/cart':'/personal/club#cart','/checkout':'/personal/club#cart',
@@ -25,7 +25,7 @@ if(process.env.MEMBER_MENU) {
 }
 console.log('Route checks passed');
 
-for (const path of ['/', '/account', '/en/account', '/food', '/drinks', '/stores', '/faq']) {
+for (const path of ['/', '/account', '/en/account', '/food', '/drinks', '/stores', '/faq','/delivery','/returns','/imprint','/terms','/privacy','/contact','/retail']) {
  const res=await fetch(origin+path);
  assert.equal(res.status,200);
  const html=await res.text();

@@ -19,3 +19,11 @@ Every account link and commerce destination on this branch uses the shared Membe
 For the manual Amplify export, run `node scripts/preview-product.mjs <export-directory>` before packing the checked public files. Include the generated retail-entry.html at the archive root. The preview-only rule in scripts/preview-rules.json serves that entry under /shop/<sku>. The normal Next.js server continues to handle the same path directly.
 
 The entry compiles src/member.ts and validates a single Retail SKU without embedding a product list. An optional trailing slash is accepted. Query parameters and fragments are not sent to Member. Invalid product paths show a link back to Retail and cannot initiate purchases. Verify the destination after browser navigation as well as the response status. A successful handoff does not establish that Member rendered the product after authentication.
+
+## Retail on the shop website
+
+Supply SHOP_MEMBER_BROWSE pointing to the existing Member private-web-shell/src/gym-design/shop-browse.ts for the first build. Prebuild checks the approved presentation utility against its digest. The retail catalogue, account state and protected images stay outside the distribution.
+
+The /retail page has a separate static entry state for Member sign-in. Only set NEXT_PUBLIC_MEMBER_RETAIL=same-origin where the existing Member retail read service and corresponding /retail/images/ assets are mounted on the same origin. This setting grants no access. Exercise the 401, 403, 503 and malformed catalogue cases before accepting a deployment. Customer orders and shipping remain disabled until the original service confirms authority.
+
+Forest City supports a planned local Crays delivery option at USD 3.50 per delivery. The current Member contract returns pickup only. A delivery quote must bind a verified local destination, a time window and the final total to the current account and order. The browser cannot infer coverage from a postcode or use a fictional shipping example.

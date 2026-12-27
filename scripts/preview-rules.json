@@ -1,4 +1,5 @@
 [
+  {"source": "/shop/", "target": "/shop.html", "status": "200"},
   {
     "source": "/shop/<*>",
     "target": "/retail-entry.html",
