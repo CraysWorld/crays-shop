@@ -133,6 +133,11 @@ function Header({signedIn,cartQuantity,accountHref="/account"}) {
 
       <header className="site-header">
         <Logo />
+        {pathname === "/" && <nav className="store-nav" aria-label="Shop">
+          <a href="/food">Food</a>
+          <a href="/drinks">Drinks</a>
+          <a href="/stores">Locations</a>
+        </nav>}
         <div className="header-actions">
           <a className="account-link" href={accountHref} aria-label={signedIn?"My account":"Log in to My account"}>
             {signedIn?"Account":"Log in"}
@@ -183,7 +188,7 @@ function LocalShopping() {
     <img src="/assets/auto-checkout-store.png" alt="Inside the Crays store" loading="lazy" />
     <div>
       <p className="eyebrow">Forest City · Malaysia</p>
-      <h2>Pick it up or have it delivered.</h2>
+      <h2>Pick it up or <span>have it delivered.</span></h2>
       <p>On your way home? Collect your order at the store. Staying in? Crays delivers within Forest City for US$3.50 per order.</p>
       <a href="/stores">Find your pickup point <ArrowRight/></a>
       <a href="/delivery">How delivery works <ArrowRight/></a>
@@ -201,7 +206,7 @@ function MorningCampaign() {
       />
       <div className="morning-campaign__content">
         <p className="eyebrow">YOUR MORNING. YOUR STORE.</p>
-        <h2>Mornings, made better.</h2>
+        <h2><span>Mornings,</span> made better.</h2>
         <p>Start with breakfast. Explore the food and drinks menu.</p>
         <BrowseLink className="button button--light" href="/retail">
           Browse the menu
@@ -357,7 +362,7 @@ function PageRouter() {
 /** @param {{pageContent?: import('react').ReactNode, signedIn?:boolean, accountHref?:string, cartQuantity?:import('react').ReactNode}} props */
 export function App({pageContent = null, signedIn=false, cartQuantity=null, accountHref} = {}) {
   return (
-    <div className="site-shell">
+    <div className={usePathname() === "/" ? "site-shell store-home" : "site-shell"}>
       <Header accountHref={accountHref} signedIn={signedIn} cartQuantity={cartQuantity} />
       {pageContent !== null ? <div id="main" tabIndex={-1}>{pageContent}</div> : <main id="main" tabIndex={-1}>
         <PageRouter />

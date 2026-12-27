@@ -4,10 +4,11 @@ import {join} from 'node:path';
 
 const assets = JSON.parse(await readFile(new URL('./media.json', import.meta.url)));
 for (const [file, hash] of Object.entries(assets)) {
-  const font = file.endsWith('.woff') || file.endsWith('.woff2');
+  const display = file.endsWith('.ttf');
+  const font = display || file.endsWith('.woff') || file.endsWith('.woff2');
   const account = file.startsWith('avenir-');
   const folder = account ? 'public/__crays-account/v1/fonts' : font ? 'public/__crays-shop/fonts' : 'public/assets';
-  const base = account ? process.env.SHOP_ACCOUNT_FONTS || folder : font ? 'dependencies/'+(file.startsWith('inter-')?'inter':'bebas-neue')+'/files'
+  const base = display ? process.env.SHOP_DISPLAY_FONTS || folder : account ? process.env.SHOP_ACCOUNT_FONTS || folder : font ? 'dependencies/'+(file.startsWith('inter-')?'inter':'bebas-neue')+'/files'
     : process.env.SHOP_MEDIA_DIR || folder;
   const data = await readFile(join(base,file));
   if (createHash('sha256').update(data).digest('hex') !== hash) throw Error('Media mismatch: '+file);

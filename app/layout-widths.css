@@ -10,7 +10,7 @@
 .site-shell footer.site-footer{padding-inline:var(--chrome)}
 .site-shell main :is(.category-grid-section,.stores-hero,.finder-band,.store-ribbon,.text-page){padding-inline:var(--frame)}
 .site-shell .page-hero>div{padding-left:max(var(--gutter), (100vw - 1440px)/2)}
-.site-shell .store-intro,.site-shell .category-grid-section,.site-shell .reader{background:var(--paper)}
+.site-shell .category-grid-section,.site-shell .reader{background:var(--paper)}
 .local-shopping,.member-shortcuts{
   display:grid;
   align-items:center;
