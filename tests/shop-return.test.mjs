@@ -51,3 +51,13 @@ test('Category and navigation links carry only the delivery preference',()=>{
   }
   assert.equal(browseHref('/retail','/checkout',selected),'/retail')
 })
+
+test('Account return preserves only the saved orders section on the orders page',()=>{
+  assert.equal(view('/orders#drafts'),'/orders#drafts')
+  assert.equal(view('/orders?quantity=2&orderId=1#drafts'),'/orders#drafts')
+  for(const hash of ['#drafts-extra','#other','#drafts?quantity=2','#drafts/1','#drafts%20']){
+    assert.equal(view('/orders'+hash),'/orders')
+  }
+  assert.equal(view('/cart#drafts'),'/cart')
+  assert.equal(view('/retail#drafts'),'/retail')
+})

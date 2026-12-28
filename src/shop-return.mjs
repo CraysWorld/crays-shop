@@ -1,5 +1,6 @@
 // Rebuild a view only. Login never carries a quantity, price, address or command.
-export function shopReturnView({pathname,search}) {
+export function shopReturnView({pathname,search,hash}) {
+  if (pathname==='/orders' && hash==='#drafts') return '/orders#drafts';
   if (["/orders","/stores","/find-a-store","/cart","/checkout"].includes(pathname)) return pathname;
   if (pathname === "/food" || pathname === "/drinks") {
     const delivery = new URLSearchParams(search).getAll("method").includes("delivery");
