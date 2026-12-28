@@ -356,11 +356,20 @@ function HelpPage() {
   return <section className="text-page">
     <p className="eyebrow">FOREST CITY</p><h1>Shopping with Crays</h1>
     <h2>Where can I see available products?</h2>
-    <p>Browse <a href="/retail">food and drinks</a> for product details and availability.</p>
-    <h2>Can I request delivery?</h2><p>Local Crays delivery is planned for Forest City at US$3.50 per delivery. <a href="/delivery">Check delivery information</a>.</p><h2>Where is my cart?</h2>
-    <p>Open your <a href="/cart">shared cart</a> to review items before paying.</p>
-    <h2>How do I check an order?</h2>
-    <p>Check <a href={member.orders}>your purchases</a> or <a href={member.support}>contact support</a>.</p>
+    <p>Browse <BrowseLink href="/retail">food and drinks</BrowseLink> for product details and availability.</p>
+    <h2>Can I pick up a Crays Coffee drink at the Store?</h2>
+    <p>Choose from the <BrowseLink href="/retail?section=coffee">Crays Coffee range</BrowseLink> in the Store.
+      Prices are the same at both locations. Availability depends on where you collect your order.</p>
+    <h2>Why is my item already in the cart?</h2>
+    <p>Crays Coffee, the Store and Member share <a href="/cart">one cart</a>.
+      Check the pickup location under each item. To change locations, check availability at the new location
+      before removing the original item and adding it again.</p>
+    <h2>Can I get a delivery in Forest City?</h2>
+    <p>Crays delivery costs US$3.50 per order within Forest City.
+      Delivery booking is unavailable in this preview. <a href="/delivery">Check pickup and delivery details</a>.</p>
+    <h2>Where can I find my order and receipt?</h2>
+    <p>Open <a href={member.orders}>My purchases</a> for your order status.
+      Find <a href={member.receipts}>invoices and receipts in Member</a> or <a href={member.support}>contact support</a>.</p>
   </section>;
 }
 
