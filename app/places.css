@@ -52,3 +52,11 @@
 .location-notice{display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap;margin:0 0 16px}
 .site-shell .location-notice p{margin:0;font:400 16px/1.5 Crays,Arial,sans-serif}
 .location-notice :is(a,button){min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:inherit;font:700 16px Crays,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+.place-card .store-point{margin:18px 0;overflow-wrap:anywhere}
+.store-point address{font-style:normal;margin:3px 0 12px}
+.place-card .store-point p:last-child{margin-top:4px;font-size:14px}
+.store-point summary{cursor:pointer;line-height:1.35;padding:12px 0;font-weight:700}
+.store-point dl{margin:0 0 12px}
+.store-point dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:6px 0;border-bottom:1px solid #d5dce1}
+.store-point dd{margin:0;font-variant-numeric:tabular-nums}
