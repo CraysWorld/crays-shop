@@ -1,5 +1,11 @@
 export const topics={
- imprint:['Imprint',['Website operator','Crays AG','Schindellegistrasse 73, CH-8808 Pfäffikon, Switzerland','CEO · Kai Thorben Biesenbach'],['Retail seller in Forest City','Crays Club Malaysia Sdn. Bhd.','Forest City, Johor, Malaysia'],['Contact','General legal enquiries through Crays Club','info@craysclub.com']],
+ imprint:['Imprint',['Website operator','Crays AG','Schindellegistrasse 73, CH-8808 Pfäffikon, Switzerland','CEO · Kai Thorben Biesenbach'],['Retail seller in Forest City',
+   'Crays Club Malaysia Sdn. Bhd.',
+   'Registered office',
+   '17th Floor, Carnelian Tower 1',
+   'Jalan Forest City 1, Pulau Satu, Forest City',
+   '81550 Gelang Patah, Johor, Malaysia'
+ ],['Contact','General legal enquiries through Crays Club','info@craysclub.com']],
  delivery:['Pickup & delivery',['Pickup in Forest City','Choose Crays Retail Forest City to collect an order. Wait for the ready-to-collect status before going to the store.'],['Local Crays delivery','The local Crays delivery area covers Forest City only. The fee is US$3.50 per delivery, regardless of item count. A saved address by itself does not confirm coverage.'],['Before you buy','Check the address, time and total including delivery. If a location or time cannot be confirmed, choose another available option. Delivery is not yet available for booking in this preview.']],
  returns:['Changes, cancellations & refunds',['An order needs attention','Open My purchases to check the latest order status. If the result is unclear, check the existing order before trying again.'],['Missing or damaged items','Contact Member support with the order reference and affected items. Never include a password, card number or security code.'],['Cancellations and refunds','Ask support to review your order. A support request does not confirm cancellation or a refund. Check the original payment record for the outcome.']],
  privacy:['Privacy',['Using this preview','The server receives the requested page, IP address and browser information to deliver the site. Product links can contain a product identifier. Keep personal details out of links.'],['Your Member account','Sign-in, registration, the shared cart, payment records and support run through Member. The store does not ask for your Member password or card number.'],['Cookies','This storefront uses no optional tracking cookies. Member sign-in has its own session on the Member site.'],['Questions about your data','Use the contact in the imprint for privacy enquiries. This preview notice covers browsing only.']],
