@@ -23,6 +23,7 @@ import {
 
 import {StoreReadRevision} from "./useStoreRead";
 import {Locations} from "./Locations";
+import {StoreGuide} from "./StoreGuide";
 import Landing, {StoreBanner} from "./Landing";
 import Retail from "./Retail";
 import {Information,topics} from "./Information";
@@ -199,10 +200,10 @@ function Header({signedIn,cartQuantity,accountHref="/account"}) {
 
 function LocalShopping() {
   return <section className="store-address">
-    <div><small>Crays Store</small><h2>Forest City · Malaysia</h2></div>
+    <div><small>Crays Store</small><h2>Shop your way</h2></div>
     <div>
       <h3>Pick it up or have it delivered.</h3>
-      <p>On your way home? Collect your order at the store. Staying in? Crays delivers within Forest City for US$3.50 per order.</p>
+      <p>Collect your order on the way home, or check local delivery options and fees for your area.</p>
     </div>
     <a href="/stores">Find your pickup point <ArrowRight/></a>
     <a href="/delivery">How delivery works <ArrowRight/></a>
@@ -231,7 +232,7 @@ function MorningCampaign() {
 
 function StoreBreakfast() {
   return <section className="store-breakfast">
-    <StoreBanner>FOREST CITY / CRAYS STORE / FOOD &amp; DRINKS /</StoreBanner>
+    <StoreBanner>BREAKFAST / CRAYS STORE / FOOD &amp; DRINKS /</StoreBanner>
     <p className="eyebrow">YOUR MORNING. YOUR STORE.</p>
     <h2><span>Mornings,</span><br/>made better.</h2>
     <p>Start with breakfast. Explore the food and drinks menu.</p>
@@ -273,12 +274,36 @@ function MemberLinks() {
 
 function StoreFinderBand() {
   return <section className="finder-band">
-    <div><h2>Forest City</h2><p>Malaysia · Pickup or local delivery for US$3.50.</p></div>
+    <div><h2>Your local store</h2><p>Explore pickup and delivery options near you.</p></div>
     <a className="button button--light" href="/stores">Find a store <ArrowRight /></a>
   </section>;
 }
 
+const social = [
+ ['GitHub','github.svg','https://github.com/CraysCircle'],
+ ['X','x.svg','https://x.com/CraysCircle'],
+ ['Open Collective','opencollective.svg','https://opencollective.com/crays'],
+ ['Reddit','reddit.svg','https://www.reddit.com/r/Crays/'],
+ ['Telegram','telegram.svg','https://t.me/craysclub'],
+ ['TikTok','tiktok.svg','https://www.tiktok.com/@thorbenbiesenbac1'],
+ ['YouTube','youtube.svg','https://www.youtube.com/@CraysCircle'],
+ ['LinkedIn','linkedin.svg','https://www.linkedin.com/company/crays/'],
+ ['Instagram','instagram.svg','https://www.instagram.com/crays_circle/'],
+ ['Nostr','nostr.webp','https://www.crays.net'],
+ ['Discord','discord.svg','https://discord.gg/dpYZk8xAvR'],
+];
+
+function StoreCulture(){
+ return <section className="store-culture" aria-labelledby="culture-title">
+   <StoreBanner>Local favourites / Crays Store / Life among people /</StoreBanner>
+   <span className="culture-label">Store culture</span>
+   <h2 id="culture-title"><span>Belong Here,</span><br/>Live<br/>The Culture</h2>
+   <p>A coffee before work. Lunch with friends. A snack on the way home.<br/> Your local Crays Store brings people together every day.</p>
+ </section>;
+}
+
 function Footer() {
+  const home=usePathname()==="/";
   const dialog = useRef(null);
   const columns = [
     ["Explore", [["Food","/food"],["Drinks","/drinks"],["Crays Coffee","/retail?section=coffee"],["Find a store","/stores"]]],
@@ -287,6 +312,24 @@ function Footer() {
     ["About", [["About Crays","/about"],["Privacy","/privacy"],["Terms","/terms"]]],
   ];
   return <footer className="site-footer">
+    {home?<div className="store-end">
+      <div className="store-end-row">
+        <nav aria-label="Legal and help">
+          <a href="/imprint">Imprint</a><a href="/terms">Terms and Conditions</a>
+          <a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a>
+          <button type="button" onClick={()=>dialog.current.showModal()}>Cookie settings</button>
+        </nav>
+        <nav aria-label="Crays social media">{social.map(([name,file,href])=>
+          <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={name}>
+            <img src={'/assets/footer-icons/'+file} width="22" height="22" alt="" loading="lazy"/>
+          </a>)}</nav>
+      </div>
+      <details><summary>More store links</summary><div className="store-directory">
+        {columns.map(([title,links])=><div key={title} className="footer-column"><h2>{title}</h2>
+          {links.map(([label,href])=><a key={href} href={href}>{label}</a>)}</div>)}
+      </div></details>
+      <small>© {new Date().getFullYear()} Crays. All rights reserved.</small>
+    </div>:<>
     <div className="footer-main">
       <div className="footer-brand"><Logo compact /></div>
       {columns.map(([title,links]) => <div key={title} className="footer-column">
@@ -298,6 +341,7 @@ function Footer() {
         <button type="button" onClick={()=>dialog.current.showModal()}>Cookie settings</button></div>
       <span>© 2026 Crays. All rights reserved.</span>
     </div>
+    </>}
     <dialog ref={dialog} aria-labelledby="cookie-title">
       <h2 id="cookie-title">Cookie settings</h2>
       <p>This storefront has no optional cookies to switch on. Your account and cart run on Member.</p>
@@ -309,7 +353,7 @@ function Footer() {
 function HomePage() {
   return <>
     <Landing /><LocalShopping />
-    <StoreBreakfast /><MemberLinks />
+    <StoreBreakfast /><StoreGuide /><MemberLinks /><StoreCulture />
   </>;
 }
 
@@ -371,7 +415,7 @@ function StoresPage() {
 
 function HelpPage() {
   return <section className="text-page">
-    <p className="eyebrow">FOREST CITY</p><h1>Shopping with Crays</h1>
+    <p className="eyebrow">CRAYS STORE</p><h1>Shopping with Crays</h1>
     <h2>Where can I see available products?</h2>
     <p>Browse <BrowseLink href="/retail">food and drinks</BrowseLink> for product details and availability.</p>
     <h2>Can I pick up a Crays Coffee drink at the Store?</h2>

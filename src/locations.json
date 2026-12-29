@@ -8,6 +8,14 @@
     "seller": "Crays Club Malaysia Sdn. Bhd.",
     "currency": "USD",
     "area": "Forest City, Johor",
-    "deliveryMinor": 350
+    "deliveryMinor": 350,
+    "guide": {
+      "name": "Carnelian Shopping Mall",
+      "address": "Carnelian Tower, Jalan Forest City 1, Pulau Satu, Forest City, 81550 Gelang Patah, Johor, Malaysia",
+      "map": "/assets/forest-island.svg",
+      "x": 27.037736,
+      "y": 65.122516,
+      "url": "https://www.google.com/maps?cid=5566417276476148898"
+    }
   }
 ]

@@ -22,7 +22,7 @@ export type AccountEntryProps = Readonly<{
 
 const steps = [
   ["Create account", "Use secure CRAYS sign-in for your guest or member profile."],
-  ["Explore Retail", "Check the latest selection for Forest City."],
+  ["Explore Retail", "Browse food and drinks at your local store."],
   ["Review your cart", "See your selected products and pickup details."],
   ["Get support", "Contact the team from your account."],
 ] as const;
@@ -49,7 +49,7 @@ export function AccountEntry({locale, links, header, footer}: AccountEntryProps)
               <p className={styles.kicker}>{t("CRAYS RETAIL")}</p>
               <h1>{t("Your store. Your Crays account.")}</h1>
               <p className={styles.lead}>
-                {t("Discover Retail in Forest City and use your shared Member cart.")}
+                {t("Explore Crays Store and use your shared Member cart.")}
               </p>
               <ol className={styles.storySteps}>
                 {steps.map(([title, body], index) => (

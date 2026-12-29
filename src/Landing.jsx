@@ -4,8 +4,8 @@ import {Pause, Play, ArrowRight,ForkKnife,CupSoda,MapPin,Truck} from 'lucide-rea
 const aisles = [
   ['/food','Food',ForkKnife,'offer-sandwich-drink'],
   ['/drinks','Drinks',CupSoda,'morning-bundle'],
-  ['/stores','Forest City pickup',MapPin,'auto-checkout-store'],
-  ['/delivery','Delivery · US$3.50',Truck,'offer-donut-coffee'],
+  ['/stores','Store pickup',MapPin,'auto-checkout-store'],
+  ['/delivery','Local delivery',Truck,'offer-donut-coffee'],
 ]
 
 function StoreTape(){
@@ -17,9 +17,9 @@ function StoreTape(){
       {paused ? <Play/> : <Pause/>}
     </button>
     {[0,1,2,3].map(n=><div key={n} aria-hidden="true">
-      <span>Forest City</span><span>Malaysia</span>
+      <span>Food &amp; drinks</span><span>Crays Coffee</span>
       <span><img src="/assets/crays-mark.svg" alt=""/>Crays Store</span>
-      <span>In fast. Out easy.</span><span>Pickup</span><span>Delivery · US$3.50</span>
+      <span>In fast. Out easy.</span><span>Pickup</span><span>Local delivery</span>
     </div>)}
   </div>
 }
@@ -45,11 +45,11 @@ export default function Landing(){
           <a href="/cart">View my cart</a>
         </div>
       </div>
-      <span className="store-stamp">Forest City / Malaysia / Store</span>
+      <a className="store-stamp" href="/stores"><MapPin size={17}/> Find a store</a>
     </section>
     <div className="store-choice">
       <p className="store-tag">Your store. Your moment.</p>
-      <p className="store-lead">From your first coffee to a late-night snack, pick up your favourites or have them delivered in Forest City.</p>
+      <p className="store-lead">From your first coffee to a late-night snack, find your favourites at your local Crays Store.</p>
     </div>
     <nav className="store-ribbon" aria-label="Explore the store">
       {aisles.map(([href,label,Icon,photo])=><a href={href} key={href}>

@@ -25,7 +25,7 @@ function VerifiedPage({route, directory}) {
   }
   const guest = identity?.kind === 'signed_out'
   return <App signedIn={signedIn} pageContent={<main className="retail guest-store"><div>
-    <p className="store-label">Crays Retail · Forest City</p>
+    <p className="store-label">Crays Store</p>
     <h1>{titles[route]}</h1>
     {checking ? <p role="status">Checking your account…</p> : guest ? <>
       <ShoppingAccess route={route}/>

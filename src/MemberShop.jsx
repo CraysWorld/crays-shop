@@ -10,7 +10,7 @@ const localOnly = origin => origin === 'http://localhost:8990'
 
 function AccountNotice({identity, title, links, route}) {
   return <section className="retail guest-store"><div>
-    <p className="store-label">Crays Retail · Forest City</p>
+    <p className="store-label">Crays Store</p>
     <h1>{title}</h1>
     {!identity ? <p role="status">Checking your account…</p> :
       identity.kind === 'signed_out' ? <>

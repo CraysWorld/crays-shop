@@ -23,7 +23,7 @@ const normal=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase('en'
 export function searchStores(stores,text){
   const words=normal(text).split(' ')
   return stores.filter(s=>{
-    const tokens=normal([s.name,s.region,s.area,s.country,s.point?.address,s.point?.postal,s.point?.city,s.point?.counter].join(' ')).split(' ')
+    const tokens=normal([s.name,s.region,s.area,s.country,s.guide?.name,s.guide?.address,s.point?.address,s.point?.postal,s.point?.city,s.point?.counter].join(' ')).split(' ')
     return words.every(w=>tokens.some(t=>t.startsWith(w)))
   })
 }

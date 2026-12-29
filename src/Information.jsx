@@ -12,7 +12,7 @@ export const topics={
  terms:['Shopping terms',['Scope of this preview','You can browse this site and access Member. No binding retail order, dispatch or payment can be made from this preview.'],['Retail in Malaysia','The seller for Forest City is Crays Club Malaysia Sdn. Bhd. Prices are in US dollars. Product availability depends on the selected store.'],['Fulfilment','Pickup and local delivery are separate choices. The delivery fee for Forest City is US$3.50 per delivery. A displayed item does not reserve stock.']],
  accessibility:['Accessibility',['Navigation','Use Tab and Shift + Tab to move between controls, Enter to follow a link and Escape to close an open menu or dialog. Use the skip link to go directly to the page content.'],['Report a barrier','Tell Member support which page and action were affected, and which browser or assistive technology you used.']],
  contact:['Contact',['Shopping help','Use Member support for questions about items, order status, pickup, delivery and receipts. Include your order reference when available.'],['General legal enquiries','info@craysclub.com']],
- about:['About Crays Store',['Forest City, Malaysia','Browse food and drinks from Crays Retail. Choose pickup or local delivery within Forest City.'],['One Crays account','Use your existing Member sign-in to access your shared cart, purchases and support.']]
+ about:['About Crays Store',['Your local store','Browse food, drinks and Crays Coffee. Pickup and delivery options vary by store.'],['One Crays account','Use your existing Member sign-in to access your shared cart, purchases and support.']]
 }
 export function Information({topic,link}){
  const [title,...sections]=topics[topic]

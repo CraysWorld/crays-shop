@@ -1,5 +1,6 @@
 import {useState,useEffect,useRef} from 'react'
 import {Search,MapPin,ArrowRight,ShoppingBag,Truck,Receipt,MessageCircle,ChevronRight} from 'lucide-react'
+import {StoreGuide} from './StoreGuide'
 import locations from './locations.json'
 import {readDirectory} from './core-commerce'
 import {useStoreRead} from './useStoreRead'
@@ -44,7 +45,7 @@ export function Locations({onNavigate}){
  // Only the current Core result may expose an ordering route.
  const confirmed=state?.value
  const listed=confirmed?.length?confirmed:null
- const matches=searchStores(listed??locations,query)
+ const matches=searchStores(listed?.map(s=>({...s,guide:locations.find(l=>l.slug===s.slug)?.guide}))??locations,query)
  return <section className="place" aria-labelledby="finder-title">
    <p className="place-label">Crays Store</p>
    <h1 id="finder-title">Find a store</h1>
@@ -54,6 +55,7 @@ export function Locations({onNavigate}){
    {!matches.length&&<button type="button" className="reset-locations" onClick={()=>{change('');input.current.focus()}}>Show all stores</button>}
    {matches.map(s=><article key={s.slug} className="place-card">
     <h2>{s.name}</h2>
+    {s.guide&&<StoreGuide store={s}/>}
     <p>{[s.area,s.region].filter(Boolean).join(', ')} · <StoreTime zone={s.timezone}/></p>
     {listed&&s.point&&<PickupDetails point={s.point}/>}
     {!listed&&s.slug===forest.slug&&<div className="place-services"><span><Truck aria-hidden="true"/> Forest City delivery · US${(s.deliveryMinor/100).toFixed(2)}</span><p>Delivery booking is unavailable in this preview.</p></div>}
@@ -69,8 +71,8 @@ export function StorePhone({links,onNavigate,compact=false}){
  const options=compact?[[ShoppingBag,'My cart',links.cart],[Truck,'Pickup & delivery','/delivery']]:
    [[ShoppingBag,'My cart',links.cart],[Receipt,'My purchases',links.orders],[MessageCircle,'Member support',links.support]]
  return <div className={'pocket'+(compact?' pocket-small':'')}>
-   <div className="pocket-top"><span>Crays Retail</span><strong>Forest City</strong>
-    <span>{forest.region} · {forest.currency}</span></div>
+   <div className="pocket-top"><span>Crays Retail</span><strong>My shopping</strong>
+    <span>Your Crays account</span></div>
    <div className="pocket-links">{options.map(([Icon,title,href])=><a key={title} href={href} onClick={onNavigate}><Icon aria-hidden="true"/><span>{title}</span><ChevronRight aria-hidden="true"/></a>)}</div>
    <a className="pocket-shop" href="/retail" onClick={onNavigate}>Browse Retail <ArrowRight aria-hidden="true"/></a>
  </div>
