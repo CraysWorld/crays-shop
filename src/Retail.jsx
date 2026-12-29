@@ -34,6 +34,7 @@ export function readMenu(data){
        !/^[1-9][0-9]{0,199}$/.test(p.offer.variantId)))throw Error("Invalid offer");
     const showStock=verified&&(p.offer!==null||report.level==="OUT_OF_STOCK");
     return {id:p.sku,name:p.name,category:p.category,priceMinor:p.priceMinor,currency:data.currency,
+      expiresAt:p.offer?.validUntil?Date.parse(p.offer.validUntil):null,
       stock:showStock?report.level:null,status:showStock?stock[report.level]:verified?"Ordering unavailable":"Availability not confirmed",image:p.image};
   });
 }
@@ -45,7 +46,7 @@ export function Method({delivery,deliver}){
   </div>;
 }
 
-function Summary({item,delivery,deliver,section}){
+function Summary({item,delivery,deliver,section,retry}){
   return <div className="store-summary">
     <a className="back-products" href={retailView(null,section,delivery)}><ArrowLeft/> Back to products</a>
     <div className="summary-body">
@@ -56,7 +57,8 @@ function Summary({item,delivery,deliver,section}){
         <strong className="item-price">{money(item.priceMinor)}</strong>
         <p>{forest.name}</p>
         <Method delivery={delivery} deliver={deliver}/>
-        <p className="item-note">{item.status}</p>
+        <p className="item-note" role="status">{item.status}</p>
+        {item.expired&&<button className="button button--dark" onClick={retry}>Check availability again</button>}
         <p className="item-note">Prices include applicable taxes. {delivery?"Delivery requires a confirmed Forest City address and time.":"Pickup at Crays Retail Forest City."}</p>
         <p role="status">Ordering is unavailable until the store can confirm your order.</p>
         <a className="back-products" href="/cart">View my cart <ArrowRight/></a>
@@ -78,7 +80,44 @@ function Basket({order,checkout}){
 }
 
 const loadCart=async signal=>readCart(await readCommerce(null,signal));
-const loadMenu=async signal=>readMenu(await readStoreMenu(forest.slug,null,signal));
+async function loadMenu(signal){
+  const start=performance.now(), wall=Date.now(), budget=2050;
+  const controller=new AbortController();
+  const cancel=()=>controller.abort();
+  signal.throwIfAborted();
+  signal.addEventListener("abort",cancel,{once:true});
+  const timer=setTimeout(cancel,budget);
+  try{
+    const items=readMenu(await readStoreMenu(forest.slug,null,controller.signal));
+    if(controller.signal.aborted||Math.max(Date.now()-wall,performance.now()-start)>=budget)throw Error("UNAVAILABLE");
+    return items;
+  }finally{
+    clearTimeout(timer);
+    signal.removeEventListener("abort",cancel);
+  }
+}
+
+// Only Core can renew availability. Keep the current filters while an offer expires.
+function useCurrentProducts(items){
+  const [,refresh]=useState(0);
+  const now=Date.now();
+  const products=items?.map(item=>item.expiresAt!==null&&item.expiresAt<=now
+    ? {...item,expired:true,stock:null,status:"Availability needs checking"}
+    : item);
+  const next=products?.reduce((deadline,item)=>item.expiresAt>now?Math.min(deadline,item.expiresAt):deadline,Infinity);
+  useEffect(()=>{
+    if(!Number.isFinite(next))return;
+    let timer;
+    function tick(){
+      const remaining=next-Date.now();
+      if(remaining>0)timer=setTimeout(tick,Math.min(remaining,2147483647));
+      else refresh(n=>n+1);
+    }
+    tick();
+    return ()=>clearTimeout(timer);
+  },[next]);
+  return products;
+}
 
 function StoreStatus({path,error,retry,delivery,section}){
   const title=path==="/cart"?"My cart":path==="/checkout"?"Checkout":section==="coffee"?"Crays Coffee":section==="food"?"Food":section==="drinks"?"Drinks":"Food & drinks";
@@ -118,9 +157,9 @@ export default function Retail({path="/retail"}){
   const cart=path==="/cart"||path==="/checkout";
   const coffee=!cart&&params?.get("section")==="coffee";
   const [state,retry]=useStoreRead(cart?loadCart:loadMenu);
+  const prices=useCurrentProducts(cart?null:state?.value);
   if(!params||!state||state.error)return <StoreStatus path={path} delivery={!cart&&delivery} section={cart?null:params?.get("section")} error={state?.error} retry={retry}/>;
   if(cart)return <Basket order={state.value} checkout={path==="/checkout"}/>;
-  const prices=state.value;
   const code=params.get("product");
   const section=coffee?"coffee":params?.get("section");
   const items=prices.filter(p=>coffee?p.id.startsWith("CRAYS-COFFEE-"):inSection(p.category,section));
@@ -134,7 +173,7 @@ export default function Retail({path="/retail"}){
   }
   if(code){
     const item=prices.find(p=>p.id===code);
-    return <section className="retail">{item?<Summary section={section} key={item.id} item={item} delivery={delivery} deliver={deliver}/>:
+    return <section className="retail">{item?<Summary section={section} key={item.id} item={item} delivery={delivery} deliver={deliver} retry={retry}/>:
       <><h1>Product not found</h1><a href="/retail">Browse products</a></>}</section>;
   }
   return <section className="retail shop-list">
@@ -143,6 +182,7 @@ export default function Retail({path="/retail"}){
       <Method delivery={delivery} deliver={deliver}/>
     </div>
     {!items.length&&<p role="status">No products in this section at Forest City right now.</p>}
+    {items.some(item=>item.expired)&&<button className="button button--dark" onClick={retry}>Check availability again</button>}
     <div className="retail-fields">
       <label><Search/><input aria-label="Search products" type="search" placeholder="Search products" value={filter.query} onChange={e=>change({query:e.target.value})}/></label>
       <select aria-label="Category" value={filter.category} onChange={e=>change({category:e.target.value})}>
