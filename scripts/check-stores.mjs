@@ -1,10 +1,10 @@
 import {projectRetailDirectory,searchStores} from '../src/directory.mjs';
+import {checkPublicLocation} from './public-location.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const menu=JSON.parse(await readFile(process.env.SHOP_RETAIL_MENU,'utf8'));
 const records=JSON.parse(await readFile('src/locations.json','utf8'));
-const [first]=projectRetailDirectory([menu]);
-assert.deepEqual(first,records.find(s=>s.slug===first.slug));
+const first=checkPublicLocation(menu,records);
 assert.equal(first.deliveryMinor,350);
 for(const query of ['Forest City','forest','Malaysia','joHOR','MY','fôrest   city','retail city'])
   assert(searchStores(records,query).includes(records.find(s=>s.slug===first.slug)));

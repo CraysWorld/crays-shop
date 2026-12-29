@@ -29,12 +29,10 @@ if(process.env.SHOP_MEMBER_BROWSE) await writeFile('src/shop-browse.ts',browse);
 // Compare public location fields only. No product, availability or customer
 // record is copied into the storefront from this protected build input.
 if(process.env.SHOP_RETAIL_MENU){
-  const {projectRetailDirectory}=await import('../src/directory.mjs');
+  const {checkPublicLocation}=await import('./public-location.mjs');
   const menu=JSON.parse(await readFile(process.env.SHOP_RETAIL_MENU,'utf8'));
   const published=JSON.parse(await readFile('src/locations.json','utf8'));
-  const [location]=projectRetailDirectory([menu]);
-  if(JSON.stringify(location)!==JSON.stringify(published.find(entry=>entry.slug===location.slug)))
-    throw Error('Member retail location changed. Reconcile public location information.');
+  checkPublicLocation(menu,published);
 }
 
 // Image assets only. Prices, stock and order data are read via Core GraphQL.

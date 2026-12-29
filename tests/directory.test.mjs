@@ -21,3 +21,18 @@ test('Keep split shifts separate and reject invalid or overlapping opening hours
   for(const invalid of [{opensAt:'11:59'},{weekday:7},{closesAt:'25:00'},{opensAt:'20:15'}])
     assert.throws(()=>read({...point,hours:[first,{...next,...invalid}]}))
 })
+
+test('Validate the current pickup point separately from the public Forest City listing', async () => {
+  const {checkPublicLocation} = await import('../scripts/public-location.mjs')
+  const {readFile} = await import('node:fs/promises')
+  const records = JSON.parse(await readFile(new URL('../src/locations.json', import.meta.url)))
+  const menu = {store:{...store,point},currency:'USD'}
+  const result = checkPublicLocation(menu, records)
+  assert.deepEqual(result, checkPublicLocation({store,currency:'USD'}, records))
+  assert.equal(Object.hasOwn(result,'point'), false)
+  assert.deepEqual(read(point)[0].point,point)
+  assert.throws(()=>checkPublicLocation({...menu,store:{...store,point:{...point,hours:[]}}},records))
+  assert.throws(()=>checkPublicLocation(menu,[...records,records[0]]))
+  assert.throws(()=>checkPublicLocation(menu,[{...result,deliveryMinor:0}]))
+  assert.throws(()=>checkPublicLocation(menu,[{...result,point}]))
+})
