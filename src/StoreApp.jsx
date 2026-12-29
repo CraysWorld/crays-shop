@@ -96,6 +96,17 @@ function Logo({ compact = false }) {
   );
 }
 
+function revealMenuLink(event) {
+  const menu = event.currentTarget;
+  const link = event.target;
+  if (link === menu || !link.matches("a:focus-visible")) return;
+  const frame = menu.getBoundingClientRect();
+  const item = link.getBoundingClientRect();
+  const gap = 10;
+  if (item.bottom > frame.bottom - gap) menu.scrollTop += item.bottom - frame.bottom + gap;
+  else if (item.top < frame.top + gap) menu.scrollTop -= frame.top + gap - item.top;
+}
+
 function Header({signedIn,cartQuantity,accountHref="/account"}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -163,7 +174,7 @@ function Header({signedIn,cartQuantity,accountHref="/account"}) {
           </button>
         </div>
       </header>
-      <div ref={menuRef} id="mobile-menu" className={`mobile-menu ${menuOpen ? "is-open" : ""}`} aria-hidden={!menuOpen} inert={!menuOpen}>
+      <div ref={menuRef} onFocus={revealMenuLink} id="mobile-menu" className={`mobile-menu ${menuOpen ? "is-open" : ""}`} aria-hidden={!menuOpen} inert={!menuOpen}>
         <nav aria-label="Mobile navigation">
           {navItems.map((item) => (
             <BrowseLink key={item.href} href={item.href}>
