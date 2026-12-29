@@ -1,5 +1,5 @@
 import {notFound, redirect} from "next/navigation";
-import {App} from "../../src/StoreApp";
+import {StorePage} from "../../src/StorePage";
 import {member, memberProduct, type ProductQuery} from "../../src/member";
 
 const pages = new Set(["", "food", "drinks", "stores", "find-a-store", "app", "faq",
@@ -26,5 +26,5 @@ export default async function Page({params, searchParams}: {params: Promise<{slu
   const target = destinations.get(path);
   if (target) redirect(target);
   if (!pages.has(path)) notFound();
-  return <App/>;
+  return <StorePage/>;
 }
