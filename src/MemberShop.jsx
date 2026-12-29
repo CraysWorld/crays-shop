@@ -1,5 +1,6 @@
 'use client'
 import {AccountBoundary, useVerifiedAccount} from './AccountBoundary'
+import {StoreReadRevision} from './useStoreRead'
 import {ShoppingAccess} from './ShoppingAccess'
 import {App} from './StoreApp'
 import {member} from './member'
@@ -30,10 +31,17 @@ export function MemberShop({
 }) {
   const [identity, invalidate, checking, revision] = useVerifiedAccount(readOriginalPlatformIdentity, localOnly)
   const account = identity?.kind === 'ready' ? identity.accountId : null
+  const directory = route === '/stores' || route === '/find-a-store'
   const cart = route === '/cart' || route === '/checkout'
-  const title = route === '/checkout' ? 'Checkout' : cart ? 'Your cart' : 'Food & drinks'
+  const title = route === '/orders' ? 'My purchases' : route === '/checkout' ? 'Checkout' : cart ? 'Your cart' : 'Food & drinks'
   const links = identity?.kind === 'signed_out' ? (authLinks?.(shopReturnView(window.location)) ?? member) : null
   let content
+  if (directory || (route === '/orders' && account)) {
+    const page = <StoreReadRevision.Provider value={account && !checking ? revision : null}>
+      <App signedIn={!!account} accountHref={links?.login}/>
+    </StoreReadRevision.Provider>
+    return directory ? page : <AccountBoundary key={account} checking={checking}>{page}</AccountBoundary>
+  }
   if (!account) {
     content = <AccountNotice route={route} identity={identity} title={title} links={links}/>
   } else if (cart) {

@@ -39,7 +39,7 @@ function LocationStatus({state,retry}){
 export function Locations({onNavigate}){
  const [query,change]=useState('')
  const input=useRef(null)
- const [state,retry]=useStoreRead(loadStores)
+ const [state,retry,paused]=useStoreRead(loadStores)
  // Published contact information stays searchable during an outage.
  // Only the current Core result may expose an ordering route.
  const confirmed=state?.value
@@ -48,7 +48,7 @@ export function Locations({onNavigate}){
  return <section className="place" aria-labelledby="finder-title">
    <p className="place-label">Crays Store</p>
    <h1 id="finder-title">Find a store</h1>
-   {!confirmed?.length&&<LocationStatus state={state} retry={retry}/>}
+   {paused?<p className="location-notice">Store information only. Pickup hours require a verified account.</p>:!confirmed?.length&&<LocationStatus state={state} retry={retry}/>}
    <label className="place-query"><Search aria-hidden="true"/><input ref={input} type="search" aria-label="Search by city, store, street, postcode or country" placeholder="City or postcode" value={query} onChange={e=>change(e.target.value)}/></label>
    <p className="place-count" role="status">{matches.length===0?'No matching stores':!listed?'Store information':matches.length===1?'1 store':matches.length+' stores'}</p>
    {!matches.length&&<button type="button" className="reset-locations" onClick={()=>{change('');input.current.focus()}}>Show all stores</button>}

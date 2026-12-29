@@ -2,7 +2,7 @@
 import {Orders} from "./Orders";
 import {browseHref} from "./shop-return.mjs";
 import {usePathname,useSearchParams} from "next/navigation";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useContext, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,6 +21,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 
+import {StoreReadRevision} from "./useStoreRead";
 import {Locations} from "./Locations";
 import Landing, {StoreBanner} from "./Landing";
 import Retail from "./Retail";
@@ -360,7 +361,12 @@ function CategoryPage({ type }) {
 }
 
 function StoresPage() {
-  return <section className="stores-hero"><Locations/></section>;
+  const revision = useContext(StoreReadRevision);
+  return <section className="stores-hero">
+    <StoreReadRevision.Provider value={revision ?? null}>
+      <Locations/>
+    </StoreReadRevision.Provider>
+  </section>;
 }
 
 function HelpPage() {
