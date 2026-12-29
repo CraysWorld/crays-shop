@@ -1,23 +1,24 @@
 'use client'
 import {AccountBoundary, useVerifiedAccount} from './AccountBoundary'
+import {ShoppingAccess} from './ShoppingAccess'
 import {App} from './StoreApp'
 import {member} from './member'
 import {shopReturnView} from './shop-return.mjs'
 
 const localOnly = origin => origin === 'http://localhost:8990'
 
-function AccountNotice({identity, title, links, checkout}) {
+function AccountNotice({identity, title, links, route}) {
   return <section className="retail guest-store"><div>
     <p className="store-label">Crays Retail · Forest City</p>
     <h1>{title}</h1>
     {!identity ? <p role="status">Checking your account…</p> :
       identity.kind === 'signed_out' ? <>
-        <p>Sign in with your Crays account to continue shopping.
-          {checkout && ' You can review your order before you pay.'}</p>
+        <ShoppingAccess route={route}/>
+        {route === '/checkout' ? <a className="button button--light" href="/cart">View my cart</a> :
         <div className="item-actions">
           <a className="button button--light" href={links.login}>Log in</a>
           <a href={links.signup}>Create account</a>
-        </div>
+        </div>}
       </> :
       <p role="alert">Your account could not be verified. <a href={member.support}>Contact support</a></p>}
   </div></section>
@@ -34,7 +35,7 @@ export function MemberShop({
   const links = identity?.kind === 'signed_out' ? (authLinks?.(shopReturnView(window.location)) ?? member) : null
   let content
   if (!account) {
-    content = <AccountNotice checkout={route === '/checkout'} identity={identity} title={title} links={links}/>
+    content = <AccountNotice route={route} identity={identity} title={title} links={links}/>
   } else if (cart) {
     content = <section className={['shop-order',cartTheme].join(' ')}>
       <h1>{title}</h1>
