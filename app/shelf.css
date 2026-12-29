@@ -59,7 +59,7 @@
 .guest-store .item-actions button{background:white;color:var(--ink);border-color:white;min-height:48px}
 .site-shell .guest-store .item-actions a{margin:0;color:white}
 .site-shell .guest-store .item-actions .button{color:var(--ink);text-decoration:none}
-.site-shell .guest-store .item-actions .button:hover{color:white}
+.site-shell .guest-store .item-actions .button:focus-visible{outline:3px solid white;outline-offset:4px}
 .summary-row span{overflow-wrap:anywhere;min-width:0}
 .order-list>div{max-width:980px;margin:auto;overflow-wrap:anywhere}
 .order-list p{max-width:60ch;margin-bottom:12px}
